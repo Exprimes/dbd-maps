@@ -1,9 +1,9 @@
 {
-  "version": "2.2.6.1",
-  "display_version": "2.2.7 bêta 1",
-  "changelog": "Version bêta : manette pour le chrono DBDLeague (choix du joystick pour M1 et M2, les 2 joysticks pour Start), le raccourci Start fait Start, Pause puis Reset, lien OBS pour TikTok LIVE Studio.",
-  "changelog_en": "Beta version: controller support for the DBDLeague stopwatch (pick the stick for R1 and R2, both sticks for Start), the Start shortcut now does Start, Pause then Reset, OBS link for TikTok LIVE Studio.",
-  "exe_size": 154908696,
-  "exe_sha256": "F489B58DC2BB096837C2E99DBD1A6BF3909E4DD31F62658FE6CE08AD651CFDC2",
-  "pc_download_url": "https://github.com/Exprimes/dbd-maps/releases/download/beta-2.2.7-1/DBDMapsOmni_BETA.exe"
+  "version": "2.2.6.2",
+  "display_version": "2.2.7 bêta 2",
+  "changelog": "Bêta 2 : couleur des cartes au choix (EN et FR) en bas de Paramètres > Overlay, nouvel onglet Stream, langues du traducteur dans l'onglet Traduction, section Partenaires dans les Crédits, Donne ton avis avec étoiles, bouton Idée, bug ou suggestion, rapports de plantage anonymes (désactivables).",
+  "changelog_en": "Beta 2: custom map colours (EN and FR) at the bottom of Settings > Overlay, new Stream tab, translator languages in the Translation tab, Partners section in Credits, star reviews, Idea, bug or suggestion button, anonymous crash reports (can be turned off).",
+  "exe_size": 154987842,
+  "exe_sha256": "C032A57FF4CDDF46DF050244A3F277EBA8BB83DCB9CF14CB9370D83CDF4CD31A",
+  "pc_download_url": "https://github.com/Exprimes/dbd-maps/releases/download/beta-2.2.7-2/DBDMapsOmni_BETA.exe"
 }
