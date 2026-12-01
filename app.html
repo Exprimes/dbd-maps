@@ -1543,6 +1543,11 @@
       <span class="bnav-icon">🚀</span>
       <span class="bnav-label">Mises à jour</span>
     </button>
+
+    <button class="bnav-btn" id="bnavInfos" onclick="openInfosModal()">
+      <span class="bnav-icon">ℹ️</span>
+      <span class="bnav-label">Infos</span>
+    </button>
   </nav>
 
   <!-- ==================== BOTTOM SHEET LANGUE D'APPLICATION ==================== -->
@@ -1589,6 +1594,44 @@
   </footer>
 
   <!-- MODAL VÉRIFICATEUR DE MISE À JOUR -->
+  <!-- ==================== INFOS : CRÉDITS, PARTENAIRES, DON, AVIS ==================== -->
+  <div class="modal-overlay" id="infosModal" onclick="if (event.target === this) closeInfosModal()">
+    <div class="modal-card" style="max-height:92vh; overflow-y:auto;">
+      <div class="modal-header">
+        <span class="modal-title">ℹ️ Infos & soutien</span>
+        <button class="modal-close" onclick="closeInfosModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:0.85rem; font-weight:800; color:#fff; margin-bottom:4px;">Crédits</div>
+        <div style="font-size:0.8rem; color:#c9d1d9; line-height:1.5; margin-bottom:14px;">
+          DBDMapsOmni <span id="infosVersion"></span><br>Créé et maintenu par Exprimes.
+        </div>
+
+        <div style="font-size:0.85rem; font-weight:800; color:#fff; margin-bottom:4px;">Partenaires</div>
+        <div style="margin-bottom:14px;">
+          <a href="https://www.twitch.tv/alky_ttv" target="_blank" rel="noopener" style="color:#58a6ff; font-weight:800; font-size:0.9rem;">Alky</a>
+        </div>
+
+        <div style="font-size:0.85rem; font-weight:800; color:#fff; margin-bottom:4px;">Soutenir le projet</div>
+        <div style="font-size:0.75rem; color:#8b949e; line-height:1.4; margin-bottom:8px;">DBDMapsOmni est gratuit. S'il vous aide, un don (même petit) permet de continuer à le mettre à jour. Merci !</div>
+        <a href="https://ko-fi.com/omnibyexprimes" class="btn" target="_blank" rel="noopener" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; font-weight:800; padding:11px; border-radius:10px; color:#fff; background:#db2777;">❤️ Faire un don</a>
+
+        <div style="margin-top:16px; background:#161b22; border:1px solid #5865f2; border-radius:10px; padding:12px;">
+          <div style="font-size:0.78rem; color:#c9d1d9; line-height:1.4; margin-bottom:8px;">⚠️ Pour que les boutons <b>Donner mon avis</b> et <b>Idée, bug ou suggestion</b> fonctionnent, rejoins d'abord le serveur Discord Omni.</div>
+          <a href="https://discord.gg/3tvRuWHjRy" class="btn" target="_blank" rel="noopener" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; font-weight:800; padding:11px; border-radius:10px; color:#fff; background:#5865f2;">💬 Rejoindre le Discord Omni</a>
+        </div>
+
+        <div style="font-size:0.85rem; font-weight:800; color:#fff; margin:16px 0 4px 0;">Donne ton avis</div>
+        <div style="font-size:0.75rem; color:#8b949e; line-height:1.4; margin-bottom:8px;">Laisse ton avis (et tes étoiles ⭐) dans le salon des avis de notre Discord.</div>
+        <a href="https://discord.com/channels/1559457821282541578/1559489948560924704" class="btn" target="_blank" rel="noopener" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; font-weight:800; padding:11px; border-radius:10px; color:#fff; background:#ca8a04;">⭐ Donner mon avis</a>
+
+        <div style="font-size:0.85rem; font-weight:800; color:#fff; margin:16px 0 4px 0;">Idées & bugs</div>
+        <div style="font-size:0.75rem; color:#8b949e; line-height:1.4; margin-bottom:8px;">Une idée, un bug ou une suggestion ? Dis-le-nous sur le Discord.</div>
+        <a href="https://discord.com/channels/1559457821282541578/1559458581684682842" class="btn" target="_blank" rel="noopener" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; font-weight:800; padding:11px; border-radius:10px; color:#fff; background:#2563eb;">💡 Idée, bug ou suggestion</a>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-overlay" id="updateModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -3266,6 +3309,15 @@
     function closeUpdateModal() {
       updateModal.style.display = "none";
     }
+
+    window.openInfosModal = function() {
+      const v = document.getElementById("infosVersion");
+      if (v) v.textContent = "v" + String(CURRENT_MOBILE_VERSION).replace(/\.0$/, "");
+      document.getElementById("infosModal").style.display = "flex";
+    };
+    window.closeInfosModal = function() {
+      document.getElementById("infosModal").style.display = "none";
+    };
 
     // Le nouveau design n'a plus de bouton dans l'en-tête : sans « ?. » tout le code qui suit (barre du bas, FR/EN, DBDLeague) ne se chargeait pas.
     btnHeaderUpdate?.addEventListener("click", openUpdateModal);
