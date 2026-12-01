@@ -1,9 +1,9 @@
 {
-  "version": "2.2.6.3",
-  "display_version": "2.2.7 bêta 3",
-  "changelog": "Bêta 3 : le pseudo d'Alky dans les Crédits ouvre sa chaîne Twitch. Contient aussi tout de la bêta 2 : couleur des cartes, onglet Stream, Donne ton avis, Idée, bug ou suggestion.",
-  "changelog_en": "Beta 3: Alky's name in Credits opens his Twitch channel. Also includes everything from beta 2: map colours, Stream tab, reviews, Idea, bug or suggestion.",
-  "exe_size": 154986785,
-  "exe_sha256": "0472DE9590C665CE50676BFBAD0754425CFE8EA0140FB22FD9E3495D2554E3C1",
-  "pc_download_url": "https://github.com/Exprimes/dbd-maps/releases/download/beta-2.2.7-3/DBDMapsOmni_BETA.exe"
+  "version": "2.2.6.4",
+  "display_version": "2.2.7 bêta 4",
+  "changelog": "Bêta 4 : la carte sur OBS revient toute seule, détection même avec une fenêtre devant le jeu, TAB fiable et corrige la carte, fenêtre redimensionnable, pack Maps Streamer EN/FR en option (Paramètres > Stream), Midwich en couleur, boutons de manette pour les raccourcis, onglet DBDLeague toujours affiché, textes plus clairs.",
+  "changelog_en": "Beta 4: the OBS map comes back by itself, detection even with a window over the game, reliable TAB that fixes the map, resizable window, optional Maps Streamer EN/FR pack (Settings > Stream), Midwich in colour, controller buttons for shortcuts, DBDLeague tab always shown, clearer texts.",
+  "exe_size": 173566090,
+  "exe_sha256": "A6AC9A74E56A7C0B9D7238423D205A440E607FCEDED9134C6BCAAF24A87CE4A5",
+  "pc_download_url": "https://github.com/Exprimes/dbd-maps/releases/download/beta-2.2.7-4/DBDMapsOmni_BETA.exe"
 }
