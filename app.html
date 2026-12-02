@@ -1350,6 +1350,366 @@
       from { transform: translateY(100%); }
       to { transform: translateY(0); }
     }
+
+    /* ==========================================================================
+       HUB BENTO V3 — ARCHITECTURE ÉVOLUTIVE MODULAIRE
+       ========================================================================== */
+    body {
+      background-color: #08090f !important;
+      padding-bottom: max(76px, calc(env(safe-area-inset-bottom, 0px) + 68px)) !important;
+    }
+
+    header {
+      background: rgba(14, 16, 28, 0.96) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+      padding: max(12px, calc(env(safe-area-inset-top, 0px) + 10px)) 14px 10px 14px !important;
+    }
+
+    .top-bar {
+      margin-bottom: 0 !important;
+      gap: 8px;
+    }
+
+    .header-left-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .btn-hub-back {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 9px;
+      background: #171a2b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn-hub-back:active {
+      transform: scale(0.94);
+      background: #222740;
+    }
+
+    .header-page-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-live-sub {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+    .header-live-sub .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2ea043;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 32px !important;
+      height: 32px !important;
+      border-radius: 9px !important;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-header-lang,
+    .btn-header-oled,
+    .btn-header-sync {
+      height: 32px;
+      border-radius: 9px !important;
+      background: #171a2b !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      color: #f4f4f8 !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-header-oled,
+    .btn-header-sync {
+      width: 32px;
+      padding: 0 !important;
+    }
+    .btn-header-oled.active {
+      background: rgba(16, 185, 129, 0.18) !important;
+      border-color: #10b981 !important;
+      color: #34d399 !important;
+    }
+
+    #mapsHeaderControls {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lang-segmented-bar {
+      background: #121524 !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      margin-top: 0 !important;
+    }
+    .seg-btn.active {
+      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35) !important;
+    }
+
+    /* HUB BENTO VIEW */
+    #hubView {
+      padding: 14px 16px 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .hub-lobby-banner {
+      background: #121524;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .hub-lobby-banner.connected {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.38);
+    }
+    .hub-lobby-banner:active {
+      transform: scale(0.98);
+    }
+    .hub-lobby-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .hub-lobby-sub {
+      font-size: 0.76rem;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+    .hub-lobby-banner.connected .hub-lobby-sub {
+      color: #6ee7b7;
+    }
+    .hub-lobby-cta {
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: #8b5cf6;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .hub-lobby-banner.connected .hub-lobby-cta {
+      background: #238636;
+    }
+
+    .hub-quick-search {
+      background: #121524;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 13px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #9ca3af;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+    }
+    .hub-quick-search:active {
+      border-color: #8b5cf6;
+    }
+
+    .hub-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 2px 0 2px;
+    }
+    .hub-section-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #9ca3af;
+    }
+    .hub-section-ver {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #c4b5fd;
+    }
+
+    .hub-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .hub-tile {
+      background: #121524;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      color: #ffffff;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .hub-tile[hidden] {
+      display: none !important;
+    }
+    .hub-tile:active {
+      transform: scale(0.97);
+      border-color: #8b5cf6;
+    }
+    .hub-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .hub-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: rgba(139, 92, 246, 0.16);
+      color: #c4b5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hub-icon-box.amber {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+    }
+    .hub-icon-box.emerald {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+    }
+    .hub-icon-box.blue {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+    }
+    .hub-badge {
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .hub-tile-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .hub-tile-sub {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+
+    .hub-footer-note {
+      margin-top: 4px;
+      padding: 12px 4px 4px 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.75rem;
+      color: #8b949e;
+    }
+
+    /* BOTTOM NAVIGATION BAR (3 ANCRES HUB BENTO) */
+    .bottom-nav-bar {
+      background: rgba(14, 16, 28, 0.97) !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+      padding: 5px 10px env(safe-area-inset-bottom, 0px) 10px !important;
+      gap: 6px;
+    }
+    .bnav-btn {
+      border-radius: 12px;
+      height: 46px !important;
+      margin: auto 0;
+      color: #9ca3af !important;
+      font-size: 0.75rem !important;
+      gap: 3px !important;
+    }
+    .bnav-btn.active {
+      color: #c4b5fd !important;
+      background: rgba(139, 92, 246, 0.14) !important;
+    }
+    .bnav-btn.active.league-active {
+      color: #fbbf24 !important;
+      background: rgba(245, 158, 11, 0.14) !important;
+    }
+    .bnav-dot-green {
+      top: -1px !important;
+      right: -3px !important;
+    }
+
+    /* CARDS REFINEMENT */
+    .map-card {
+      background-color: #121524 !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+    .map-card-info {
+      background: #121524 !important;
+    }
+
+    /* OLED PURE BLACK OVERRIDES FOR HUB BENTO */
+    body.oled-mode {
+      background-color: #000000 !important;
+    }
+    body.oled-mode header,
+    body.oled-mode .bottom-nav-bar {
+      background: #000000 !important;
+      border-color: #1c1f26 !important;
+    }
+    body.oled-mode .hub-tile,
+    body.oled-mode .hub-quick-search,
+    body.oled-mode .hub-lobby-banner:not(.connected),
+    body.oled-mode .lang-segmented-bar,
+    body.oled-mode .map-card,
+    body.oled-mode .map-card-info,
+    body.oled-mode .league-card {
+      background: #050507 !important;
+      border-color: #1f2430 !important;
+    }
 </style>
 </head>
 <body>
@@ -1365,51 +1725,176 @@
 
   <header>
     <div class="top-bar">
-      <div class="brand">
-        <img src="app_icon.png?v=2.2.5" alt="Logo">
-        <div class="title-group">
-          <h1>DBDMapsOmni</h1>
+      <div class="header-left-group">
+        <button id="btnHubBack" class="btn-hub-back" onclick="switchMainTab('hub')" style="display:none;" title="Retour à l'accueil Hub">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <span>Hub</span>
+        </button>
+        <div class="brand" id="headerBrandGroup">
+          <img src="app_icon.png?v=2.2.5" alt="Logo">
+          <div class="title-group">
+            <h1>DBDMapsOmni</h1>
+            <div class="header-live-sub" id="headerLiveSub">v2.2.6 • 88 Cartes</div>
+          </div>
         </div>
+        <div class="header-page-title" id="headerPageTitle" style="display:none;">Cartes</div>
       </div>
+
       <div class="header-actions">
         <!-- Sélecteur de Langue d'application -->
         <button class="btn-header-lang" id="btnHeaderLang" onclick="openLangSheet()" title="Changer la langue">
-          <span id="headerLangFlag">🇫🇷</span>
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+          <span id="headerLangFlag" style="display:none;">🇫🇷</span>
           <span id="headerLangText">FR</span>
         </button>
-        <button class="btn-header-oled" id="btnHeaderOled" title="Mode Éco Batterie OLED (Noir Pur 100%)">🌙</button>
-        <button class="btn-header-sync" id="btnHeaderSync" title="Vérifier nouvelles cartes">🔄</button>
+        <button class="btn-header-oled" id="btnHeaderOled" title="Mode Éco Batterie OLED (Noir Pur 100%)">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <button class="btn-header-sync" id="btnHeaderSync" title="Vérifier nouvelles cartes">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
       </div>
     </div>
 
-    <!-- Barre de recherche rapide -->
-    <div class="search-box">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="Rechercher une carte..." autocomplete="off">
-      <button class="clear-btn" id="clearBtn">✕</button>
-    </div>
-    <button class="btn-scan-open" id="btnScan" hidden>📷 Scanner la map</button>
+    <div id="mapsHeaderControls" style="display:none;">
+      <!-- Barre de recherche rapide -->
+      <div class="search-box">
+        <span class="search-icon">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </span>
+        <input type="text" id="searchInput" placeholder="Rechercher une carte..." autocomplete="off">
+        <button class="clear-btn" id="clearBtn">✕</button>
+      </div>
+      <button class="btn-scan-open" id="btnScan" hidden>📷 Scanner la map</button>
 
-    <!-- Sélecteur Segmenté 44 Cartes FR / 44 Cartes EN -->
-    <div class="lang-segmented-bar" id="langSegmentedBar">
-      <button class="seg-btn active" id="segBtnFr" onclick="selectMapLanguage('FR')">
-        <span>🇫🇷 Cartes FR</span>
-        <span class="seg-badge">44</span>
-      </button>
-      <button class="seg-btn" id="segBtnEn" onclick="selectMapLanguage('EN')">
-        <span>🇬🇧 Cartes EN</span>
-        <span class="seg-badge">44</span>
-      </button>
-    </div>
+      <!-- Sélecteur Segmenté 44 Cartes FR / 44 Cartes EN -->
+      <div class="lang-segmented-bar" id="langSegmentedBar">
+        <button class="seg-btn active" id="segBtnFr" onclick="selectMapLanguage('FR')">
+          <span>Cartes FR</span>
+          <span class="seg-badge">44</span>
+        </button>
+        <button class="seg-btn" id="segBtnEn" onclick="selectMapLanguage('EN')">
+          <span>Cartes EN</span>
+          <span class="seg-badge">44</span>
+        </button>
+      </div>
 
-    <!-- Dropdown caché pour compatibilité JS existante -->
-    <select id="mapLangSelect" style="display:none;">
-      <option value="FR" selected>FR</option>
-      <option value="EN">EN</option>
-    </select>
+      <!-- Dropdown caché pour compatibilité JS existante -->
+      <select id="mapLangSelect" style="display:none;">
+        <option value="FR" selected>FR</option>
+        <option value="EN">EN</option>
+      </select>
+    </div>
   </header>
 
-  <main>
+  <!-- ==================== VUE ACCUEIL : HUB BENTO MODULAIRE ==================== -->
+  <section id="hubView">
+    <div class="hub-lobby-banner" id="hubLobbyBanner" onclick="openLobbyModal()">
+      <div>
+        <div class="hub-lobby-title" id="hubLobbyTitle">Lobby Manager (4 Joueurs)</div>
+        <div class="hub-lobby-sub" id="hubLobbySub">Créer ou rejoindre une escouade PC / Mobile</div>
+      </div>
+      <span class="hub-lobby-cta" id="hubLobbyCta">Lobby</span>
+    </div>
+
+    <button class="hub-quick-search" id="hubQuickSearch" onclick="focusMapsSearch()">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      <span id="hubQuickSearchText">Rechercher parmi 88 cartes FR / EN...</span>
+    </button>
+
+    <div class="hub-section-head">
+      <span class="hub-section-label" id="hubSectionLabel">Modules DBDMapsOmni</span>
+      <span class="hub-section-ver" id="hubHeaderVerBadge">v2.2.6</span>
+    </div>
+
+    <div class="hub-bento-grid">
+      <button class="hub-tile" onclick="switchMainTab('maps')">
+        <div class="hub-tile-top">
+          <div class="hub-icon-box">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          </div>
+          <span class="hub-badge">88</span>
+        </div>
+        <div>
+          <div class="hub-tile-title" id="hubTileMapsTitle">Cartes</div>
+          <div class="hub-tile-sub" id="hubTileMapsSub">44 FR / 44 EN</div>
+        </div>
+      </button>
+
+      <button class="hub-tile" onclick="switchMainTab('league')">
+        <div class="hub-tile-top">
+          <div class="hub-icon-box amber">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4l2.5 2.5M9 3h6"/></svg>
+          </div>
+          <span class="hub-badge">57</span>
+        </div>
+        <div>
+          <div class="hub-tile-title">DBDLeague</div>
+          <div class="hub-tile-sub" id="hubTileLeagueSub">Chrono &amp; 57 Maps</div>
+        </div>
+      </button>
+
+      <button class="hub-tile" onclick="openLobbyModal()">
+        <div class="hub-tile-top">
+          <div class="hub-icon-box emerald">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <span class="hub-badge" id="hubLobbyTileBadge">OFF</span>
+        </div>
+        <div>
+          <div class="hub-tile-title">Lobby</div>
+          <div class="hub-tile-sub" id="hubTileLobbySub">Escouade 4 Joueurs</div>
+        </div>
+      </button>
+
+      <button class="hub-tile" id="hubScanTile" hidden onclick="openScan()">
+        <div class="hub-tile-top">
+          <div class="hub-icon-box">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+          </div>
+          <span class="hub-badge">OCR</span>
+        </div>
+        <div>
+          <div class="hub-tile-title" id="hubTileScanTitle">Scanner la map</div>
+          <div class="hub-tile-sub" id="hubTileScanSub">Caméra en direct</div>
+        </div>
+      </button>
+
+      <button class="hub-tile" onclick="openUpdateModal()">
+        <div class="hub-tile-top">
+          <div class="hub-icon-box">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          </div>
+          <span class="hub-badge" id="hubVersionBadge">v2.2.6</span>
+        </div>
+        <div>
+          <div class="hub-tile-title" id="hubTileUpdatesTitle">Mises à jour</div>
+          <div class="hub-tile-sub" id="hubTileUpdatesSub">Vérifier la version</div>
+        </div>
+      </button>
+
+      <button class="hub-tile" onclick="openInfosModal()">
+        <div class="hub-tile-top">
+          <div class="hub-icon-box blue">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-4m0-4h.01"/></svg>
+          </div>
+        </div>
+        <div>
+          <div class="hub-tile-title" id="hubTileInfosTitle">Infos &amp; soutien</div>
+          <div class="hub-tile-sub">Alky, Ko-fi, Discord</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="hub-footer-note">
+      <span id="footerVersionText">DBDMapsOmni • By Exprimes</span>
+      <button class="footer-update-btn" id="btnFooterUpdate">
+        <span>Vérifier les mises à jour</span>
+      </button>
+    </div>
+  </section>
+
+  <main style="display:none;">
     <div class="section-header">
       <div style="display:flex; align-items:center; gap:8px;">
         <span class="section-title">Cartes Disponibles</span>
@@ -1516,37 +2001,30 @@
 
   </div>
 
-  <!-- ==================== BARRE DE NAVIGATION BASSE (ONE-THUMB) ==================== -->
+  <!-- ==================== BARRE DE NAVIGATION BASSE (HUB BENTO 3 ANCRES) ==================== -->
   <nav class="bottom-nav-bar" id="bottomNavBar">
-    <button class="bnav-btn active" id="bnavMaps" onclick="switchMainTab('maps')">
-      <span class="bnav-icon">🗺️</span>
-      <span class="bnav-label">Cartes</span>
-    </button>
-    
-    <button class="bnav-btn" id="bnavLeague" onclick="switchMainTab('league')">
-      <div class="bnav-icon-wrap">
-        <span class="bnav-icon">⚔️</span>
-        <span class="bnav-dot"></span>
-      </div>
-      <span class="bnav-label">DBDLeague</span>
-    </button>
-    
-    <button class="bnav-btn" id="bnavLobby" onclick="openLobbyModal()">
-      <div class="bnav-icon-wrap">
-        <span class="bnav-icon">📡</span>
-        <span id="bnavLobbyDot" class="bnav-dot-green" style="display:none;"></span>
-      </div>
-      <span class="bnav-label">Lobby</span>
-    </button>
-    
-    <button class="bnav-btn" id="bnavUpdates" onclick="openUpdateModal()">
-      <span class="bnav-icon">🚀</span>
-      <span class="bnav-label">Mises à jour</span>
+    <button class="bnav-btn active" id="bnavHub" onclick="switchMainTab('hub')">
+      <span class="bnav-icon">
+        <svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </span>
+      <span class="bnav-label" id="bnavHubLbl">Accueil</span>
     </button>
 
-    <button class="bnav-btn" id="bnavInfos" onclick="openInfosModal()">
-      <span class="bnav-icon">ℹ️</span>
-      <span class="bnav-label">Infos</span>
+    <button class="bnav-btn" id="bnavMaps" onclick="switchMainTab('maps')">
+      <span class="bnav-icon">
+        <svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+      </span>
+      <span class="bnav-label" id="bnavMapsLbl">Cartes</span>
+    </button>
+
+    <button class="bnav-btn" id="bnavMenu" onclick="switchMainTab('hub')">
+      <div class="bnav-icon-wrap">
+        <span class="bnav-icon">
+          <svg width="19" height="19" fill="currentColor" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
+        </span>
+        <span id="bnavLobbyDot" class="bnav-dot-green" style="display:none;"></span>
+      </div>
+      <span class="bnav-label" id="bnavMenuLbl">Menu</span>
     </button>
   </nav>
 
@@ -1584,14 +2062,6 @@
     </div>
   </div>
 
-
-  <footer>
-    <span id="footerVersionText">DBDMapsOmni • By Exprimes</span>
-    <button class="footer-update-btn" id="btnFooterUpdate">
-      <span>🚀</span>
-      <span>Vérifier les mises à jour</span>
-    </button>
-  </footer>
 
   <!-- MODAL VÉRIFICATEUR DE MISE À JOUR -->
   <!-- ==================== INFOS : CRÉDITS, PARTENAIRES, DON, AVIS ==================== -->
@@ -1984,7 +2454,6 @@
         document.body.classList.add("oled-mode");
         if (btnHeaderOled) {
           btnHeaderOled.classList.add("active");
-          btnHeaderOled.innerHTML = "🌙";
           btnHeaderOled.title = "Mode Éco OLED actif (Noir Pur 100%) - Cliquez pour désactiver";
         }
         if (oledStatusBadge) oledStatusBadge.style.display = "inline-flex";
@@ -1993,7 +2462,6 @@
         document.body.classList.remove("oled-mode");
         if (btnHeaderOled) {
           btnHeaderOled.classList.remove("active");
-          btnHeaderOled.innerHTML = "🌙";
           btnHeaderOled.title = "Activer le Mode Éco OLED (Noir Pur 100%)";
         }
         if (oledStatusBadge) oledStatusBadge.style.display = "none";
@@ -2026,15 +2494,38 @@
     }
 
     function updateLanguageUI() {
-      if (currentLanguage === "EN") {
-        if (sectionTitleEl) sectionTitleEl.textContent = "Available Maps";
-        if (searchInput) searchInput.placeholder = "Search a map...";
-        if (mapCountBadge) mapCountBadge.textContent = "44 Maps (EN)";
-      } else {
-        if (sectionTitleEl) sectionTitleEl.textContent = "Cartes Disponibles";
-        if (searchInput) searchInput.placeholder = "Rechercher une carte...";
-        if (mapCountBadge) mapCountBadge.textContent = "44 Cartes (FR)";
-      }
+      const en = currentLanguage === "EN";
+      if (sectionTitleEl) sectionTitleEl.textContent = en ? "Available Maps" : "Cartes Disponibles";
+      if (searchInput) searchInput.placeholder = en ? "Search a map..." : "Rechercher une carte...";
+      if (mapCountBadge) mapCountBadge.textContent = en ? "44 Maps (EN)" : "44 Cartes (FR)";
+
+      const hdrTxt = document.getElementById("headerLangText");
+      if (hdrTxt) hdrTxt.textContent = currentLanguage;
+      const segFr = document.getElementById("segBtnFr");
+      const segEn = document.getElementById("segBtnEn");
+      if (segFr) segFr.classList.toggle("active", !en);
+      if (segEn) segEn.classList.toggle("active", en);
+
+      const quickTxt = document.getElementById("hubQuickSearchText");
+      if (quickTxt) quickTxt.textContent = en ? "Search 88 FR / EN maps..." : "Rechercher parmi 88 cartes FR / EN...";
+      const tMaps = document.getElementById("hubTileMapsTitle");
+      if (tMaps) tMaps.textContent = en ? "Maps" : "Cartes";
+      const tUpdates = document.getElementById("hubTileUpdatesTitle");
+      if (tUpdates) tUpdates.textContent = en ? "Updates" : "Mises à jour";
+      const tUpdatesSub = document.getElementById("hubTileUpdatesSub");
+      if (tUpdatesSub) tUpdatesSub.textContent = en ? "Check version" : "Vérifier la version";
+      const tInfos = document.getElementById("hubTileInfosTitle");
+      if (tInfos) tInfos.textContent = en ? "Info & support" : "Infos & soutien";
+      const tScan = document.getElementById("hubTileScanTitle");
+      if (tScan) tScan.textContent = en ? "Scan map" : "Scanner la map";
+      const tScanSub = document.getElementById("hubTileScanSub");
+      if (tScanSub) tScanSub.textContent = en ? "Live camera" : "Caméra en direct";
+      const navHubLbl = document.getElementById("bnavHubLbl");
+      if (navHubLbl) navHubLbl.textContent = en ? "Home" : "Accueil";
+      const navMapsLbl = document.getElementById("bnavMapsLbl");
+      if (navMapsLbl) navMapsLbl.textContent = en ? "Maps" : "Cartes";
+      const pageTitleEl = document.getElementById("headerPageTitle");
+      if (pageTitleEl && window.__activeMainTab === "maps") pageTitleEl.textContent = en ? "Maps" : "Cartes";
     }
 
     updateLanguageUI();
@@ -2207,7 +2698,11 @@
     const SCAN_TIP = scanTip.textContent;
     let scanStream = null;
     let ocrWorkerPromise = null;
-    if (SCAN_ENABLED) btnScan.hidden = false;
+    if (SCAN_ENABLED) {
+      btnScan.hidden = false;
+      const hubScanTile = document.getElementById("hubScanTile");
+      if (hubScanTile) hubScanTile.hidden = false;
+    }
 
     function loadOcrWorker() {
       if (!ocrWorkerPromise) {
@@ -2503,6 +2998,7 @@
         lobbyJoinForm.style.display = "block";
         if (inputPlayerPseudo) inputPlayerPseudo.value = getLocalPlayerName();
       }
+      if (typeof syncHubLobbyState === "function") syncHubLobbyState();
     }
 
     const RELAY_SERVERS = [
@@ -2598,6 +3094,7 @@
         }
         squadContainer.appendChild(slotEl);
       }
+      if (typeof syncHubLobbyState === "function") syncHubLobbyState();
     }
 
     function escapeHtml(str) {
@@ -3232,6 +3729,11 @@
       if (badgeEl) badgeEl.textContent = "v" + disp;
       const footerVerEl = document.getElementById("footerVersionText");
       if (footerVerEl) footerVerEl.textContent = "DBDMapsOmni • v" + disp;
+      const hubVerEl = document.getElementById("hubVersionBadge");
+      if (hubVerEl) hubVerEl.textContent = "v" + disp;
+      const hubHdrVerEl = document.getElementById("hubHeaderVerBadge");
+      if (hubHdrVerEl) hubHdrVerEl.textContent = "v" + disp;
+      if (typeof syncHubLobbyState === "function") syncHubLobbyState();
     }
     refreshVersionDisplays();
 
@@ -3537,28 +4039,87 @@
       filterMaps();
     };
 
+    window.__activeMainTab = "hub";
+
     window.switchMainTab = function(tab) {
+      window.__activeMainTab = tab;
+      const viewHub = document.getElementById("hubView");
       const viewMaps = document.querySelector("main");
       const viewLeague = document.getElementById("dbdLeagueView");
+      const mapsControls = document.getElementById("mapsHeaderControls");
+      const btnHubBack = document.getElementById("btnHubBack");
+      const brandGroup = document.getElementById("headerBrandGroup");
+      const pageTitle = document.getElementById("headerPageTitle");
+      const bnavHub = document.getElementById("bnavHub");
       const bnavMaps = document.getElementById("bnavMaps");
-      const bnavLeague = document.getElementById("bnavLeague");
-      const langBar = document.getElementById("langSegmentedBar");
+      const bnavMenu = document.getElementById("bnavMenu");
 
-      if (tab === "maps") {
-        if (viewMaps) viewMaps.style.display = "block";
-        if (viewLeague) viewLeague.style.display = "none";
-        if (langBar) langBar.style.display = "flex";
-        if (bnavMaps) bnavMaps.className = "bnav-btn active";
-        if (bnavLeague) bnavLeague.className = "bnav-btn";
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (tab === "league") {
-        if (viewMaps) viewMaps.style.display = "none";
-        if (viewLeague) viewLeague.style.display = "flex";
-        if (langBar) langBar.style.display = "none";
-        if (bnavMaps) bnavMaps.className = "bnav-btn";
-        if (bnavLeague) bnavLeague.className = "bnav-btn active league-active";
-        initLeagueMaps();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+      if (viewHub) viewHub.style.display = tab === "hub" ? "flex" : "none";
+      if (viewMaps) viewMaps.style.display = tab === "maps" ? "block" : "none";
+      if (viewLeague) viewLeague.style.display = tab === "league" ? "flex" : "none";
+      if (mapsControls) mapsControls.style.display = tab === "maps" ? "flex" : "none";
+
+      if (btnHubBack) btnHubBack.style.display = tab === "hub" ? "none" : "inline-flex";
+      if (brandGroup) brandGroup.style.display = tab === "hub" ? "flex" : "none";
+      if (pageTitle) {
+        pageTitle.style.display = tab === "hub" ? "none" : "block";
+        if (tab === "maps") pageTitle.textContent = currentLanguage === "EN" ? "Maps" : "Cartes";
+        else if (tab === "league") pageTitle.textContent = "DBDLeague";
+      }
+
+      if (bnavHub) bnavHub.className = tab === "hub" ? "bnav-btn active" : "bnav-btn";
+      if (bnavMaps) bnavMaps.className = tab === "maps" ? "bnav-btn active" : "bnav-btn";
+      if (bnavMenu) bnavMenu.className = tab === "league" ? "bnav-btn active league-active" : "bnav-btn";
+
+      if (tab === "league") initLeagueMaps();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.focusMapsSearch = function() {
+      switchMainTab("maps");
+      setTimeout(() => {
+        if (searchInput) searchInput.focus();
+      }, 60);
+    };
+
+    window.syncHubLobbyState = function() {
+      const banner = document.getElementById("hubLobbyBanner");
+      const title = document.getElementById("hubLobbyTitle");
+      const sub = document.getElementById("hubLobbySub");
+      const cta = document.getElementById("hubLobbyCta");
+      const tileBadge = document.getElementById("hubLobbyTileBadge");
+      const hdrSub = document.getElementById("headerLiveSub");
+      const bnavDot = document.getElementById("bnavLobbyDot");
+      const dispVer = toDisplayVer(CURRENT_MOBILE_VERSION);
+      const memberCount = Object.keys(lobbyMembers || {}).length || 1;
+
+      if (currentLobbyCode) {
+        if (banner) banner.classList.add("connected");
+        if (title) title.textContent = "Lobby Actif : " + currentLobbyCode;
+        if (sub) {
+          const mapPart = lastSyncedMapName ? " • " + lastSyncedMapName : "";
+          sub.textContent = `${memberCount}/4 Joueurs${mapPart}`;
+        }
+        if (cta) cta.textContent = "Ouvrir";
+        if (tileBadge) {
+          tileBadge.textContent = `${memberCount}/4`;
+          tileBadge.style.background = "rgba(16, 185, 129, 0.25)";
+          tileBadge.style.color = "#6ee7b7";
+        }
+        if (hdrSub) hdrSub.innerHTML = `<span class="dot-live"></span><span>Lobby ${escapeHtml(currentLobbyCode)} (${memberCount}/4)</span>`;
+        if (bnavDot) bnavDot.style.display = "block";
+      } else {
+        if (banner) banner.classList.remove("connected");
+        if (title) title.textContent = "Lobby Manager (4 Joueurs)";
+        if (sub) sub.textContent = "Créer ou rejoindre une escouade PC / Mobile";
+        if (cta) cta.textContent = "Lobby";
+        if (tileBadge) {
+          tileBadge.textContent = "OFF";
+          tileBadge.style.background = "";
+          tileBadge.style.color = "";
+        }
+        if (hdrSub) hdrSub.textContent = `v${dispVer} • 88 Cartes`;
+        if (bnavDot) bnavDot.style.display = "none";
       }
     };
 
@@ -3819,6 +4380,13 @@
       diffText.style.color = "#e6edf3";
       showToast("Match réinitialisé.");
     };
+
+    // Initialisation Hub Bento V3 au chargement
+    try {
+      updateLanguageUI();
+      syncHubLobbyState();
+      switchMainTab("hub");
+    } catch (e) {}
 </script>
 <script>
   // Anciennes applis Android (avant la 2.2.6) : WebView (« wv ») sans la marque « DBDMapsOmniApp » de la nouvelle appli.
