@@ -1,9 +1,9 @@
 {
-  "version": "2.2.6.4",
-  "display_version": "2.2.7 bêta 4",
-  "changelog": "Bêta 4 : la carte sur OBS revient toute seule, détection même avec une fenêtre devant le jeu, TAB fiable et corrige la carte, fenêtre redimensionnable, pack Maps Streamer EN/FR en option (Paramètres > Stream), Midwich en couleur, boutons de manette pour les raccourcis, onglet DBDLeague toujours affiché, textes plus clairs.",
-  "changelog_en": "Beta 4: the OBS map comes back by itself, detection even with a window over the game, reliable TAB that fixes the map, resizable window, optional Maps Streamer EN/FR pack (Settings > Stream), Midwich in colour, controller buttons for shortcuts, DBDLeague tab always shown, clearer texts.",
-  "exe_size": 173566090,
-  "exe_sha256": "A6AC9A74E56A7C0B9D7238423D205A440E607FCEDED9134C6BCAAF24A87CE4A5",
-  "pc_download_url": "https://github.com/Exprimes/dbd-maps/releases/download/beta-2.2.7-4/DBDMapsOmni_BETA.exe"
+  "version": "2.2.6.5",
+  "display_version": "2.2.7 bêta 5",
+  "changelog": "Bêta 5 : nouvelle carte Hartshorne Mall / Centre Commercial Hartshorne (packs EN, FR et Streamer, reconnue par la détection), nouveau design du logiciel, textes plus grands et plus lisibles, icônes de la barre de gauche visibles, bouton « Voir toutes les cartes » dans DBDLeague, case « Afficher sur l'Overlay en jeu » du chrono remontée en haut, noms FR sur 2 lignes dans le pack Streamer (RPD Est, RPD Ouest, Toba Landing).",
+  "changelog_en": "Beta 5: new map Hartshorne Mall (EN, FR and Streamer packs, recognized by detection), new app design, bigger and easier-to-read texts, visible sidebar icons, \"See all maps\" button in DBDLeague, stopwatch \"Show on In-Game Overlay\" checkbox moved to the top, French names on 2 lines in the Streamer pack (RPD East, RPD West, Toba Landing).",
+  "exe_size": 176175110,
+  "exe_sha256": "E865CCE9E419693F33BBC6B4C29188A13D15C890EE13F95A10260EFE7018AFBD",
+  "pc_download_url": "https://github.com/Exprimes/dbd-maps/releases/download/beta-2.2.7-5/DBDMapsOmni_BETA.exe"
 }
