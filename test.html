@@ -1,0 +1,4544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DBDMapsOmni">
+  <link rel="apple-touch-icon" href="app_icon.png?v=2.2.5">
+  <link rel="manifest" href="manifest.json">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>DBDMapsOmni TEST — v3 Ruban + Contexte</title>
+  <meta name="description" content="Page de test mobile DBDMapsOmni — Architecture 3 Ruban horizontal + Barre contextuelle.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://exprimes.github.io/dbd-maps/app.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Omni Community • DBDMapsOmni">
+  <meta property="og:title" content="DBDMapsOmni • 44 Cartes HD en direct">
+  <meta property="og:description" content="Application web compagnon pour Dead by Daylight avec 44 cartes HD et Lobby synchronisé.">
+  <meta property="og:url" content="https://exprimes.github.io/dbd-maps/app.html">
+  <meta property="og:image" content="https://exprimes.github.io/dbd-maps/omni_logo.jpg">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #0d1117;
+      color: #e6edf3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(180deg, #161b22 0%, #0d1117 100%);
+      padding: 10px 16px 12px 16px;
+      padding-top: max(14px, calc(env(safe-area-inset-top, 0px) + 12px));
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      border-bottom: 1px solid #30363d;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .title-group {
+      display: flex;
+      flex-direction: column;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .title-group h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #e74c3c;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+      margin: 0;
+      white-space: nowrap;
+    }
+    .title-group span {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #f1c40f;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .brand-omni-tag {
+      color: #f1c40f;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-left: 3px;
+    }
+    @media (max-width: 440px) {
+      header {
+        padding: 8px 10px 10px 10px;
+        padding-top: max(10px, calc(env(safe-area-inset-top, 0px) + 8px));
+        padding-left: max(10px, env(safe-area-inset-left, 0px));
+        padding-right: max(10px, env(safe-area-inset-right, 0px));
+      }
+      .brand {
+        gap: 6px;
+      }
+      .brand img {
+        width: 24px;
+        height: 24px;
+      }
+      .title-group h1 {
+        font-size: 0.92rem;
+      }
+      .brand-omni-tag {
+        display: none;
+      }
+      .header-actions {
+        gap: 7px;
+      }
+      .btn-header-lobby {
+        padding: 5px 8px;
+        font-size: 0.74rem;
+        min-height: 32px;
+        border-radius: 16px;
+        gap: 4px;
+      }
+      .btn-header-oled,
+      .btn-header-sync,
+      .btn-header-update {
+        width: 33px;
+        height: 33px;
+        min-width: 33px;
+        font-size: 0.88rem;
+      }
+    }
+    @media (max-width: 360px) {
+      .header-actions {
+        gap: 5px;
+      }
+      .btn-header-lobby {
+        padding: 4px 6px;
+        font-size: 0.70rem;
+      }
+      .btn-header-oled,
+      .btn-header-sync,
+      .btn-header-update {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        font-size: 0.80rem;
+      }
+    }
+    .btn-header-lobby {
+      background-color: #21262d;
+      color: #58a6ff;
+      border: 1px solid #30363d;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 18px;
+      min-height: 36px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-header-lobby.active {
+      background-color: #238636;
+      color: #fff;
+      border-color: #2ea043;
+    }
+        .btn-header-oled {
+      background-color: #21262d;
+      color: #8b949e;
+      border: 1px solid #30363d;
+      width: 36px;
+      height: 36px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+    .btn-header-oled:active {
+      transform: scale(0.92);
+    }
+    .btn-header-oled.active {
+      background-color: #000000;
+      color: #3fb950;
+      border-color: #2ea043;
+      box-shadow: 0 0 10px rgba(46, 160, 67, 0.45);
+    }
+
+    /* =========================================================================
+       MODE ULTRA-NOIR OLED PUR 100% (ÉCONOMIE DE BATTERIE ÉCRANS OLED / AMOLED)
+       ========================================================================= */
+    body.oled-mode {
+      background-color: #000000 !important;
+      color: #f0f6fc !important;
+    }
+    body.oled-mode header {
+      background: #000000 !important;
+      border-bottom: 1px solid #1a1e24 !important;
+    }
+    body.oled-mode .search-box input {
+      background-color: #050505 !important;
+      border: 1px solid #22262d !important;
+    }
+    body.oled-mode .search-box input:focus {
+      border-color: #3fb950 !important;
+    }
+    body.oled-mode .lang-selector-bar {
+      background: transparent !important;
+    }
+    body.oled-mode .lang-selector-wrapper {
+      background-color: #050505 !important;
+      border: 1px solid #22262d !important;
+    }
+    body.oled-mode .lang-dropdown {
+      background-color: #050505 !important;
+      color: #fff !important;
+    }
+    body.oled-mode .map-card {
+      background-color: #050505 !important;
+      border: 1px solid #1c2128 !important;
+    }
+    body.oled-mode .map-card:active {
+      border-color: #3fb950 !important;
+    }
+    body.oled-mode .map-thumb-wrap {
+      background-color: #000000 !important;
+    }
+    body.oled-mode footer {
+      background-color: #000000 !important;
+      border-top: 1px solid #161b22 !important;
+    }
+    body.oled-mode .footer-update-btn {
+      background: #050505 !important;
+      border-color: #22262d !important;
+    }
+    body.oled-mode .modal-content {
+      background-color: #000000 !important;
+      border: 1px solid #22262d !important;
+    }
+    body.oled-mode .modal-header {
+      background-color: #000000 !important;
+      border-bottom: 1px solid #161b22 !important;
+    }
+    body.oled-mode .lobby-active-box {
+      background-color: #050505 !important;
+      border-color: #22262d !important;
+    }
+    body.oled-mode #viewerModal {
+      background-color: #000000 !important;
+    }
+    body.oled-mode .viewer-header {
+      background: rgba(0, 0, 0, 0.98) !important;
+      border-bottom: 1px solid #1a1e24 !important;
+    }
+    body.oled-mode .btn-floating-back {
+      background: rgba(0, 0, 0, 0.92) !important;
+      border-color: #22262d !important;
+    }
+
+    .btn-header-sync {
+      background-color: #21262d;
+      color: #8b949e;
+      border: 1px solid #30363d;
+      width: 36px;
+      height: 36px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-header-sync:active {
+      transform: rotate(180deg);
+      transition: transform 0.3s;
+    }
+    .btn-header-sync.spinning {
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    .btn-header-update {
+      background-color: #21262d;
+      color: #f1c40f;
+      border: 1px solid #30363d;
+      width: 36px;
+      height: 36px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s;
+    }
+    .btn-header-update:active {
+      transform: scale(0.92);
+    }
+    .btn-header-update.has-update::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 8px;
+      height: 8px;
+      background-color: #e74c3c;
+      border-radius: 50%;
+      border: 2px solid #0d1117;
+      animation: pulse-dot 1.5s infinite;
+    }
+    @keyframes pulse-dot {
+      0% { transform: scale(0.9); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(0.9); }
+    }
+    footer {
+      text-align: center;
+      padding: 18px 14px;
+      font-size: 0.75rem;
+      color: #8b949e;
+      border-top: 1px solid #21262d;
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-update-btn {
+      background: #161b22;
+      border: 1px solid #30363d;
+      color: #58a6ff;
+      border-radius: 14px;
+      padding: 6px 14px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .footer-update-btn:active {
+      background: #21262d;
+      transform: scale(0.96);
+    }
+    .btn-scan-open {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #7c3aed;
+      background: rgba(124, 58, 237, 0.18);
+      color: #e9d5ff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-scan-open[hidden] { display: none; }
+    #scanModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: #000;
+      flex-direction: column;
+    }
+    .scan-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      padding-top: max(10px, calc(env(safe-area-inset-top, 0px) + 8px));
+      color: #f0f6fc;
+      font-weight: 700;
+    }
+    .scan-view {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+    }
+    #scanVideo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .scan-frame {
+      position: absolute;
+      left: 5%;
+      width: 90%;
+      top: 39%;
+      height: 22%;
+      border: 3px solid #a855f7;
+      border-radius: 10px;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55);
+    }
+    .scan-tip {
+      color: #c9d1d9;
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 10px 16px 4px;
+    }
+    .btn-scan-shoot {
+      margin: 10px 16px;
+      margin-bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: #7c3aed;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .btn-scan-shoot:disabled { opacity: 0.5; }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 8px;
+      border: 1px solid #30363d;
+      background-color: #161b22;
+      color: #fff;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box input:focus {
+      border-color: #58a6ff;
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      font-size: 0.9rem;
+      color: #8b949e;
+    }
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: #8b949e;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: none;
+      padding: 4px;
+    }
+    main {
+      flex: 1;
+      padding: 14px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+    .section-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #8b949e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .maps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .map-card {
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+    }
+    .map-card:active {
+      transform: scale(0.97);
+      border-color: #58a6ff;
+    }
+    .map-thumb-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: #0b0e14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .map-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .map-info {
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .map-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f0f6fc;
+      line-height: 1.2;
+    }
+    .map-creator {
+      font-size: 0.68rem;
+      color: #8b949e;
+    }
+    .no-results {
+      text-align: center;
+      padding: 40px 20px;
+      color: #8b949e;
+      font-size: 0.95rem;
+      display: none;
+    }
+    footer {
+      background-color: #161b22;
+      border-top: 1px solid #30363d;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.72rem;
+      color: #8b949e;
+    }
+
+    /* MODAL LOBBY MANAGER */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 380px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+    .modal-header {
+      padding: 14px 16px;
+      background-color: #21262d;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #30363d;
+    }
+    .modal-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      color: #8b949e;
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .modal-body {
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lobby-desc {
+      font-size: 0.78rem;
+      color: #8b949e;
+      line-height: 1.4;
+    }
+    .lobby-active-box {
+      background-color: #0d1117;
+      border: 1px solid #238636;
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      display: none;
+    }
+    .lobby-code-display {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #2ea043;
+      margin: 4px 0 6px 0;
+      font-family: monospace;
+    }
+    .lobby-sync-msg {
+      font-size: 0.75rem;
+      color: #8b949e;
+    }
+    .input-code-group {
+      display: flex;
+      gap: 8px;
+    }
+    .input-code-group input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #30363d;
+      background-color: #0d1117;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+      outline: none;
+    }
+    .input-code-group input:focus {
+      border-color: #58a6ff;
+    }
+    .btn {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.15s;
+    }
+    .btn-primary {
+      background-color: #238636;
+      color: #fff;
+    }
+    .btn-primary:active {
+      background-color: #2ea043;
+    }
+    .btn-secondary {
+      background-color: #21262d;
+      color: #c9d1d9;
+      border: 1px solid #30363d;
+    }
+    .btn-secondary:active {
+      background-color: #30363d;
+    }
+    .btn-danger {
+      background-color: #da3633;
+      color: #fff;
+    }
+    .divider {
+      text-align: center;
+      position: relative;
+      margin: 2px 0;
+    }
+    .divider::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: #30363d;
+    }
+    .divider span {
+      position: relative;
+      background-color: #161b22;
+      padding: 0 10px;
+      font-size: 0.7rem;
+      color: #8b949e;
+      text-transform: uppercase;
+    }
+
+    /* VUE PLEIN ÉCRAN CARTE (VIEWER) */
+    #viewerModal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #000;
+      z-index: 999;
+      display: none;
+      flex-direction: column;
+    }
+    .viewer-header {
+      background: rgba(13, 17, 23, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 10px 14px;
+      padding-top: max(14px, calc(env(safe-area-inset-top, 0px) + 12px));
+      padding-left: max(14px, calc(env(safe-area-inset-left, 0px) + 8px));
+      padding-right: max(14px, calc(env(safe-area-inset-right, 0px) + 8px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 10;
+    }
+    .btn-viewer-back {
+      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4);
+      flex-shrink: 0;
+      transition: transform 0.1s ease, background 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-viewer-back:active {
+      transform: scale(0.93);
+      background: #b02a1b;
+    }
+    .btn-floating-back {
+      position: absolute;
+      bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 14px));
+      left: 16px;
+      background: rgba(22, 27, 34, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #f0f6fc;
+      border: 1px solid #30363d;
+      border-radius: 20px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+      z-index: 20;
+      transition: all 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-floating-back:active {
+      transform: scale(0.94);
+      background: #30363d;
+    }
+    .viewer-title-box {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+    .viewer-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .viewer-badge-sync {
+      font-size: 0.65rem;
+      color: #2ea043;
+      font-weight: 600;
+    }
+    .viewer-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-icon {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .btn-icon:active {
+      background: #30363d;
+    }
+    .viewer-body {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #06090e;
+    }
+    #viewerImg {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transform-origin: center center;
+      will-change: transform;
+      transition: transform 0.05s ease-out;
+    }
+    .viewer-zoom-btns {
+      position: absolute;
+      right: 16px;
+      bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 14px));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 20;
+    }
+    .btn-zoom {
+      width: 48px;
+      height: 48px;
+      border-radius: 24px;
+      background: rgba(22, 27, 34, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid #30363d;
+      color: #f0f6fc;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-zoom:active {
+      transform: scale(0.92);
+      background: #30363d;
+    }
+    .btn-zoom:disabled {
+      opacity: 0.35;
+    }
+    .viewer-footer-tip {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      color: #c9d1d9;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* TOAST FLOATING NOTIFICATION */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: #21262d;
+      border: 1px solid #30363d;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 24px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  
+    /* SÉLECTEUR DE LANGUE DÉROULANT */
+    .lang-selector-bar {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lang-selector-wrapper {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 2px 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .lang-selector-wrapper:focus-within {
+      border-color: #58a6ff;
+      box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.2);
+    }
+    .lang-icon {
+      font-size: 0.95rem;
+      margin-right: 8px;
+      pointer-events: none;
+    }
+    .lang-dropdown {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #e6edf3;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 24px 7px 0;
+      outline: none;
+      cursor: pointer;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+    }
+    .lang-dropdown option {
+      background: #161b22;
+      color: #e6edf3;
+      padding: 8px;
+    }
+    .dropdown-chevron {
+      position: absolute;
+      right: 12px;
+      font-size: 0.65rem;
+      color: #8b949e;
+      pointer-events: none;
+    }
+
+    /* SLOTS SQUAD 4 JOUEURS DU LOBBY */
+    .squad-slot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .squad-slot.filled {
+      border-color: #238636;
+      background: rgba(35, 134, 54, 0.08);
+    }
+    .squad-slot.empty {
+      border-style: dashed;
+      opacity: 0.55;
+    }
+    .squad-platform {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      background: #21262d;
+      border-radius: 6px;
+      border: 1px solid #30363d;
+      flex-shrink: 0;
+    }
+    .squad-name {
+      flex: 1;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f0f6fc;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .squad-status {
+      font-size: 0.72rem;
+      color: #8b949e;
+      flex-shrink: 0;
+    }
+    .squad-host-crown {
+      color: #f1c40f;
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
+  
+    /* ==========================================================================
+       NOUVEAU DESIGN MOBILE & ERGONOMIE (DBDLeague, Segmented Bar, Bottom Nav)
+       ========================================================================== */
+    :root {
+      --accent-red: #e74c3c;
+      --accent-amber: #f59e0b;
+      --bg-dark: #0a0d14;
+      --card-bg: #131722;
+      --card-border: #232a3b;
+    }
+    
+    body {
+      background-color: var(--bg-dark);
+      padding-bottom: max(75px, calc(env(safe-area-inset-bottom, 0px) + 70px)) !important;
+    }
+    
+    header {
+      background: linear-gradient(180deg, rgba(19, 23, 34, 0.98) 0%, rgba(10, 13, 20, 0.95) 100%) !important;
+      border-bottom: 1px solid #1e2536 !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    
+    .btn-header-lang {
+      background: #1b2130;
+      border: 1px solid #2d374d;
+      color: #fff;
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .btn-header-lang:active {
+      transform: scale(0.94);
+      background: #252e42;
+    }
+
+    /* SEGMENTED BAR POUR CARTES FR / EN */
+    .lang-segmented-bar {
+      display: flex;
+      background: #10141e;
+      border: 1px solid #1f2738;
+      border-radius: 12px;
+      padding: 3px;
+      gap: 4px;
+      margin-top: 10px;
+    }
+    .seg-btn {
+      flex: 1;
+      padding: 7px 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: #8b949e;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .seg-btn.active {
+      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(231, 76, 60, 0.35);
+    }
+    .seg-badge {
+      font-size: 0.65rem;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      font-weight: 800;
+    }
+
+    /* MODERN MAP CARDS */
+    .maps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
+      gap: 12px !important;
+    }
+    .map-card {
+      background-color: var(--card-bg) !important;
+      border: 1px solid var(--card-border) !important;
+      border-radius: 14px !important;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s !important;
+      display: flex;
+      flex-direction: column;
+    }
+    .map-card:active {
+      transform: scale(0.96) !important;
+      border-color: var(--accent-red) !important;
+    }
+    .map-thumb-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      background: #06080d;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-thumb-wrap img, .map-card-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* Image posée directement dans la carte (sans .map-thumb-wrap) : 100 % d'une hauteur non fixée donnait 0 -> image invisible */
+    .map-card > .map-card-thumb {
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
+    .map-card-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #e6edf3;
+      z-index: 2;
+    }
+    .map-card-info {
+      padding: 8px 10px 10px 10px !important;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      background: var(--card-bg);
+      flex: 1;
+    }
+    .map-card-name {
+      font-size: 0.82rem !important;
+      font-weight: 800 !important;
+      color: #ffffff !important;
+      line-height: 1.25 !important;
+      white-space: normal !important;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .map-card-meta {
+      font-size: 0.68rem !important;
+      color: #8b949e !important;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* BOTTOM NAVIGATION BAR (FIXE ERGONOMIQUE) */
+    .bottom-nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: max(60px, calc(env(safe-area-inset-bottom, 0px) + 54px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: rgba(13, 17, 26, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid #21283b;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 400;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.5);
+    }
+    .bnav-btn {
+      flex: 1;
+      height: 100%;
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: #8b949e;
+      cursor: pointer;
+      font-size: 0.68rem;
+      font-weight: 700;
+      transition: all 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .bnav-btn.active {
+      color: #ff5252;
+    }
+    .bnav-btn.active.league-active {
+      color: #f59e0b;
+    }
+    .bnav-icon-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bnav-icon {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+    .bnav-dot {
+      position: absolute;
+      top: -2px;
+      right: -4px;
+      width: 7px;
+      height: 7px;
+      background: #f59e0b;
+      border-radius: 50%;
+      border: 1px solid #0d111a;
+    }
+    .bnav-dot-green {
+      position: absolute;
+      top: -2px;
+      right: -4px;
+      width: 7px;
+      height: 7px;
+      background: #2ea043;
+      border-radius: 50%;
+      border: 1px solid #0d111a;
+    }
+
+    /* VUE DBDLEAGUE */
+    #dbdLeagueView {
+      padding: 14px 16px 30px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .league-card {
+      background: #111622;
+      border: 1px solid #232c40;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+    .league-card.highlight {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: linear-gradient(180deg, #161c2b 0%, #101420 100%);
+    }
+    .digital-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: #f59e0b;
+      letter-spacing: 2px;
+      text-align: center;
+      padding: 10px 0;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 12px;
+      border: 1px solid #242b3b;
+      margin: 8px 0;
+    }
+    .btn-chrono-main {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn-chrono-main:active {
+      transform: scale(0.95);
+    }
+    .btn-chrono-start {
+      background: #f59e0b;
+      color: #000;
+    }
+    .btn-chrono-pause {
+      background: #e74c3c;
+      color: #fff;
+    }
+    .btn-chrono-sub {
+      background: #1c2333;
+      color: #e6edf3;
+      border: 1px solid #2d384e;
+    }
+    .duel-player-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid #1f2738;
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .duel-time-val {
+      font-family: ui-monospace, monospace;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #f59e0b;
+    }
+
+    /* MODAL BOTTOM SHEET LANGUE */
+    .sheet-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 600;
+      display: none;
+      align-items: flex-end;
+    }
+    .sheet-card {
+      background: #131722;
+      border-top: 1px solid #2d374d;
+      border-radius: 24px 24px 0 0;
+      width: 100%;
+      padding: 18px 20px max(24px, env(safe-area-inset-bottom, 0px)) 20px;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.7);
+      animation: slideUp 0.25s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       HUB BENTO V3 — ARCHITECTURE ÉVOLUTIVE MODULAIRE
+       ========================================================================== */
+    body {
+      background-color: #08090f !important;
+      padding-bottom: max(76px, calc(env(safe-area-inset-bottom, 0px) + 68px)) !important;
+    }
+
+    header {
+      background: rgba(14, 16, 28, 0.96) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+      padding: max(12px, calc(env(safe-area-inset-top, 0px) + 10px)) 14px 10px 14px !important;
+    }
+
+    .top-bar {
+      margin-bottom: 0 !important;
+      gap: 8px;
+    }
+
+    .header-left-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .btn-hub-back {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 9px;
+      background: #171a2b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn-hub-back:active {
+      transform: scale(0.94);
+      background: #222740;
+    }
+
+    .header-page-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-live-sub {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+    .header-live-sub .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2ea043;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 32px !important;
+      height: 32px !important;
+      border-radius: 9px !important;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-header-lang,
+    .btn-header-oled,
+    .btn-header-sync {
+      height: 32px;
+      border-radius: 9px !important;
+      background: #171a2b !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      color: #f4f4f8 !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-header-oled,
+    .btn-header-sync {
+      width: 32px;
+      padding: 0 !important;
+    }
+    .btn-header-oled.active {
+      background: rgba(16, 185, 129, 0.18) !important;
+      border-color: #10b981 !important;
+      color: #34d399 !important;
+    }
+
+    #mapsHeaderControls {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lang-segmented-bar {
+      background: #121524 !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      margin-top: 0 !important;
+    }
+    .seg-btn.active {
+      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35) !important;
+    }
+
+    /* HUB BENTO VIEW */
+    #hubView {
+      padding: 14px 16px 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .hub-lobby-banner {
+      background: #121524;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .hub-lobby-banner.connected {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.38);
+    }
+    .hub-lobby-banner:active {
+      transform: scale(0.98);
+    }
+    .hub-lobby-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .hub-lobby-sub {
+      font-size: 0.76rem;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+    .hub-lobby-banner.connected .hub-lobby-sub {
+      color: #6ee7b7;
+    }
+    .hub-lobby-cta {
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: #8b5cf6;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .hub-lobby-banner.connected .hub-lobby-cta {
+      background: #238636;
+    }
+
+    .hub-quick-search {
+      background: #121524;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 13px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #9ca3af;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+    }
+    .hub-quick-search:active {
+      border-color: #8b5cf6;
+    }
+
+    .hub-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 2px 0 2px;
+    }
+    .hub-section-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #9ca3af;
+    }
+    .hub-section-ver {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #c4b5fd;
+    }
+
+    .hub-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .hub-tile {
+      background: #121524;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      color: #ffffff;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .hub-tile[hidden] {
+      display: none !important;
+    }
+    .hub-tile:active {
+      transform: scale(0.97);
+      border-color: #8b5cf6;
+    }
+    .hub-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .hub-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: rgba(139, 92, 246, 0.16);
+      color: #c4b5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hub-icon-box.amber {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+    }
+    .hub-icon-box.emerald {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+    }
+    .hub-icon-box.blue {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+    }
+    .hub-badge {
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .hub-tile-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .hub-tile-sub {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+
+    .hub-footer-note {
+      margin-top: 4px;
+      padding: 12px 4px 4px 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.75rem;
+      color: #8b949e;
+    }
+
+    /* BOTTOM NAVIGATION BAR (3 ANCRES HUB BENTO) */
+    .bottom-nav-bar {
+      background: rgba(14, 16, 28, 0.97) !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+      padding: 5px 10px env(safe-area-inset-bottom, 0px) 10px !important;
+      gap: 6px;
+    }
+    .bnav-btn {
+      border-radius: 12px;
+      height: 46px !important;
+      margin: auto 0;
+      color: #9ca3af !important;
+      font-size: 0.75rem !important;
+      gap: 3px !important;
+    }
+    .bnav-btn.active {
+      color: #c4b5fd !important;
+      background: rgba(139, 92, 246, 0.14) !important;
+    }
+    .bnav-btn.active.league-active {
+      color: #fbbf24 !important;
+      background: rgba(245, 158, 11, 0.14) !important;
+    }
+    .bnav-dot-green {
+      top: -1px !important;
+      right: -3px !important;
+    }
+
+    /* CARDS REFINEMENT */
+    .map-card {
+      background-color: #121524 !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+    .map-card-info {
+      background: #121524 !important;
+    }
+
+    /* OLED PURE BLACK OVERRIDES FOR HUB BENTO */
+    body.oled-mode {
+      background-color: #000000 !important;
+    }
+    body.oled-mode header,
+    body.oled-mode .bottom-nav-bar {
+      background: #000000 !important;
+      border-color: #1c1f26 !important;
+    }
+    body.oled-mode .hub-tile,
+    body.oled-mode .hub-quick-search,
+    body.oled-mode .hub-lobby-banner:not(.connected),
+    body.oled-mode .lang-segmented-bar,
+    body.oled-mode .map-card,
+    body.oled-mode .map-card-info,
+    body.oled-mode .league-card {
+      background: #050507 !important;
+      border-color: #1f2430 !important;
+    }
+
+    /* ==========================================================================
+       ARCHITECTURE 3 : RUBAN HORIZONTAL + BARRE CONTEXTUELLE (TEST V3)
+       ========================================================================== */
+    .btn-ribbon-all {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 9px;
+      background: rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      color: #ddd6fe;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .ribbon-strip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 10px 0 4px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .ribbon-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ribbon-pill {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #171a2b;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .ribbon-pill[hidden] {
+      display: none !important;
+    }
+    .ribbon-pill.active {
+      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+      border-color: #a78bfa;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+    }
+    .ribbon-pill.lobby-on {
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+    .ribbon-badge {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    /* BARRE BASSE CONTEXTUELLE */
+    .bottom-nav-bar {
+      padding: 8px 12px max(8px, env(safe-area-inset-bottom, 0px)) 12px !important;
+      height: auto !important;
+      min-height: 58px;
+    }
+    .ctx-bar-maps {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .ctx-bar-league {
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      width: 100%;
+    }
+    .ctx-btn {
+      flex: 1;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #171a2b;
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .ctx-btn:active {
+      transform: scale(0.95);
+    }
+    .ctx-btn.active {
+      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+      border-color: #a78bfa;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.35);
+    }
+    .ctx-btn.ctx-scan {
+      flex: 0 0 auto;
+      padding: 0 14px;
+      background: rgba(139, 92, 246, 0.18);
+      border-color: rgba(139, 92, 246, 0.45);
+      color: #ddd6fe;
+    }
+    .ctx-btn.ctx-scan[hidden] {
+      display: none !important;
+    }
+    .ctx-btn.ctx-amber {
+      background: #f59e0b;
+      border-color: #fbbf24;
+      color: #000000;
+    }
+    .ctx-btn.ctx-red {
+      background: #e74c3c;
+      border-color: #f87171;
+      color: #ffffff;
+    }
+
+    /* MENU RAPIDE "TOUS LES ONGLETS" */
+    .ribbon-menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 550;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: max(76px, calc(env(safe-area-inset-top, 0px) + 64px)) 14px 20px 14px;
+    }
+    .ribbon-menu-card {
+      width: 100%;
+      max-width: 400px;
+      background: #121524;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ribbon-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .ribbon-menu-item {
+      padding: 11px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #171a2b;
+      color: #f4f4f8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+    }
+    .ribbon-menu-item[hidden] {
+      display: none !important;
+    }
+    .ribbon-menu-item.active {
+      background: #8b5cf6;
+      border-color: #a78bfa;
+      color: #ffffff;
+    }
+
+    body.oled-mode .ribbon-pill:not(.active),
+    body.oled-mode .ctx-btn:not(.active):not(.ctx-amber):not(.ctx-red),
+    body.oled-mode .ribbon-menu-card,
+    body.oled-mode .ribbon-menu-item:not(.active) {
+      background: #050507 !important;
+      border-color: #1f2430 !important;
+    }
+</style>
+</head>
+<body>
+
+  <!-- BANNIÈRE INSTALLATION IOS PLEIN ÉCRAN -->
+  <div id="iosInstallBanner" style="display:none; background: #064e3b; color: #d1fae5; border-bottom: 1px solid #059669; padding: 10px 14px; font-size: 0.82rem; align-items: center; justify-content: space-between; gap: 10px; z-index: 999;">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span style="font-size:1.1rem;">📲</span>
+      <span><strong>Installer en Plein Écran :</strong> Safari ➔ Partager <strong>⬆️</strong> ➔ <em>« Sur l'écran d'accueil »</em> (gardez coché <strong>« Ouvrir comme app web » 🟢</strong>) ➔ <strong>Ajouter</strong></span>
+    </div>
+    <button onclick="document.getElementById('iosInstallBanner').style.display='none'" style="background:none; border:none; color:#a7f3d0; font-size:1.2rem; cursor:pointer; padding:0 4px;">&times;</button>
+  </div>
+
+  <header>
+    <div class="top-bar">
+      <div class="header-left-group">
+        <div class="brand" id="headerBrandGroup">
+          <img src="app_icon.png?v=2.2.5" alt="Logo">
+          <div class="title-group">
+            <h1>DBDMapsOmni</h1>
+            <div class="header-live-sub" id="headerLiveSub">v2.2.6 • TEST v3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn-ribbon-all" id="btnRibbonAll" onclick="openRibbonMenu()" title="Tous les onglets">
+          <span>Tous</span>
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <!-- Sélecteur de Langue d'application -->
+        <button class="btn-header-lang" id="btnHeaderLang" onclick="openLangSheet()" title="Changer la langue">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+          <span id="headerLangFlag" style="display:none;">🇫🇷</span>
+          <span id="headerLangText">FR</span>
+        </button>
+        <button class="btn-header-oled" id="btnHeaderOled" title="Mode Éco Batterie OLED (Noir Pur 100%)">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <button class="btn-header-sync" id="btnHeaderSync" title="Vérifier nouvelles cartes">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- RUBAN D'ONGLETS HORIZONTAL GLISSABLE -->
+    <div class="ribbon-strip" id="ribbonStrip">
+      <button class="ribbon-pill active" id="ribMaps" onclick="switchMainTab('maps')">
+        <span id="ribMapsLbl">Cartes</span>
+        <span class="ribbon-badge">88</span>
+      </button>
+      <button class="ribbon-pill" id="ribLeague" onclick="switchMainTab('league')">
+        <span>DBDLeague</span>
+        <span class="ribbon-badge">57</span>
+      </button>
+      <button class="ribbon-pill" id="ribLobby" onclick="openLobbyModal()">
+        <span>Lobby</span>
+        <span class="ribbon-badge" id="ribLobbyBadge">OFF</span>
+      </button>
+      <button class="ribbon-pill" id="ribScan" hidden onclick="openScan()">
+        <span id="ribScanLbl">Scanner</span>
+      </button>
+      <button class="ribbon-pill" id="ribUpdates" onclick="openUpdateModal()">
+        <span id="ribUpdatesLbl">Mises à jour</span>
+      </button>
+      <button class="ribbon-pill" id="ribInfos" onclick="openInfosModal()">
+        <span id="ribInfosLbl">Infos</span>
+      </button>
+    </div>
+
+    <div id="mapsHeaderControls">
+      <!-- Barre de recherche rapide -->
+      <div class="search-box">
+        <span class="search-icon">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </span>
+        <input type="text" id="searchInput" placeholder="Rechercher une carte..." autocomplete="off">
+        <button class="clear-btn" id="clearBtn">✕</button>
+      </div>
+
+      <!-- Dropdown caché pour compatibilité JS existante -->
+      <select id="mapLangSelect" style="display:none;">
+        <option value="FR" selected>FR</option>
+        <option value="EN">EN</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-header">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="section-title">Cartes Disponibles</span>
+        <span class="badge" id="oledStatusBadge" style="display:none; background:#04260f; color:#3fb950; border:1px solid #2ea043; font-size:0.68rem; font-weight:700; padding:2px 7px; border-radius:10px;">⚡ OLED ACTIF</span>
+      </div>
+      <span class="badge" id="mapCountBadge">44 Cartes</span>
+    </div>
+    <div class="maps-grid" id="mapsGrid"></div>
+    <div class="no-results" id="noResults">
+      Aucune carte ne correspond à votre recherche.
+    </div>
+    <div class="hub-footer-note" style="margin-top:16px;">
+      <span id="footerVersionText">DBDMapsOmni • By Exprimes</span>
+      <button class="footer-update-btn" id="btnFooterUpdate">
+        <span>Vérifier les mises à jour</span>
+      </button>
+    </div>
+  </main>
+  <!-- ==================== VUE DÉDIÉE DBDLEAGUE & CHRONOMÈTRE ==================== -->
+  <div id="dbdLeagueView" style="display:none;">
+    
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-size:1.1rem;">⚔️</span>
+        <h2 style="font-size:1rem; font-weight:800; color:#f59e0b; letter-spacing:0.5px;">DBDLEAGUE COMPÉTITION</h2>
+      </div>
+      <span style="font-size:0.7rem; font-weight:800; padding:3px 8px; border-radius:12px; background:rgba(245,158,11,0.15); color:#f59e0b; border:1px solid rgba(245,158,11,0.3);">Pool 57 Maps</span>
+    </div>
+
+    <!-- SECTION 1 : CHRONOMÈTRE DE MATCH -->
+    <div class="league-card highlight">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:0.78rem; font-weight:700; color:#8b949e; text-transform:uppercase;">Chronomètre de Match</span>
+        <span id="leagueChronoBadge" style="font-size:0.68rem; font-weight:800; padding:2px 7px; border-radius:6px; background:#1c2333; color:#8b949e;">ARRÊTÉ</span>
+      </div>
+
+      <div class="digital-clock" id="leagueChronoClock">00:00.00</div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px;">
+        <button class="btn-chrono-main btn-chrono-start" id="btnChronoToggle" onclick="toggleLeagueChrono()">
+          <span id="chronoIcon">▶</span>
+          <span id="chronoText">Lancer</span>
+        </button>
+        <button class="btn-chrono-main btn-chrono-sub" onclick="recordLeagueLap()">
+          <span>⏱️ Tour / Lap</span>
+        </button>
+        <button class="btn-chrono-main btn-chrono-sub" onclick="resetLeagueChrono()">
+          <span>🔄 Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SECTION 2 : DUEL 1V1 (MANCHE 1 VS MANCHE 2) -->
+    <div class="league-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="font-size:0.8rem; font-weight:800; color:#fff; display:flex; align-items:center; gap:6px;">
+          <span>🎯</span> Duel 1v1 DBDLeague
+        </span>
+        <button onclick="resetDuelMatch()" style="background:none; border:none; color:#8b949e; font-size:0.72rem; cursor:pointer; font-weight:700;">Réinitialiser Match</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+        <!-- Joueur 1 -->
+        <div class="duel-player-box">
+          <div style="font-size:0.7rem; font-weight:800; color:#60a5fa; margin-bottom:4px;">👤 Joueur 1 (Tueur A)</div>
+          <input type="text" id="duelP1Name" value="Joueur 1" style="width:100%; box-sizing:border-box; background:#161c28; border:1px solid #28344a; border-radius:6px; color:#fff; font-size:0.75rem; padding:4px 6px; font-weight:700; margin-bottom:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.7rem; color:#8b949e;">Manche 1 :</span>
+            <span class="duel-time-val" id="duelM1Time">--:--.--</span>
+          </div>
+          <button onclick="captureM1()" style="width:100%; margin-top:6px; background:rgba(96,165,250,0.15); border:1px solid rgba(96,165,250,0.3); color:#93c5fd; border-radius:6px; padding:5px; font-size:0.72rem; font-weight:800; cursor:pointer;">Valider M1</button>
+        </div>
+
+        <!-- Joueur 2 -->
+        <div class="duel-player-box">
+          <div style="font-size:0.7rem; font-weight:800; color:#f43f5e; margin-bottom:4px;">👤 Joueur 2 (Tueur B)</div>
+          <input type="text" id="duelP2Name" value="Joueur 2" style="width:100%; box-sizing:border-box; background:#161c28; border:1px solid #28344a; border-radius:6px; color:#fff; font-size:0.75rem; padding:4px 6px; font-weight:700; margin-bottom:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.7rem; color:#8b949e;">Manche 2 :</span>
+            <span class="duel-time-val" id="duelM2Time">--:--.--</span>
+          </div>
+          <button onclick="captureM2()" style="width:100%; margin-top:6px; background:rgba(244,63,94,0.15); border:1px solid rgba(244,63,94,0.3); color:#fda4af; border-radius:6px; padding:5px; font-size:0.72rem; font-weight:800; cursor:pointer;">Valider M2</button>
+        </div>
+      </div>
+
+      <!-- Différentiel de temps -->
+      <div id="duelDiffBox" style="margin-top:10px; background:rgba(0,0,0,0.4); border:1px solid #21293a; border-radius:8px; padding:8px 10px; text-align:center;">
+        <span style="font-size:0.72rem; color:#8b949e;">Résultat du Duel : </span>
+        <span id="duelDiffText" style="font-size:0.8rem; font-family:monospace; font-weight:800; color:#e6edf3;">En attente des deux manches</span>
+      </div>
+    </div>
+
+    <!-- SECTION 3 : POOL DE MAPS DBDLEAGUE (57 CARTES) -->
+    <div class="league-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="font-size:0.8rem; font-weight:800; color:#fff; display:flex; align-items:center; gap:6px;">
+          <span>🗺️</span> Maps de Compétition
+        </span>
+        <span id="leagueMapCountBadge" style="font-size:0.7rem; color:#f59e0b; font-weight:800;">57 Cartes</span>
+      </div>
+
+      <div style="position:relative; margin-bottom:12px;">
+        <input type="text" id="leagueSearchInput" onkeyup="filterLeagueMaps()" placeholder="Filtrer une map compétitive..." style="width:100%; box-sizing:border-box; background:#0b0e14; border:1px solid #232c40; border-radius:10px; padding:8px 12px; color:#fff; font-size:0.8rem; outline:none;">
+      </div>
+
+      <div class="maps-grid" id="leagueMapsGrid">
+        <!-- Rempli en JS avec les 57 maps de dbdleague -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== BARRE CONTEXTUELLE BASSE (ARCHITECTURE 3) ==================== -->
+  <nav class="bottom-nav-bar" id="bottomNavBar">
+    <div class="ctx-bar-maps" id="ctxBarMaps">
+      <button class="ctx-btn active" id="segBtnFr" onclick="selectMapLanguage('FR')">
+        <span>FR · 44</span>
+      </button>
+      <button class="ctx-btn" id="segBtnEn" onclick="selectMapLanguage('EN')">
+        <span>EN · 44</span>
+      </button>
+      <button class="ctx-btn ctx-scan" id="btnScan" hidden>
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+        <span>Scan</span>
+      </button>
+    </div>
+
+    <div class="ctx-bar-league" id="ctxBarLeague">
+      <button class="ctx-btn ctx-amber" id="ctxChronoToggle" onclick="toggleLeagueChrono()">Lancer</button>
+      <button class="ctx-btn" onclick="captureM1()">M1</button>
+      <button class="ctx-btn" onclick="captureM2()">M2</button>
+      <button class="ctx-btn" onclick="resetLeagueChrono()">Reset</button>
+    </div>
+  </nav>
+
+  <!-- ==================== MENU RAPIDE "TOUS LES ONGLETS" ==================== -->
+  <div class="ribbon-menu-overlay" id="ribbonMenuOverlay" onclick="if (event.target === this) closeRibbonMenu()">
+    <div class="ribbon-menu-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:0.92rem;font-weight:800;color:#fff;">Tous les onglets DBDMapsOmni</span>
+        <button onclick="closeRibbonMenu()" style="background:none;border:none;color:#9ca3af;font-size:1.1rem;cursor:pointer;">✕</button>
+      </div>
+      <div class="ribbon-menu-grid">
+        <button class="ribbon-menu-item active" id="ribMenuMaps" onclick="switchMainTab('maps'); closeRibbonMenu();">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          <span>Cartes (88)</span>
+        </button>
+        <button class="ribbon-menu-item" id="ribMenuLeague" onclick="switchMainTab('league'); closeRibbonMenu();">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4l2.5 2.5M9 3h6"/></svg>
+          <span>DBDLeague (57)</span>
+        </button>
+        <button class="ribbon-menu-item" onclick="closeRibbonMenu(); openLobbyModal();">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Lobby (4J)</span>
+        </button>
+        <button class="ribbon-menu-item" id="ribMenuScan" hidden onclick="closeRibbonMenu(); openScan();">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span>Scanner la map</span>
+        </button>
+        <button class="ribbon-menu-item" onclick="closeRibbonMenu(); openUpdateModal();">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Mises à jour</span>
+        </button>
+        <button class="ribbon-menu-item" onclick="closeRibbonMenu(); openInfosModal();">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-4m0-4h.01"/></svg>
+          <span>Infos &amp; soutien</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOTTOM SHEET LANGUE D'APPLICATION ==================== -->
+  <div class="sheet-overlay" id="langSheetOverlay" onclick="closeLangSheet(event)">
+    <div class="sheet-card" onclick="event.stopPropagation()">
+      <div style="width:36px; height:4px; background:#2d374d; border-radius:4px; margin:0 auto 14px auto;"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="font-size:0.95rem; font-weight:800; color:#fff;">Langue de l'application</h3>
+        <button onclick="closeLangSheet()" style="background:none; border:none; color:#8b949e; font-size:1.1rem; cursor:pointer;">✕</button>
+      </div>
+      
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button onclick="setAppGlobalLanguage('FR')" class="btn" style="display:flex; align-items:center; justify-content:space-between; background:#1b2232; border:1px solid #e74c3c; border-radius:12px; padding:12px 14px; text-align:left;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:1.4rem;">🇫🇷</span>
+            <div>
+              <div style="font-size:0.85rem; font-weight:800; color:#fff;">Français</div>
+              <div style="font-size:0.7rem; color:#8b949e;">Interface et Cartes Françaises par défaut</div>
+            </div>
+          </div>
+          <span style="color:#e74c3c; font-weight:800;">✓</span>
+        </button>
+
+        <button onclick="setAppGlobalLanguage('EN')" class="btn" style="display:flex; align-items:center; justify-content:space-between; background:#161b28; border:1px solid #2d384e; border-radius:12px; padding:12px 14px; text-align:left;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:1.4rem;">🇬🇧</span>
+            <div>
+              <div style="font-size:0.85rem; font-weight:800; color:#fff;">English</div>
+              <div style="font-size:0.7rem; color:#8b949e;">Interface & English Maps by default</div>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL VÉRIFICATEUR DE MISE À JOUR -->
+  <!-- ==================== INFOS : CRÉDITS, PARTENAIRES, DON, AVIS ==================== -->
+  <div class="modal-overlay" id="infosModal" onclick="if (event.target === this) closeInfosModal()">
+    <div class="modal-card" style="max-height:92vh; overflow-y:auto;">
+      <div class="modal-header">
+        <span class="modal-title">ℹ️ Infos & soutien</span>
+        <button class="modal-close" onclick="closeInfosModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:0.85rem; font-weight:800; color:#fff; margin-bottom:4px;">Crédits</div>
+        <div style="font-size:0.8rem; color:#c9d1d9; line-height:1.5; margin-bottom:14px;">
+          DBDMapsOmni <span id="infosVersion"></span><br>Créé et maintenu par Exprimes.
+        </div>
+
+        <div style="font-size:0.85rem; font-weight:800; color:#fff; margin-bottom:4px;">Partenaires</div>
+        <div style="margin-bottom:14px;">
+          <a href="https://www.twitch.tv/alky_ttv" target="_blank" rel="noopener" style="color:#58a6ff; font-weight:800; font-size:0.9rem;">Alky</a>
+        </div>
+
+        <div style="font-size:0.85rem; font-weight:800; color:#fff; margin-bottom:4px;">Soutenir le projet</div>
+        <div style="font-size:0.75rem; color:#8b949e; line-height:1.4; margin-bottom:8px;">DBDMapsOmni est gratuit. S'il vous aide, un don (même petit) permet de continuer à le mettre à jour. Merci !</div>
+        <a href="https://ko-fi.com/omnibyexprimes" class="btn" target="_blank" rel="noopener" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; font-weight:800; padding:11px; border-radius:10px; color:#fff; background:#db2777;">❤️ Faire un don</a>
+
+        <div style="margin-top:16px; background:#161b22; border:1px solid #5865f2; border-radius:10px; padding:12px;">
+          <div style="font-size:0.78rem; color:#c9d1d9; line-height:1.4; margin-bottom:8px;">⚠️ Pour que les boutons <b>Donner mon avis</b> et <b>Idée, bug ou suggestion</b> fonctionnent, rejoins d'abord le serveur Discord Omni.</div>
+          <a href="https://discord.gg/3tvRuWHjRy" class="btn" target="_blank" rel="noopener" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; font-weight:800; padding:11px; border-radius:10px; color:#fff; background:#5865f2;">💬 Rejoindre le Discord Omni</a>
+        </div>
+
+        <div style="font-size:0.85rem; font-weight:800; color:#fff; margin:16px 0 4px 0;">Donne ton avis</div>
+        <div style="font-size:0.75rem; color:#8b949e; line-height:1.4; margin-bottom:8px;">Laisse ton avis (et tes étoiles ⭐) dans le salon des avis de notre Discord.</div>
+        <a href="https://discord.com/channels/1559457821282541578/1559489948560924704" class="btn" target="_blank" rel="noopener" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; font-weight:800; padding:11px; border-radius:10px; color:#fff; background:#ca8a04;">⭐ Donner mon avis</a>
+
+        <div style="font-size:0.85rem; font-weight:800; color:#fff; margin:16px 0 4px 0;">Idées & bugs</div>
+        <div style="font-size:0.75rem; color:#8b949e; line-height:1.4; margin-bottom:8px;">Une idée, un bug ou une suggestion ? Dis-le-nous sur le Discord.</div>
+        <a href="https://discord.com/channels/1559457821282541578/1559458581684682842" class="btn" target="_blank" rel="noopener" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; font-weight:800; padding:11px; border-radius:10px; color:#fff; background:#2563eb;">💡 Idée, bug ou suggestion</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="updateModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-title">🚀 Mises à Jour & Version</span>
+        <button class="modal-close" id="btnCloseUpdate">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="lobby-desc" style="margin-bottom:12px;">
+          Vérifiez si une nouvelle version de l'application DBDMapsOmni est disponible.
+        </p>
+
+        <div style="background:#161b22; border:1px solid #30363d; border-radius:10px; padding:12px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.8rem; color:#8b949e; font-weight:600;">Version actuelle installée :</span>
+            <span class="badge" id="currentVersionBadge" style="background:#238636; color:#fff; font-size:0.8rem; font-weight:800; padding:2px 8px; border-radius:10px;">v2.2.0</span>
+          </div>
+          <div style="margin-top:8px; font-size:0.75rem; color:#8b949e;" id="updateLastCheckTxt">
+            Dernière vérification : non effectuée
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="btnCheckUpdateManual" style="width:100%; display:flex; align-items:center; justify-content:center; gap:8px;">
+          <span id="updateIcon">🔍</span>
+          <span id="updateBtnText">Rechercher une mise à jour</span>
+        </button>
+
+        <!-- Zone de résultat dynamique -->
+        <div id="updateResultArea" style="margin-top:14px; display:none;"></div>
+
+        <div style="margin-top:16px; border-top:1px solid #21262d; padding-top:12px; font-size:0.75rem; color:#8b949e; line-height:1.4;">
+          💡 <em>Les mises à jour apportent de nouvelles cartes, des optimisations et améliorent la synchronisation du Lobby Manager.</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LOBBY MANAGER -->
+  <div class="modal-overlay" id="lobbyModal">
+    <div class="modal-card" style="max-height:92vh; overflow-y:auto;">
+      <div class="modal-header">
+        <span class="modal-title">👥 Lobby Manager (4 Joueurs)</span>
+        <button class="modal-close" id="btnCloseLobby">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="lobby-desc">
+          Rejoignez ou créez une escouade de 4 joueurs : <strong>n'importe quel joueur (PC ou mobile) peut changer la carte pour tout le monde en direct !</strong>
+        </p>
+
+        <!-- Affichage quand connecté -->
+        <div class="lobby-active-box" id="lobbyActiveBox">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:0.75rem; color:#8b949e; text-transform:uppercase; font-weight:700;">Lobby Actif</span>
+            <span class="badge" id="lobbySquadLimitBadge" style="background:#238636; color:#fff; font-size:0.75rem; font-weight:800; padding:2px 8px; border-radius:10px;">👥 1/4 Joueurs</span>
+          </div>
+          <div class="lobby-code-display" id="lobbyCodeDisplay">------</div>
+          
+          <div style="margin: 10px 0 12px 0; text-align:left;">
+            <label style="font-size:0.72rem; color:#8b949e; font-weight:700; display:block; margin-bottom:4px;">Votre Pseudo :</label>
+            <input type="text" id="inputActivePseudo" maxlength="20" placeholder="Votre Pseudo" style="width:100%; box-sizing:border-box; padding:8px 10px; border-radius:6px; border:1px solid #30363d; background:#161b22; color:#fff; font-size:0.85rem; font-weight:700; outline:none;">
+          </div>
+
+          <!-- Les 4 slots de l'équipe -->
+          <div id="squadContainer" style="display:flex; flex-direction:column; gap:8px; margin: 12px 0;"></div>
+
+          <div class="lobby-sync-msg" id="lobbySyncMsg" style="margin: 8px 0;">En attente d'une carte du Lobby...</div>
+          <button class="btn btn-danger" id="btnLeaveLobby" style="margin-top:10px; width:100%;">Quitter le Lobby</button>
+        </div>
+
+        <!-- Formulaire de connexion -->
+        <div id="lobbyJoinForm">
+          <div style="margin-bottom: 12px; text-align: left;">
+            <label style="font-size:0.75rem; font-weight:700; color:#c9d1d9; margin-bottom:4px; display:block;">Votre Pseudo :</label>
+            <input type="text" id="inputPlayerPseudo" placeholder="Votre Pseudo (ex: Survivant)" maxlength="20" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1px solid #30363d; background-color:#0d1117; color:#fff; font-size:0.9rem; font-weight:700; outline:none;">
+            <div style="font-size:0.7rem; color:#2ea043; margin-top:4px;" id="pseudoSavedIndicator">💾 Pseudo enregistré</div>
+          </div>
+
+          <label style="font-size:0.75rem; font-weight:700; color:#c9d1d9; margin-bottom:4px; display:block;">Rejoindre un code de Lobby :</label>
+          <div class="input-code-group">
+            <input type="text" id="inputLobbyCode" placeholder="ABC123" maxlength="6" autocomplete="off">
+            <button class="btn btn-primary" id="btnJoinLobby">Rejoindre</button>
+          </div>
+
+          <div class="divider" style="margin: 14px 0;">
+            <span>OU</span>
+          </div>
+
+          <button class="btn btn-secondary" id="btnCreateLobby" style="width:100%;">Créer un nouveau Lobby</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCAN DE LA MAP À L'APPAREIL PHOTO (appli Android uniquement) -->
+  <div id="scanModal">
+    <div class="scan-header">
+      <span class="scan-title">📷 Scanner la map</span>
+      <button class="btn-icon" id="btnCloseScan" title="Fermer">✕</button>
+    </div>
+    <div class="scan-view" id="scanView">
+      <video id="scanVideo" playsinline muted autoplay></video>
+      <div class="scan-frame" id="scanFrame"></div>
+    </div>
+    <div class="scan-tip" id="scanTip">Cadrez le nom de la map dans le rectangle (au spawn ou sur l'écran Affichage), puis appuyez sur Scanner.</div>
+    <button class="btn-scan-shoot" id="btnScanShoot">Scanner</button>
+  </div>
+
+  <!-- MODAL PLEIN ÉCRAN CARTE -->
+  <div id="viewerModal">
+    <div class="viewer-header">
+      <button class="btn-viewer-back" id="btnBackViewer" title="Retour aux cartes">
+        <span style="font-size:1.05rem; line-height:1;">⬅️</span>
+        <span>Retour</span>
+      </button>
+      <div class="viewer-title-box">
+        <span class="viewer-title" id="viewerTitle">Carte</span>
+        <span class="viewer-badge-sync" id="viewerSyncBadge" style="display:none;">⚡ Synchronisé via Lobby</span>
+      </div>
+      <div class="viewer-actions">
+        <button class="btn-icon" id="btnCloseViewer" title="Fermer">✕</button>
+      </div>
+    </div>
+    <div class="viewer-body" id="viewerBody">
+      <img id="viewerImg" src="" alt="Carte">
+      <div class="viewer-zoom-btns">
+        <button class="btn-zoom" id="btnZoomIn" title="Zoomer" aria-label="Zoomer">＋</button>
+        <button class="btn-zoom" id="btnZoomOut" title="Dézoomer" aria-label="Dézoomer">－</button>
+      </div>
+      <button class="btn-floating-back" id="btnFloatingBack" title="Retour aux cartes">
+        <span>⬅️</span>
+        <span>Retour aux cartes</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg">Notification</div>
+
+  <script>
+
+    // Bi-directional dictionary of 44 official maps
+    const MAP_PAIRS = [
+      { fr: "Abattoir Putride", en: "Rancid Abbatoir", aliases: "Rancid Abattoir", fileFr: "Abattoir Putride.png", fileEn: "Rancid Abattoir.png" },
+      { fr: "Aile Est du Commissariat de Raccoon City", en: "Raccoon City Police Station East Wing", aliases: "RPD East", fileFr: "Aile_Est_du_Commissariat_de_Raccoon_City.png", fileEn: "Raccoon City Police Station East Wing.png" },
+      { fr: "Aile Ouest du Commissariat de Raccoon City", en: "RPD West", aliases: "Raccoon City Police Station West Wing", fileFr: "Aile_Ouest_du_Commissariat_de_Raccoon_City.png", fileEn: "Raccoon City Police Station West Wing.png" },
+      { fr: "Aire de Corbeaux", en: "Eyrie of Crows", fileFr: "Aire de Corbeaux.png", fileEn: "Eyrie of Crows.png" },
+      { fr: "Atelier Misérable", en: "Wretched Shop", aliases: "Misery's Workshop", fileFr: "Atelier Misérable.png", fileEn: "Misery's Workshop.png" },
+      { fr: "Cabane du Sang", en: "Blood Lodge", fileFr: "Cabane du Sang.png", fileEn: "Blood Lodge.png" },
+      { fr: "Cellier Sinistre", en: "Grim Pantry", fileFr: "Cellier Sinistre.png", fileEn: "Grim Pantry.png" },
+      { fr: "Centre de Traitement", en: "Treatment Theater", aliases: "Treatment Theatre", fileFr: "Centre de Traitement.png", fileEn: "Treatment Theatre.png" },
+      { fr: "Champs Pourris", en: "Rotten Fields", fileFr: "Champs Pourris.png", fileEn: "Rotten Fields.png" },
+      { fr: "Chapelle du Père Campbell", en: "Father Campbell's Chapel", fileFr: "Chapelle du Père Campbell.png", fileEn: "Father Campbell's Chapel.png" },
+      { fr: "Dernière Demeure d'Azarov", en: "Azarov's Resting Place", fileFr: "Dernière Demeure d'Azarov.png", fileEn: "Azarov's Resting Place.png" },
+      { fr: "Entrepôt de Charbon", en: "Coal Tower", fileFr: "Entrepôt de Charbon.png", fileEn: "Coal Tower.png" },
+      { fr: "Entrepôt Grondant", en: "Groaning Storehouse", fileFr: "Entrepôt Grondant.png", fileEn: "Groaning Storehouse.png" },
+      { fr: "Fonderie de Souffrance", en: "Ironworks of Misery", fileFr: "Fonderie de Souffrance.png", fileEn: "Ironworks of Misery.png" },
+      { fr: "Forêt Profonde", en: "Shelter Woods", fileFr: "Forêt Profonde.png", fileEn: "Shelter Woods.png" },
+      { fr: "F. Fazbear's Pizza", en: "Freddy Fazbear's Pizza", aliases: "Freddy Fazbear's Pizza", fileFr: "Freddy Fazbear's Pizza.png", fileEn: "Freddy Fazbear's Pizza.png" },
+      { fr: "Gas Heaven", en: "Gas Heaven", aliases: "Gas Haven", fileFr: "Gas Haven.png", fileEn: "Gas Haven.png" },
+      { fr: "Illusion du Farceur", en: "Trickster's Delusion", aliases: "Trickster's Illusion", fileFr: "Illusion du Farceur.png", fileEn: "Trickster's Illusion.png" },
+      { fr: "Jardin de la Joie", en: "Garden of Joy", fileFr: "Jardin de la Joie.png", fileEn: "Garden of Joy.png" },
+      { fr: "La Ferme Thompson", en: "Thompson House", fileFr: "La Ferme Thompson.png", fileEn: "Thompson House.png" },
+      { fr: "La Maison Maternelle", en: "Mother's Dwelling", fileFr: "La Maison Maternelle.png", fileEn: "Mother's Dwelling.png" },
+      { fr: "La Place Dévastée", en: "The Shattered Square", fileFr: "La Place Dévastée.png", fileEn: "The Shattered Square.png" },
+      { fr: "Le Complexe Souterrain", en: "The Underground Complex", fileFr: "Le Complexe Souterrain.png", fileEn: "The Underground Complex.png" },
+      { fr: "Le Jeu", en: "The Game", fileFr: "Le Jeu.png", fileEn: "The Game.png" },
+      { fr: "Le Pâle Rose", en: "Pale Rose", aliases: "The Pale Rose", fileFr: "Le Pâle Rose.png", fileEn: "The Pale Rose.png" },
+      { fr: "Le Temple de Purgation", en: "Temple of Purgation", fileFr: "Le Temple de Purgation.png", fileEn: "Temple of Purgation.png" },
+      { fr: "Mine du Lac d'Ormond", en: "Ormond Lake Mine", fileFr: "Mine du Lac d'Ormond.png", fileEn: "Ormond Lake Mine.png" },
+      { fr: "Place de Greenville", en: "Greenville Square", fileFr: "Place de Greenville.png", fileEn: "Greenville Square.png" },
+      { fr: "Puits d'Asphyxie", en: "Suffocation Pit", fileFr: "Puits d'Asphyxie.png", fileEn: "Suffocation Pit.png" },
+      { fr: "Refuge Perdu", en: "Fallen Refuge", fileFr: "Refuge Perdu.png", fileEn: "Fallen Refuge.png" },
+      { fr: "Ruines Oubliées", en: "Forgotten Ruins", fileFr: "Ruines Oubliées.png", fileEn: "Forgotten Ruins.png" },
+      { fr: "Résidence Familiale", en: "Family Residence", fileFr: "Résidence Familiale.png", fileEn: "Family Residence.png" },
+      { fr: "Sables Morts", en: "Dead Sands", fileFr: "Sables Morts.png", fileEn: "Dead Sands.png" },
+      { fr: "Salle des Aliénés", en: "Disturbed Ward", fileFr: "Salle des Aliénés.png", fileEn: "Disturbed Ward.png" },
+      { fr: "Saloon de Dead Dawg", en: "Dead Dawg Saloon", fileFr: "Saloon de Dead Dawg.png", fileEn: "Dead Dawg Saloon.png" },
+      { fr: "Sanctuaire du Courroux", en: "Sanctum of Wrath", fileFr: "Sanctuaire du Courroux.png", fileEn: "Sanctum of Wrath.png" },
+      { fr: "Site d'Atterrissage de Toba", en: "Toba Landing", fileFr: "Site d'Atterrissage de Toba.png", fileEn: "Toba Landing.png" },
+      { fr: "Station du Mont Ormond", en: "Mount Ormond Resort", fileFr: "Station du Mont Ormond.png", fileEn: "Mount Ormond Resort.png" },
+      { fr: "Terrain de la Casse", en: "Wreckers Yard", aliases: "Wrecker's Yard", fileFr: "Terrain de la Casse.png", fileEn: "Wrecker's Yard.png" },
+      { fr: "Vallon des Tourments", en: "Torment Creek", fileFr: "Vallon des Tourments.png", fileEn: "Torment Creek.png" },
+      { fr: "École Maternelle de Badham", en: "Badham Preschool 1", aliases: "Badham Preschool", fileFr: "École Maternelle de Badham.png", fileEn: "Badham Preschool.png" },
+      { fr: "École Primaire Midwich", en: "Midwich Elementary School", fileFr: "ecole_primaire_midwich_mobile.gif", fileEn: "Midwich Elementary School mobile.gif" },
+      { fr: "Épave du Nostromo", en: "Nostromo Wreckage", fileFr: "Épave du Nostromo.png", fileEn: "Nostromo Wreckage.png" },
+      { fr: "Étable en Ruine", en: "Fractured Cowshed", fileFr: "Étable en Ruine.png", fileEn: "Fractured Cowshed.png" }
+    ];
+
+    function cleanStr(s) {
+      return (s || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+    }
+
+    function isObsoleteMap(name) {
+      const c = cleanStr(name);
+      return c.includes("rpdeast") || c.includes("rpdwest") || c.includes("rpdest") || c.includes("rpdouest") || c === "rpd" || c === "centredetraitementlery" || c === "complexesouterrainhawkins";
+    }
+
+    // Build the 44 FR and 44 EN map objects
+    const DEFAULT_MAPS_FR = MAP_PAIRS.map(p => ({
+      name: p.fr,
+      creator: "Exprimes",
+      src: "maps/Exprimes/" + p.fileFr,
+      fallbackSrc: "maps/Maps_FR/" + p.fileFr,
+      altName: p.en + " " + (p.aliases || "")
+    }));
+
+    const DEFAULT_MAPS_EN = MAP_PAIRS.map(p => ({
+      name: p.en,
+      creator: "Exprimes",
+      src: "maps/Maps_EN/" + p.fileEn,
+      fallbackSrc: "maps/Maps_EN/" + p.fileEn,
+      altName: p.fr + " " + (p.aliases || "")
+    }));
+
+    // Langue actuelle mémorisée
+    let currentLanguage = localStorage.getItem("dbd_map_lang") || "FR";
+    if (currentLanguage !== "FR" && currentLanguage !== "EN") currentLanguage = "FR";
+
+    // Nettoyage de tout ancien cache pollué
+    try {
+      localStorage.removeItem("dbd_custom_maps");
+    } catch (e) {}
+
+    function getActiveMaps() {
+      const list = currentLanguage === "EN" ? DEFAULT_MAPS_EN : DEFAULT_MAPS_FR;
+      return list.map(m => ({ ...m }));
+    }
+
+    let MAPS = getActiveMaps();
+
+    // DOM Elements
+    const mapsGrid = document.getElementById("mapsGrid");
+    const noResults = document.getElementById("noResults");
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const mapCountBadge = document.getElementById("mapCountBadge");
+    const mapLangSelect = document.getElementById("mapLangSelect");
+    const sectionTitleEl = document.querySelector(".section-title");
+
+    const viewerModal = document.getElementById("viewerModal");
+    const viewerTitle = document.getElementById("viewerTitle");
+    const viewerSyncBadge = document.getElementById("viewerSyncBadge");
+    const viewerImg = document.getElementById("viewerImg");
+    const btnCloseViewer = document.getElementById("btnCloseViewer");
+    const btnBackViewer = document.getElementById("btnBackViewer");
+    const btnFloatingBack = document.getElementById("btnFloatingBack");
+    const viewerBody = document.getElementById("viewerBody");
+
+    const lobbyModal = document.getElementById("lobbyModal");
+    const btnHeaderLobby = document.getElementById("btnHeaderLobby");
+    const btnCloseLobby = document.getElementById("btnCloseLobby");
+    const lobbyStatusDot = document.getElementById("lobbyStatusDot");
+    const lobbyStatusText = document.getElementById("lobbyStatusText");
+    const lobbyActiveBox = document.getElementById("lobbyActiveBox");
+    const lobbyJoinForm = document.getElementById("lobbyJoinForm");
+    const lobbyCodeDisplay = document.getElementById("lobbyCodeDisplay");
+    const lobbySyncMsg = document.getElementById("lobbySyncMsg");
+    const inputLobbyCode = document.getElementById("inputLobbyCode");
+    const btnJoinLobby = document.getElementById("btnJoinLobby");
+    const btnCreateLobby = document.getElementById("btnCreateLobby");
+    const btnLeaveLobby = document.getElementById("btnLeaveLobby");
+    const btnHeaderSync = document.getElementById("btnHeaderSync");
+    const toastMsg = document.getElementById("toastMsg");
+
+    const inputPlayerPseudo = document.getElementById("inputPlayerPseudo");
+    const inputActivePseudo = document.getElementById("inputActivePseudo");
+    const pseudoSavedIndicator = document.getElementById("pseudoSavedIndicator");
+    const squadContainer = document.getElementById("squadContainer");
+    const lobbySquadLimitBadge = document.getElementById("lobbySquadLimitBadge");
+
+    function showToast(text) {
+      toastMsg.textContent = text;
+      toastMsg.classList.add("show");
+      setTimeout(() => toastMsg.classList.remove("show"), 3500);
+    }
+
+    // Gestion du Pseudo joueur persistant
+    function getLocalPlayerName() {
+      let name = localStorage.getItem("dbd_player_name");
+      if (!name || !name.trim()) {
+        const rand = Math.floor(1000 + Math.random() * 9000);
+        name = "Joueur_" + rand;
+        localStorage.setItem("dbd_player_name", name);
+      }
+      return name.trim();
+    }
+
+    function setLocalPlayerName(newName) {
+      if (!newName || !newName.trim()) return;
+      newName = newName.trim();
+      localStorage.setItem("dbd_player_name", newName);
+      if (inputPlayerPseudo) inputPlayerPseudo.value = newName;
+      if (inputActivePseudo) inputActivePseudo.value = newName;
+      if (pseudoSavedIndicator) {
+        pseudoSavedIndicator.textContent = "💾 Pseudo enregistré : " + newName;
+        pseudoSavedIndicator.style.display = "block";
+      }
+      if (currentLobbyCode && lobbyMembers[myMemberId]) {
+        lobbyMembers[myMemberId].name = newName;
+        updateSquadUI();
+        sendHeartbeat();
+      }
+    }
+
+    // Détection de la plateforme
+    function getPlatform() {
+      const ua = navigator.userAgent || navigator.vendor || window.opera || "";
+      if ((/iPad|iPhone|iPod/i.test(ua) && !window.MSStream) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "iOS";
+      if (/android/i.test(ua)) return "Android";
+      return "PC";
+    }
+
+    function getPlatformBadge(platform) {
+      if (platform === "iOS") return "🍏 iOS";
+      if (platform === "Android") return "🤖 Android";
+      if (platform === "PC") return "💻 PC";
+      return "📱 Mobile";
+    }
+
+    let myMemberId = localStorage.getItem("dbd_member_id");
+    if (!myMemberId) {
+      myMemberId = Math.random().toString(36).substring(2, 10);
+      localStorage.setItem("dbd_member_id", myMemberId);
+    }
+
+    // Initialisation des champs pseudo
+    const initialPseudo = getLocalPlayerName();
+    if (inputPlayerPseudo) {
+      inputPlayerPseudo.value = initialPseudo;
+      inputPlayerPseudo.addEventListener("input", (e) => setLocalPlayerName(e.target.value));
+    }
+    if (inputActivePseudo) {
+      inputActivePseudo.value = initialPseudo;
+      inputActivePseudo.addEventListener("input", (e) => setLocalPlayerName(e.target.value));
+    }
+
+        // ==========================================
+    // 🌙 GESTION DU MODE ULTRA-NOIR OLED PUR 100%
+    // ==========================================
+    const btnHeaderOled = document.getElementById("btnHeaderOled");
+    const oledStatusBadge = document.getElementById("oledStatusBadge");
+    let isOledMode = localStorage.getItem("dbd_oled_mode") === "true";
+
+    function applyOledMode(enabled, notify = false) {
+      isOledMode = enabled;
+      localStorage.setItem("dbd_oled_mode", enabled ? "true" : "false");
+      if (enabled) {
+        document.body.classList.add("oled-mode");
+        if (btnHeaderOled) {
+          btnHeaderOled.classList.add("active");
+          btnHeaderOled.title = "Mode Éco OLED actif (Noir Pur 100%) - Cliquez pour désactiver";
+        }
+        if (oledStatusBadge) oledStatusBadge.style.display = "inline-flex";
+        if (notify) showToast("🌙 Mode Ultra-Noir OLED activé (Pixels éteints pour batterie)");
+      } else {
+        document.body.classList.remove("oled-mode");
+        if (btnHeaderOled) {
+          btnHeaderOled.classList.remove("active");
+          btnHeaderOled.title = "Activer le Mode Éco OLED (Noir Pur 100%)";
+        }
+        if (oledStatusBadge) oledStatusBadge.style.display = "none";
+        if (notify) showToast("☀️ Mode Normal activé");
+      }
+    }
+
+    if (btnHeaderOled) {
+      btnHeaderOled.addEventListener("click", () => {
+        applyOledMode(!isOledMode, true);
+      });
+    }
+
+    // Initialiser le mode OLED selon la préférence sauvegardée
+    applyOledMode(isOledMode, false);
+
+// Changement de Langue via menu déroulant
+    if (mapLangSelect) {
+      mapLangSelect.value = currentLanguage;
+      mapLangSelect.addEventListener("change", (e) => {
+        currentLanguage = e.target.value;
+        localStorage.setItem("dbd_map_lang", currentLanguage);
+        MAPS = getActiveMaps();
+        if (searchInput) searchInput.value = "";
+        if (clearBtn) clearBtn.style.display = "none";
+        updateLanguageUI();
+        renderMaps(MAPS);
+        showToast(currentLanguage === "EN" ? "🇬🇧 English Maps active (44)" : "🇫🇷 Cartes Françaises actives (44)");
+      });
+    }
+
+    function updateLanguageUI() {
+      const en = currentLanguage === "EN";
+      if (sectionTitleEl) sectionTitleEl.textContent = en ? "Available Maps" : "Cartes Disponibles";
+      if (searchInput) searchInput.placeholder = en ? "Search a map..." : "Rechercher une carte...";
+      if (mapCountBadge) mapCountBadge.textContent = en ? "44 Maps (EN)" : "44 Cartes (FR)";
+
+      const hdrTxt = document.getElementById("headerLangText");
+      if (hdrTxt) hdrTxt.textContent = currentLanguage;
+      const segFr = document.getElementById("segBtnFr");
+      const segEn = document.getElementById("segBtnEn");
+      if (segFr) segFr.classList.toggle("active", !en);
+      if (segEn) segEn.classList.toggle("active", en);
+
+      const ribMapsLbl = document.getElementById("ribMapsLbl");
+      if (ribMapsLbl) ribMapsLbl.textContent = en ? "Maps" : "Cartes";
+      const ribScanLbl = document.getElementById("ribScanLbl");
+      if (ribScanLbl) ribScanLbl.textContent = en ? "Scan" : "Scanner";
+      const ribUpdatesLbl = document.getElementById("ribUpdatesLbl");
+      if (ribUpdatesLbl) ribUpdatesLbl.textContent = en ? "Updates" : "Mises à jour";
+      const ribInfosLbl = document.getElementById("ribInfosLbl");
+      if (ribInfosLbl) ribInfosLbl.textContent = en ? "Info" : "Infos";
+    }
+
+    updateLanguageUI();
+
+    // Rendu de la grille des cartes
+    function renderMaps(mapsToRender) {
+      mapsGrid.innerHTML = "";
+      if (mapsToRender.length === 0) {
+        noResults.style.display = "block";
+      } else {
+        noResults.style.display = "none";
+        // Optimisation haute performance : insertion en 1 seule passe DOM via DocumentFragment
+        const fragment = document.createDocumentFragment();
+        mapsToRender.forEach(map => {
+          const card = document.createElement("div");
+          card.className = "map-card";
+
+          const img = document.createElement("img");
+          img.className = "map-card-thumb";
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.alt = map.name;
+          img.src = map.src;
+          img.onerror = function() {
+            if (!this.dataset.fallbackTried && map.fallbackSrc) {
+              this.dataset.fallbackTried = "1";
+              this.src = map.fallbackSrc;
+            } else if (!this.dataset.triedFb) {
+              this.dataset.triedFb = "1";
+              this.src = "maps/Exprimes/" + encodeURIComponent(map.name + ".png");
+            } else {
+              this.style.display = "none";
+            }
+          };
+
+          const info = document.createElement("div");
+          info.className = "map-card-info";
+
+          const name = document.createElement("div");
+          name.className = "map-card-name";
+          name.textContent = map.name;
+
+          const meta = document.createElement("div");
+          meta.className = "map-card-meta";
+          meta.innerHTML = `<span class="creator">HD</span><span>•</span><span>Official</span>`;
+
+          info.appendChild(name);
+          info.appendChild(meta);
+          card.appendChild(img);
+          card.appendChild(info);
+
+          card.addEventListener("click", () => openViewer(map, false));
+          fragment.appendChild(card);
+        });
+        mapsGrid.appendChild(fragment);
+      }
+      if (mapCountBadge) {
+        if (!searchInput || !searchInput.value) {
+          mapCountBadge.textContent = currentLanguage === "EN" ? "44 Maps (EN)" : "44 Cartes (FR)";
+        } else {
+          mapCountBadge.textContent = currentLanguage === "EN" ? `${mapsToRender.length}/44 Maps (EN)` : `${mapsToRender.length}/44 Cartes (FR)`;
+        }
+      }
+    }
+
+    function filterMaps() {
+      const q = cleanStr(searchInput.value);
+      if (!q) {
+        renderMaps(MAPS);
+        clearBtn.style.display = "none";
+        return;
+      }
+      clearBtn.style.display = "block";
+      const filtered = MAPS.filter(m => {
+        const n = cleanStr(m.name);
+        const alt = cleanStr(m.altName || "");
+        return n.includes(q) || alt.includes(q);
+      });
+      renderMaps(filtered);
+    }
+
+    let searchRafId = null;
+    function onSearchInputOptimized() {
+      if (searchRafId) cancelAnimationFrame(searchRafId);
+      searchRafId = requestAnimationFrame(filterMaps);
+    }
+    searchInput.addEventListener("input", onSearchInputOptimized);
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      filterMaps();
+      searchInput.focus();
+    });
+
+    renderMaps(MAPS);
+
+    // Zoom & Pan Viewer
+    const ZOOM_MAX_LIMIT = 5;
+    let scale = 1;
+    let translateX = 0;
+    let translateY = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    function openViewer(map, fromSync) {
+      viewerTitle.textContent = map.name;
+      viewerImg.onerror = function() {
+        if (!this.dataset.triedFb) {
+          this.dataset.triedFb = "1";
+          if (map.fallbackSrc) {
+            this.src = map.fallbackSrc;
+          } else {
+            this.src = "maps/Exprimes/" + encodeURIComponent(map.name + ".png");
+          }
+        }
+      };
+      viewerImg.dataset.triedFb = "";
+      viewerImg.src = map.src;
+      viewerSyncBadge.style.display = fromSync ? "block" : "none";
+      resetZoom();
+      viewerModal.style.display = "flex";
+      if ("wakeLock" in navigator) {
+        try { navigator.wakeLock.request("screen"); } catch (e) {}
+      }
+
+      // Si on est dans un Lobby et qu'on a sélectionné la carte soi-même : diffuser au Lobby !
+      if (!fromSync && currentLobbyCode) {
+        lastSyncedMapName = map.name;
+        relayFetch(`${currentLobbyCode}`, { method: "POST", body: map.name })
+          .catch(() => {});
+        showToast("📤 Carte diffusée au Lobby : " + map.name);
+      }
+    }
+
+    function closeViewer() {
+      viewerModal.style.display = "none";
+      viewerImg.src = "";
+    }
+
+    function resetZoom() {
+      scale = 1;
+      translateX = 0;
+      translateY = 0;
+      updateTransform();
+    }
+
+    function updateTransform() {
+      // translate3d force l'accélération matérielle GPU (120Hz ProMotion sur iOS et écrans fluides Android)
+      viewerImg.style.transform = `translate3d(${translateX}px, ${translateY}px, 0) scale(${scale})`;
+      const zIn = document.getElementById("btnZoomIn");
+      const zOut = document.getElementById("btnZoomOut");
+      if (zIn) zIn.disabled = scale >= ZOOM_MAX_LIMIT;
+      if (zOut) zOut.disabled = scale <= 1;
+    }
+
+    btnCloseViewer.addEventListener("click", closeViewer);
+
+    // =========================================================================
+    // SCAN DE LA MAP À L'APPAREIL PHOTO : dans l'appli Android (elle ajoute « DBDMapsOmniApp » à son user agent
+    // et autorise la caméra) et sur iPhone / iPad. ?scan=1 l'affiche aussi pour tester dans un navigateur.
+    // =========================================================================
+    const IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    const SCAN_ENABLED = /DBDMapsOmniApp/.test(navigator.userAgent) || IS_IOS || /[?&]scan=1/.test(location.search);
+    const btnScan = document.getElementById("btnScan");
+    const scanModal = document.getElementById("scanModal");
+    const scanVideo = document.getElementById("scanVideo");
+    const scanFrame = document.getElementById("scanFrame");
+    const scanTip = document.getElementById("scanTip");
+    const btnScanShoot = document.getElementById("btnScanShoot");
+    const SCAN_TIP = scanTip.textContent;
+    let scanStream = null;
+    let ocrWorkerPromise = null;
+    if (SCAN_ENABLED) {
+      btnScan.hidden = false;
+      const ribScan = document.getElementById("ribScan");
+      if (ribScan) ribScan.hidden = false;
+      const ribMenuScan = document.getElementById("ribMenuScan");
+      if (ribMenuScan) ribMenuScan.hidden = false;
+    }
+
+    function loadOcrWorker() {
+      if (!ocrWorkerPromise) {
+        ocrWorkerPromise = new Promise((resolve, reject) => {
+          const sc = document.createElement("script");
+          sc.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+          sc.onload = () => Tesseract.createWorker(["fra", "eng"]).then(resolve, reject);
+          sc.onerror = reject;
+          document.head.appendChild(sc);
+        }).catch((e) => { ocrWorkerPromise = null; throw e; });
+      }
+      return ocrWorkerPromise;
+    }
+
+    async function openScan() {
+      scanTip.textContent = SCAN_TIP;
+      scanModal.style.display = "flex";
+      loadOcrWorker().catch(() => {});
+      try {
+        scanStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment", width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false
+        });
+        scanVideo.srcObject = scanStream;
+        await scanVideo.play();
+        // Image un cran plus sombre si le téléphone le permet : le nom blanc ne « brûle » plus (Android ; ignoré ailleurs).
+        const track = scanStream.getVideoTracks()[0];
+        const caps = track.getCapabilities ? track.getCapabilities() : {};
+        if (caps.exposureCompensation) {
+          track.applyConstraints({ advanced: [{ exposureCompensation: Math.max(caps.exposureCompensation.min, -1) }] }).catch(() => {});
+        }
+      } catch (e) {
+        scanTip.textContent = "Impossible d'ouvrir l'appareil photo. Autorisez la caméra pour DBDMapsOmni dans les réglages du téléphone.";
+      }
+    }
+
+    function closeScan() {
+      scanModal.style.display = "none";
+      if (scanStream) scanStream.getTracks().forEach((t) => t.stop());
+      scanStream = null;
+      scanVideo.srcObject = null;
+      btnScanShoot.disabled = false;
+    }
+
+    // Découpe la zone du rectangle dans l'image de la caméra (affichée en « cover »).
+    function grabScanFrame() {
+      const vw = scanVideo.videoWidth, vh = scanVideo.videoHeight;
+      if (!vw || !vh) return null;
+      const box = scanVideo.getBoundingClientRect(), fr = scanFrame.getBoundingClientRect();
+      const k = Math.max(box.width / vw, box.height / vh);
+      const offX = (box.width - vw * k) / 2, offY = (box.height - vh * k) / 2;
+      const sx = Math.max(0, (fr.left - box.left - offX) / k), sy = Math.max(0, (fr.top - box.top - offY) / k);
+      const sw = Math.min(vw - sx, fr.width / k), sh = Math.min(vh - sy, fr.height / k);
+      const c = document.createElement("canvas");
+      c.width = Math.round(sw); c.height = Math.round(sh);
+      c.getContext("2d").drawImage(scanVideo, sx, sy, sw, sh, 0, 0, c.width, c.height);
+      return c;
+    }
+
+    // Même idée que l'OCR du PC : texte = ce qui est plus « blanc » (min R,G,B) que son voisinage,
+    // quelle que soit la couleur du fond. Sortie : texte noir sur blanc, à une hauteur lisible.
+    function prepareForOcr(src) {
+      const scale = Math.min(3, Math.max(1, 220 / src.height));
+      const w = Math.round(src.width * scale), h = Math.round(src.height * scale);
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(src, 0, 0, w, h);
+      const img = ctx.getImageData(0, 0, w, h), d = img.data;
+      const v = new Float64Array(w * h), sum = new Float64Array((w + 1) * (h + 1));
+      for (let i = 0; i < w * h; i++) v[i] = Math.min(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]);
+      for (let y = 0; y < h; y++) {
+        let row = 0;
+        for (let x = 0; x < w; x++) { row += v[y * w + x]; sum[(y + 1) * (w + 1) + x + 1] = sum[y * (w + 1) + x + 1] + row; }
+      }
+      const r = Math.max(8, Math.round(h / 12));
+      for (let y = 0; y < h; y++) {
+        const ya = Math.max(0, y - r), yb = Math.min(h, y + r + 1);
+        for (let x = 0; x < w; x++) {
+          const xa = Math.max(0, x - r), xb = Math.min(w, x + r + 1);
+          const mean = (sum[yb * (w + 1) + xb] - sum[ya * (w + 1) + xb] - sum[yb * (w + 1) + xa] + sum[ya * (w + 1) + xa]) / ((xb - xa) * (yb - ya));
+          const out = v[y * w + x] - mean > 20 ? 0 : 255;
+          const i = (y * w + x) * 4;
+          d[i] = d[i + 1] = d[i + 2] = out; d[i + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return c;
+    }
+
+    // Nom éblouissant sur un fond très clair : on garde les pixels presque sans couleur et parmi les plus clairs
+    // (le fond brûlé reste jaune / orange, le texte reste blanc).
+    function neutralWhiteForOcr(src) {
+      const scale = Math.min(3, Math.max(1, 220 / src.height));
+      const w = Math.round(src.width * scale), h = Math.round(src.height * scale);
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(src, 0, 0, w, h);
+      const img = ctx.getImageData(0, 0, w, h), d = img.data;
+      const grey = [];
+      for (let i = 0; i < w * h; i++) {
+        const mn = Math.min(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]), mx = Math.max(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]);
+        if (mx - mn < 40) grey.push(mn);
+      }
+      grey.sort((a, b) => a - b);
+      const t = Math.max(140, grey.length ? grey[Math.floor(grey.length * 0.8)] : 200);
+      for (let i = 0; i < w * h; i++) {
+        const mn = Math.min(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]), mx = Math.max(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]);
+        d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = (mx - mn < 40 && mn >= t) ? 0 : 255;
+        d[i * 4 + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+      return c;
+    }
+
+    function levenshtein(a, b) {
+      const prev = new Array(b.length + 1).fill(0).map((_, j) => j);
+      for (let i = 1; i <= a.length; i++) {
+        let diag = prev[0]; prev[0] = i;
+        for (let j = 1; j <= b.length; j++) {
+          const t = prev[j];
+          prev[j] = Math.min(prev[j] + 1, prev[j - 1] + 1, diag + (a[i - 1] === b[j - 1] ? 0 : 1));
+          diag = t;
+        }
+      }
+      return prev[b.length];
+    }
+
+    // Quelle map (nom FR, EN ou autre nom) est écrite dans le texte lu, même avec quelques lettres mal lues.
+    function findScannedMap(text) {
+      const t = cleanStr(text);
+      let best = null, bestScore = 0;
+      for (const p of MAP_PAIRS) {
+        const names = [p.fr, p.en].concat((p.aliases || "").split(",")).map(cleanStr).filter((n) => n.length >= 5);
+        for (const n of names) {
+          let score = 0;
+          if (t.includes(n)) score = 2 + n.length / 100;
+          else if (n.length >= 7) {
+            for (let len = n.length - 2; len <= n.length + 2; len++) {
+              for (let i = 0; i + len <= t.length; i++) {
+                const sim = 1 - levenshtein(t.substr(i, len), n) / Math.max(len, n.length);
+                if (sim >= 0.8 && sim > score) score = sim;
+              }
+            }
+          }
+          if (score > bestScore) { bestScore = score; best = p; }
+        }
+      }
+      return best;
+    }
+
+    async function scanAndOpen(sourceCanvas) {
+      const worker = await loadOcrWorker();
+      let lastText = "";
+      for (const prep of [prepareForOcr, neutralWhiteForOcr, (c) => c]) {
+        const img = prep(sourceCanvas);
+        const { data } = await worker.recognize(img);
+        lastText = data.text;
+        const pair = findScannedMap(data.text);
+        if (pair) return { pair, text: data.text };
+      }
+      return { pair: null, text: lastText };
+    }
+
+    btnScanShoot.addEventListener("click", async () => {
+      const shot = grabScanFrame();
+      if (!shot) return;
+      btnScanShoot.disabled = true;
+      scanTip.textContent = "Lecture en cours…";
+      try {
+        const { pair, text } = await scanAndOpen(shot);
+        if (pair) {
+          const wanted = currentLanguage === "EN" ? pair.en : pair.fr;
+          const map = MAPS.find((m) => m.name === wanted);
+          closeScan();
+          if (map) openViewer(map, false);
+          return;
+        }
+        const seen = (text || "").replace(/\s+/g, " ").trim();
+        scanTip.textContent = "Map non reconnue" + (seen ? " (lu : « " + seen.slice(0, 60) + " »)" : "") + ". Rapprochez-vous et réessayez.";
+      } catch (e) {
+        scanTip.textContent = "La lecture n'a pas pu démarrer (connexion internet nécessaire la première fois).";
+      }
+      btnScanShoot.disabled = false;
+    });
+
+    btnScan.addEventListener("click", openScan);
+    document.getElementById("btnCloseScan").addEventListener("click", closeScan);
+    // Test : même lecture sur une image, sans caméra (window.__scanTest(urlImage)).
+    window.__scanTest = (url) => new Promise((resolve) => {
+      const im = new Image();
+      im.onload = async () => {
+        const c = document.createElement("canvas"); c.width = im.width; c.height = im.height;
+        c.getContext("2d").drawImage(im, 0, 0);
+        const r = await scanAndOpen(c);
+        resolve({ map: r.pair ? r.pair.fr : null, text: r.text });
+      };
+      im.src = url;
+    });
+    if (btnBackViewer) btnBackViewer.addEventListener("click", closeViewer);
+    if (btnFloatingBack) btnFloatingBack.addEventListener("click", closeViewer);
+
+    // Zoom uniquement par les boutons ＋ / － (le double tap et le pincement se déclenchaient par accident).
+    const ZOOM_STEP = 1.5;
+    const ZOOM_MAX = ZOOM_MAX_LIMIT;
+    const btnZoomIn = document.getElementById("btnZoomIn");
+    const btnZoomOut = document.getElementById("btnZoomOut");
+
+    function zoomBy(factor) {
+      const next = Math.min(Math.max(scale * factor, 1), ZOOM_MAX);
+      if (next <= 1.001) {
+        scale = 1;
+        translateX = 0;
+        translateY = 0;
+      } else {
+        // Garde au centre de l'écran le même endroit de la carte.
+        translateX *= next / scale;
+        translateY *= next / scale;
+        scale = next;
+      }
+      updateTransform();
+    }
+
+    btnZoomIn?.addEventListener("click", () => zoomBy(ZOOM_STEP));
+    btnZoomOut?.addEventListener("click", () => zoomBy(1 / ZOOM_STEP));
+
+    // Pas de zoom à deux doigts : ni le navigateur (iOS ignore user-scalable=no) ni la carte.
+    viewerModal.addEventListener("gesturestart", (e) => e.preventDefault());
+    viewerBody.addEventListener("touchmove", (e) => {
+      if (e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
+
+    // Un doigt : déplacer la carte quand elle est zoomée.
+    viewerBody.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) {
+        isDragging = true;
+        startX = e.touches[0].clientX - translateX;
+        startY = e.touches[0].clientY - translateY;
+      } else {
+        isDragging = false;
+      }
+    }, { passive: true });
+
+    viewerBody.addEventListener("touchmove", (e) => {
+      if (isDragging && e.touches.length === 1 && scale > 1) {
+        translateX = e.touches[0].clientX - startX;
+        translateY = e.touches[0].clientY - startY;
+        updateTransform();
+      }
+    }, { passive: true });
+
+    viewerBody.addEventListener("touchend", () => {
+      isDragging = false;
+    });
+
+    // =========================================================================
+    // LOBBY MANAGER AVEC PRÉSENCE 4 JOUEURS SQUAD & INTEROPÉRABILITÉ PC
+    // =========================================================================
+    let currentLobbyCode = localStorage.getItem("dbd_mobile_lobby_code") || "";
+    let isHost = false;
+    let lobbyPollTimer = null;
+    let memberHeartbeatTimer = null;
+    let memberStreamSource = null;
+    let lastSyncedMapName = "";
+    let lobbyMembers = {}; // id -> { id, platform, name, isHost, lastSeen }
+
+    function openLobbyModal() {
+      lobbyModal.style.display = "flex";
+      updateLobbyUI();
+    }
+    function closeLobbyModal() {
+      lobbyModal.style.display = "none";
+    }
+
+    btnHeaderLobby?.addEventListener("click", openLobbyModal);
+    btnCloseLobby.addEventListener("click", closeLobbyModal);
+
+    function updateLobbyUI() {
+      if (currentLobbyCode) {
+        if (lobbyStatusDot) lobbyStatusDot.textContent = "🟢";
+        if (lobbyStatusText) lobbyStatusText.textContent = currentLobbyCode;
+        btnHeaderLobby?.classList.add("active");
+        lobbyActiveBox.style.display = "block";
+        lobbyJoinForm.style.display = "none";
+        lobbyCodeDisplay.textContent = currentLobbyCode;
+        if (inputActivePseudo) inputActivePseudo.value = getLocalPlayerName();
+        updateSquadUI();
+      } else {
+        if (lobbyStatusDot) lobbyStatusDot.textContent = "⚪";
+        if (lobbyStatusText) lobbyStatusText.textContent = "Lobby";
+        btnHeaderLobby?.classList.remove("active");
+        lobbyActiveBox.style.display = "none";
+        lobbyJoinForm.style.display = "block";
+        if (inputPlayerPseudo) inputPlayerPseudo.value = getLocalPlayerName();
+      }
+      if (typeof syncHubLobbyState === "function") syncHubLobbyState();
+    }
+
+    const RELAY_SERVERS = [
+      "https://ntfy.tedomum.fr/dbdmaps731-",
+      "https://ntfy.envs.net/dbdmaps731-"
+    ];
+    let currentRelayIdx = 0;
+    let RELAY_BASE = RELAY_SERVERS[0];
+    let lastHeartbeatSentMs = 0;
+
+    async function relayFetch(path, options = {}) {
+      const isPost = options && options.method === "POST";
+      const isTelemetry = path && path.startsWith("ACTIVE_USERS");
+
+      // Pour les messages du Lobby Manager : répliquer sur les 2 serveurs en parallèle pour éviter toute désynchronisation PC <-> Mobile
+      if (isPost && !isTelemetry && RELAY_SERVERS.length > 1) {
+        const results = await Promise.allSettled(
+          RELAY_SERVERS.map(base => fetch(`${base}${path}`, options))
+        );
+        for (let i = 0; i < results.length; i++) {
+          if (results[i].status === "fulfilled" && results[i].value && results[i].value.ok) {
+            return results[i].value;
+          }
+        }
+      }
+
+      for (let attempt = 0; attempt < RELAY_SERVERS.length; attempt++) {
+        const base = RELAY_SERVERS[attempt % RELAY_SERVERS.length];
+        try {
+          const resp = await fetch(`${base}${path}`, options);
+          if (resp.status === 429) {
+            continue;
+          }
+          currentRelayIdx = attempt % RELAY_SERVERS.length;
+          RELAY_BASE = base;
+          return resp;
+        } catch (e) {
+          if (attempt === RELAY_SERVERS.length - 1) throw e;
+        }
+      }
+      return null;
+    }
+
+    function isMobilePlatform(platform) {
+      if (!platform) return false;
+      const p = platform.toLowerCase();
+      return p.includes("ios") || p.includes("android") || p.includes("iphone") || p.includes("ipad");
+    }
+
+    // Mise à jour de l'affichage des 4 slots de survivants
+    function updateSquadUI() {
+      if (!squadContainer) return;
+      squadContainer.innerHTML = "";
+
+      const memberList = Object.values(lobbyMembers)
+        .sort((a, b) => {
+          if (a.isHost && !b.isHost) return -1;
+          if (!a.isHost && b.isHost) return 1;
+          if (a.id === myMemberId && b.id !== myMemberId) return -1;
+          if (a.id !== myMemberId && b.id === myMemberId) return 1;
+          return (a.name || "").localeCompare(b.name || "");
+        })
+        .slice(0, 4);
+
+      const count = memberList.length;
+      if (lobbySquadLimitBadge) {
+        lobbySquadLimitBadge.textContent = `👥 ${count}/4 Joueurs`;
+        lobbySquadLimitBadge.style.background = count >= 4 ? "#da3633" : "#238636";
+      }
+
+      const now = Date.now();
+      // Afficher 4 slots fixes
+      for (let i = 0; i < 4; i++) {
+        const slotEl = document.createElement("div");
+        if (i < count) {
+          const m = memberList[i];
+          const isMe = m.id === myMemberId;
+          const isMobile = isMobilePlatform(m.platform);
+          const isIdle = isMobile && (now - m.lastSeen) > 30000;
+          slotEl.className = "squad-slot filled";
+          slotEl.innerHTML = `
+            <div class="squad-platform">${getPlatformBadge(m.platform)}</div>
+            <div class="squad-name">${escapeHtml(m.name)} ${m.isHost ? '<span class="squad-host-crown">👑 Hôte</span>' : ''} ${isMe ? '<span style="color:#58a6ff; font-size:0.75rem;">(Vous)</span>' : ''}</div>
+            <div class="squad-status" style="${isIdle ? 'color:#e3b341;' : ''}">${isIdle ? '🟡 En arrière-plan' : '🟢 En ligne'}</div>
+          `;
+        } else {
+          slotEl.className = "squad-slot empty";
+          slotEl.innerHTML = `
+            <div class="squad-platform">⚪</div>
+            <div class="squad-name" style="color:#8b949e; font-weight:normal;">Slot ${i + 1} : En attente d'un joueur...</div>
+            <div class="squad-status">Libre</div>
+          `;
+        }
+        squadContainer.appendChild(slotEl);
+      }
+      if (typeof syncHubLobbyState === "function") syncHubLobbyState();
+    }
+
+    function escapeHtml(str) {
+      return (str || "").replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+    }
+
+    // Gestion de la présence et Heartbeats
+    function sendHeartbeat() {
+      if (!currentLobbyCode) return;
+      lastHeartbeatSentMs = Date.now();
+      const myName = (getLocalPlayerName() || "Joueur").replace(/:/g, "-");
+      const myPlatform = getPlatform();
+      const payload = `PING:${myMemberId}:${myPlatform}:${myName}:${isHost ? "1" : "0"}`;
+      relayFetch(`${currentLobbyCode}_MEMBERS`, { method: "POST", body: payload }).catch(() => {});
+    }
+
+    function processMemberMessage(raw, msgTimeSec = 0, isLive = false, shouldUpdateUi = true) {
+      if (!raw || !raw.trim()) return;
+      const msg = raw.trim().replace(/^"|"$/g, "");
+      const nowMs = Date.now();
+      const effectiveMs = (msgTimeSec > 0 && !isLive) ? Math.min(nowMs, msgTimeSec * 1000) : nowMs;
+
+      if (msg.startsWith("PING:")) {
+        const parts = msg.split(":");
+        if (parts.length >= 5) {
+          const id = parts[1].trim();
+          const platform = parts[2].trim();
+          const hostPart = parts[parts.length - 1].trim();
+          const name = parts.slice(3, parts.length - 1).join(":").trim();
+          const hostFlag = hostPart === "1" || hostPart.toLowerCase() === "true";
+
+          const isMobile = isMobilePlatform(platform);
+          const maxAgeMs = isMobile ? (20 * 60 * 1000) : 45000;
+          if (!isLive && msgTimeSec > 0 && (nowMs - effectiveMs) > maxAgeMs) {
+            return;
+          }
+
+          const isBrandNewOther = !lobbyMembers[id] && id !== myMemberId;
+          const existing = lobbyMembers[id];
+          if (existing && !isLive && effectiveMs < existing.lastSeen) {
+            return;
+          }
+
+          lobbyMembers[id] = {
+            id,
+            platform,
+            name,
+            isHost: hostFlag,
+            lastSeen: isLive ? nowMs : effectiveMs
+          };
+          if (shouldUpdateUi) updateSquadUI();
+
+          // Répondre immédiatement quand un nouveau joueur rejoint pour qu'il nous voie en <1s
+          if (isBrandNewOther && (nowMs - lastHeartbeatSentMs) >= 1500) {
+            sendHeartbeat();
+          }
+        }
+      } else if (msg.startsWith("LEAVE:")) {
+        const id = msg.substring(6).trim().replace(/^"|"$/g, "");
+        if (lobbyMembers[id]) {
+          // Un départ ne supprime que s'il est strictement plus récent que le dernier ping reçu
+          if (isLive || effectiveMs > lobbyMembers[id].lastSeen) {
+            delete lobbyMembers[id];
+            if (shouldUpdateUi) updateSquadUI();
+          }
+        }
+      }
+    }
+
+    function pruneExpiredMembers() {
+      const now = Date.now();
+      let changed = false;
+      for (const id in lobbyMembers) {
+        if (id !== myMemberId) {
+          const m = lobbyMembers[id];
+          const isMobile = isMobilePlatform(m.platform);
+          const maxIdleMs = isMobile ? (20 * 60 * 1000) : 45000; // 20 min mobile en arrière-plan, 45s PC
+          if ((now - m.lastSeen) > maxIdleMs) {
+            delete lobbyMembers[id];
+            changed = true;
+          }
+        }
+      }
+      if (changed) updateSquadUI();
+    }
+
+    let memberPollTimer = null;
+    async function fetchRecentMembers(code) {
+      if (!code) return;
+      try {
+        const resp = await relayFetch(`${code}_MEMBERS/json?poll=1&since=20m&_cb=${Date.now()}`, { cache: "no-store" });
+        if (resp && resp.ok) {
+          const txt = await resp.text();
+          const nowSec = Math.floor(Date.now() / 1000);
+
+          // Regrouper par identifiant pour déterminer le dernier état réel (anti-clignotement)
+          const latestById = {};
+          for (const line of txt.split("\n")) {
+            if (!line.trim()) continue;
+            try {
+              const ev = JSON.parse(line);
+              if (ev.event === "message" && ev.message) {
+                const raw = ev.message.trim().replace(/^"|"$/g, "");
+                const msgTime = ev.time || 0;
+                let id = null;
+                let isLeave = false;
+                if (raw.startsWith("PING:")) {
+                  const parts = raw.split(":");
+                  if (parts.length >= 2) id = parts[1].trim();
+                } else if (raw.startsWith("LEAVE:")) {
+                  id = raw.substring(6).trim().replace(/^"|"$/g, "");
+                  isLeave = true;
+                }
+                if (!id) continue;
+                const prev = latestById[id];
+                // PING gagne toujours à timestamp égal par rapport à un vieux LEAVE
+                if (!prev || msgTime > prev.time || (msgTime === prev.time && !isLeave)) {
+                  latestById[id] = { time: msgTime, raw, isLeave };
+                }
+              }
+            } catch (e) {}
+          }
+
+          let changed = false;
+          for (const id in latestById) {
+            const entry = latestById[id];
+            if (entry.isLeave) {
+              if (lobbyMembers[id]) {
+                const effectiveMs = entry.time > 0 ? entry.time * 1000 : Date.now();
+                if (effectiveMs > lobbyMembers[id].lastSeen) {
+                  delete lobbyMembers[id];
+                  changed = true;
+                }
+              }
+            } else {
+              // PING actif
+              const isMobile = entry.raw.includes(":iOS:") || entry.raw.includes(":Android:") || entry.raw.includes(":iPad:") || entry.raw.includes(":iPhone:");
+              const maxAge = isMobile ? 1200 : 45;
+              if (entry.time && (nowSec - entry.time) > maxAge) continue;
+              processMemberMessage(entry.raw, entry.time || 0, false, false);
+              changed = true;
+            }
+          }
+          if (changed) updateSquadUI();
+        }
+      } catch (e) {}
+    }
+    async function startMemberPresence(code) {
+      stopMemberPresence();
+      lobbyMembers = {};
+      // S'ajouter soi-même immédiatement
+      lobbyMembers[myMemberId] = {
+        id: myMemberId,
+        platform: getPlatform(),
+        name: getLocalPlayerName(),
+        isHost: isHost,
+        lastSeen: Date.now()
+      };
+      updateSquadUI();
+
+      // Envoyer le premier ping immédiatement
+      sendHeartbeat();
+      memberHeartbeatTimer = setInterval(() => {
+        sendHeartbeat();
+        pruneExpiredMembers();
+      }, 15000); // 15 s : avec la relecture ci-dessous, reste sous la limite des relais ntfy (~12 requêtes/min, sinon erreur 429)
+
+      // Polling de secours toutes les 20 s (garantit la présence même si SSE est coupé sur iOS/Android) ; 3 s déclenchait des 429
+      fetchRecentMembers(code);
+      memberPollTimer = setInterval(() => {
+        if (currentLobbyCode) {
+          fetchRecentMembers(currentLobbyCode);
+          pruneExpiredMembers();
+        }
+      }, 20000);
+
+      // Écouter également via SSE pour temps réel
+      try {
+        if (memberStreamSource) { try { memberStreamSource.close(); } catch(e){} memberStreamSource = null; }
+        memberStreamSource = new EventSource(`${RELAY_BASE}${code}_MEMBERS/sse`);
+        memberStreamSource.onmessage = (e) => {
+          if (e.data) {
+            try {
+              const parsed = JSON.parse(e.data);
+              if (parsed.message) processMemberMessage(parsed.message, parsed.time || 0, true);
+            } catch (err) {
+              processMemberMessage(e.data, 0, true);
+            }
+          }
+        };
+      } catch (e) {}
+    }
+
+    function stopMemberPresence() {
+      if (memberHeartbeatTimer) {
+        clearInterval(memberHeartbeatTimer);
+        memberHeartbeatTimer = null;
+      }
+      if (memberPollTimer) {
+        clearInterval(memberPollTimer);
+        memberPollTimer = null;
+      }
+      if (memberStreamSource) {
+        try { memberStreamSource.close(); } catch (e) {}
+        memberStreamSource = null;
+      }
+    }
+
+    function sendLeaveMessageToServer() {
+      if (currentLobbyCode) {
+        const leaveBody = `LEAVE:${myMemberId}`;
+        try {
+          if (navigator.sendBeacon) {
+            for (const srv of RELAY_SERVERS) {
+              navigator.sendBeacon(`${srv}${currentLobbyCode}_MEMBERS`, leaveBody);
+            }
+          }
+        } catch(e) {}
+        relayFetch(`${currentLobbyCode}_MEMBERS`, { method: "POST", body: leaveBody, keepalive: true }).catch(() => {});
+      }
+    }
+
+    async function relayGetLatest(key) {
+      const resp = await relayFetch(`${key}/json?poll=1&since=latest&_cb=${Date.now()}`, { cache: "no-store" });
+      if (!resp || !resp.ok) return null;
+      const raw = await resp.text();
+      let last = null;
+      for (const line of raw.split("\n")) {
+        if (!line.trim()) continue;
+        try {
+          const ev = JSON.parse(line);
+          if (ev.event === "message") {
+            if (ev.attachment && ev.attachment.url) {
+              const attRes = await fetch(ev.attachment.url, { cache: "no-store" });
+              if (attRes.ok) last = (await attRes.text()).trim();
+            } else {
+              last = ev.message || "";
+            }
+          }
+        } catch (e) {}
+      }
+      return last;
+    }
+
+    async function pollLobbyOnce() {
+      if (!currentLobbyCode) return;
+      try {
+        let val = await relayGetLatest(currentLobbyCode);
+        if (val) {
+          val = val.trim().replace(/^"|"$/g, "");
+          if (val && val !== "null" && val !== "LOBBY_CREATED" && val.toLowerCase() !== lastSyncedMapName.toLowerCase()) {
+            lastSyncedMapName = val;
+            await onMapReceivedFromLobby(val);
+          }
+        }
+      } catch (e) {}
+    }
+
+    let mapStreamSource = null;
+    function startLobbyListener(code, hostFlag = false) {
+      stopLobbyListener();
+      currentLobbyCode = code.toUpperCase();
+      isHost = hostFlag;
+      localStorage.setItem("dbd_mobile_lobby_code", currentLobbyCode);
+      updateLobbyUI();
+      showToast("✅ Connecté au Lobby " + currentLobbyCode + " !");
+
+      startMemberPresence(currentLobbyCode);
+      pollLobbyOnce();
+      lobbyPollTimer = setInterval(pollLobbyOnce, 20000); // secours si le flux SSE est coupé
+
+      // Flux SSE temps réel pour synchronisation instantanée des cartes
+      try {
+        if (mapStreamSource) { mapStreamSource.close(); mapStreamSource = null; }
+        mapStreamSource = new EventSource(`${RELAY_BASE}${currentLobbyCode}/sse`);
+        mapStreamSource.onmessage = async (e) => {
+          if (e.data) {
+            try {
+              const ev = JSON.parse(e.data);
+              if (ev.event === "message" && ev.message) {
+                let val = ev.message.trim().replace(/^"|"$/g, "");
+                if (val && val !== "null" && val !== "LOBBY_CREATED" && val.toLowerCase() !== lastSyncedMapName.toLowerCase()) {
+                  lastSyncedMapName = val;
+                  await onMapReceivedFromLobby(val);
+                }
+              }
+            } catch (err) {}
+          }
+        };
+      } catch (err) {}
+    }
+
+    function stopLobbyListener() {
+      sendLeaveMessageToServer();
+      stopMemberPresence();
+      if (lobbyPollTimer) {
+        clearInterval(lobbyPollTimer);
+        lobbyPollTimer = null;
+      }
+      if (mapStreamSource) {
+        try { mapStreamSource.close(); } catch (e) {}
+        mapStreamSource = null;
+      }
+      currentLobbyCode = "";
+      isHost = false;
+      localStorage.removeItem("dbd_mobile_lobby_code");
+      lobbyMembers = {};
+      updateSquadUI();
+      updateLobbyUI();
+    }
+
+    // Réception et traduction automatique d'une carte reçue du Lobby
+    async function onMapReceivedFromLobby(mapPayload) {
+      // Cas 1 : Réception d'une carte personnalisée dessinée sur PC
+      if (mapPayload.startsWith("CUSTOM_MAP:")) {
+        const parts = mapPayload.split(":");
+        const customName = parts.length > 1 ? parts[1] : "Carte Custom";
+        lobbySyncMsg.textContent = "⚡ Réception de la carte custom : " + customName;
+        try {
+          let b64 = await relayGetLatest(`${currentLobbyCode}_CUSTOM`);
+          if (b64) {
+            b64 = b64.trim().replace(/^"|"$/g, "");
+            if (b64) {
+              const customMapObj = {
+                name: customName,
+                creator: "Lobby PC",
+                src: "data:image/png;base64," + b64
+              };
+              openViewer(customMapObj, true);
+              showToast("🎨 Carte custom reçue du Lobby : " + customName);
+              return;
+            }
+          }
+        } catch (e) {}
+        return;
+      }
+
+      // Cas 2 : Carte officielle avec traduction dynamique FR <-> EN
+      let cleanTarget = cleanStr(mapPayload);
+      if (cleanTarget.includes("rpdeast") || cleanTarget.includes("rpdest")) {
+        cleanTarget = cleanStr("Aile Est du Commissariat de Raccoon City");
+      } else if (cleanTarget.includes("rpdwest") || cleanTarget.includes("rpdouest")) {
+        cleanTarget = cleanStr("Aile Ouest du Commissariat de Raccoon City");
+      }
+
+      // Trouver la correspondance dans le dictionnaire bi-directionnel
+      let pairMatch = MAP_PAIRS.find(p => {
+        const cFr = cleanStr(p.fr);
+        const cEn = cleanStr(p.en);
+        const cAl = cleanStr(p.aliases || "");
+        return cFr === cleanTarget || cEn === cleanTarget || (cAl && cAl === cleanTarget) ||
+               cFr.includes(cleanTarget) || cEn.includes(cleanTarget) || (cAl && cAl.includes(cleanTarget)) ||
+               cleanTarget.includes(cFr) || cleanTarget.includes(cEn) || (cAl && cleanTarget.includes(cAl));
+      });
+
+      let targetMapObj = null;
+      if (pairMatch) {
+        if (currentLanguage === "EN") {
+          targetMapObj = DEFAULT_MAPS_EN.find(m => cleanStr(m.name) === cleanStr(pairMatch.en));
+        } else {
+          targetMapObj = DEFAULT_MAPS_FR.find(m => cleanStr(m.name) === cleanStr(pairMatch.fr));
+        }
+      }
+
+      // Fallback recherche classique dans MAPS
+      if (!targetMapObj) {
+        targetMapObj = MAPS.find(m => cleanStr(m.name) === cleanTarget || cleanStr(m.name).includes(cleanTarget) || cleanTarget.includes(cleanStr(m.name)));
+      }
+
+      // Dernier fallback direct
+      if (!targetMapObj && pairMatch) {
+        targetMapObj = (currentLanguage === "EN" ? DEFAULT_MAPS_EN : DEFAULT_MAPS_FR).find(m => cleanStr(m.name) === cleanStr(currentLanguage === "EN" ? pairMatch.en : pairMatch.fr));
+      }
+
+      if (targetMapObj) {
+        lobbySyncMsg.textContent = "⚡ Dernière carte reçue : " + targetMapObj.name;
+        openViewer(targetMapObj, true);
+        showToast("🎮 Carte synchronisée : " + targetMapObj.name);
+      } else {
+        lobbySyncMsg.textContent = "⚡ Carte reçue : " + mapPayload;
+        showToast("ℹ️ Carte reçue : " + mapPayload);
+      }
+    }
+
+    // Sur mobile, le passage en arrière-plan ne doit PAS expulser le joueur du lobby.
+    // Le joueur ne quitte que s'il appuie explicitement sur "Quitter le Lobby".
+    window.addEventListener("pageshow", () => {
+      if (currentLobbyCode) {
+        ensureStreamsActive();
+        pollLobbyOnce();
+        sendHeartbeat();
+      }
+    });
+    window.addEventListener("focus", () => {
+      if (currentLobbyCode) {
+        ensureStreamsActive();
+        pollLobbyOnce();
+        sendHeartbeat();
+      }
+    });
+
+    function ensureStreamsActive() {
+      if (!currentLobbyCode) return;
+      if (!mapStreamSource || mapStreamSource.readyState === 2) {
+        try {
+          if (mapStreamSource) mapStreamSource.close();
+          mapStreamSource = new EventSource(`${RELAY_BASE}${currentLobbyCode}/sse`);
+          mapStreamSource.onmessage = async (e) => {
+            if (e.data) {
+              try {
+                const ev = JSON.parse(e.data);
+                if (ev.event === "message" && ev.message) {
+                  let val = ev.message.trim().replace(/^"|"$/g, "");
+                  if (val && val !== "null" && val !== "LOBBY_CREATED" && val.toLowerCase() !== lastSyncedMapName.toLowerCase()) {
+                    lastSyncedMapName = val;
+                    await onMapReceivedFromLobby(val);
+                  }
+                }
+              } catch (err) {}
+            }
+          };
+        } catch (e) {}
+      }
+      if (!memberStreamSource || memberStreamSource.readyState === 2) {
+        try {
+          if (memberStreamSource) memberStreamSource.close();
+          memberStreamSource = new EventSource(`${RELAY_BASE}${currentLobbyCode}_MEMBERS/sse`);
+          memberStreamSource.onmessage = (e) => {
+            if (e.data) {
+              try {
+                const parsed = JSON.parse(e.data);
+                if (parsed.message) processMemberMessage(parsed.message);
+              } catch (err) {
+                processMemberMessage(e.data);
+              }
+            }
+          };
+        } catch (e) {}
+      }
+    }
+
+    // Réveil immédiat si retour au premier plan sur iPhone / iOS / Android
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && currentLobbyCode) {
+        ensureStreamsActive();
+        pollLobbyOnce();
+        fetchRecentMembers(currentLobbyCode);
+        sendHeartbeat();
+        pruneExpiredMembers();
+      }
+    });
+    window.addEventListener("focus", () => {
+      if (currentLobbyCode) { ensureStreamsActive(); pollLobbyOnce(); sendHeartbeat(); }
+    });
+    window.addEventListener("pageshow", () => {
+      if (currentLobbyCode) { ensureStreamsActive(); pollLobbyOnce(); sendHeartbeat(); }
+    });
+
+    btnJoinLobby.addEventListener("click", async () => {
+      const code = inputLobbyCode.value.trim().toUpperCase();
+      if (!code || code.length < 3) {
+        alert("Veuillez entrer un code de lobby valide.");
+        return;
+      }
+      
+      // Vérification préalable du nombre de joueurs actifs (35 dernières secondes) dans le lobby
+      // Vérification préalable du nombre de joueurs actifs dans le lobby (20m mobile en arrière-plan, 45s PC)
+      try {
+        const resp = await relayFetch(`${code}_MEMBERS/json?poll=1&since=20m&_cb=${Date.now()}`, { cache: "no-store" });
+        if (resp && resp.ok) {
+          const txt = await resp.text();
+          const nowSec = Math.floor(Date.now() / 1000);
+          const activeIds = new Set();
+          for (const line of txt.split("\n")) {
+            if (!line.trim()) continue;
+            try {
+              const ev = JSON.parse(line);
+              const isMobile = ev.message && (ev.message.includes(":iOS:") || ev.message.includes(":Android:") || ev.message.includes(":iPad:") || ev.message.includes(":iPhone:"));
+              const maxAge = isMobile ? 1200 : 45;
+              if (ev.time && (nowSec - ev.time) > maxAge) continue;
+              if (ev.message && ev.message.startsWith("PING:")) {
+                const parts = ev.message.split(":");
+                if (parts.length >= 2) activeIds.add(parts[1].trim());
+              } else if (ev.message && ev.message.startsWith("LEAVE:")) {
+                activeIds.delete(ev.message.substring(6).trim().replace(/^"|"$/g, ""));
+              }
+            } catch (e) {}
+          }
+          if (activeIds.size >= 4 && !activeIds.has(myMemberId)) {
+            alert("⚠️ Ce Lobby est complet (maximum 4 joueurs).");
+            return;
+          }
+        }
+      } catch (e) {}
+      startLobbyListener(code, false);
+      inputLobbyCode.value = "";
+    });
+
+    btnCreateLobby.addEventListener("click", async () => {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let i = 0; i < 5; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      try {
+        await relayFetch(code, {
+          method: "POST",
+          body: "LOBBY_CREATED"
+        });
+        startLobbyListener(code, true);
+        showToast("👑 Lobby créé avec succès ! Code : " + code);
+      } catch (e) {
+        alert("Erreur réseau lors de la création du Lobby.");
+      }
+    });
+
+    btnLeaveLobby.addEventListener("click", () => {
+      stopLobbyListener();
+      showToast("🚪 Vous avez quitté le Lobby.");
+    });
+
+    // Restaurer le Lobby si déjà connecté
+    if (currentLobbyCode) {
+      startLobbyListener(currentLobbyCode, false);
+    }
+
+    async function syncMapsFromGitHub() {
+      btnHeaderSync.classList.add("spinning");
+
+      // Toujours réaligner sur les 44 cartes propres de la langue active
+      MAPS = getActiveMaps();
+
+      try {
+        const mapsUrls = [
+          "https://exprimes.github.io/dbd-maps/maps.json?t=" + Date.now(),
+          "https://raw.githubusercontent.com/Exprimes/dbd-maps/main/maps.json?t=" + Date.now()
+        ];
+        let remoteMaps = null;
+        for (const u of mapsUrls) {
+          try {
+            const resp = await fetch(u, { cache: "no-store" });
+            if (resp.ok) {
+              remoteMaps = await resp.json();
+              if (Array.isArray(remoteMaps) && remoteMaps.length > 0) break;
+            }
+          } catch (err) {}
+        }
+
+        if (Array.isArray(remoteMaps) && remoteMaps.length > 0) {
+          const expectedCreator = currentLanguage === "EN" ? "Maps EN" : "Maps FR";
+          remoteMaps.forEach(rm => {
+            if (isObsoleteMap(rm.name)) return;
+            // Ne traiter STRICTEMENT que les cartes correspondant à la langue sélectionnée
+            if (rm.creator && rm.creator !== expectedCreator) return;
+
+            let fullSrc = rm.src;
+            if (!fullSrc.startsWith("http")) {
+              fullSrc = "https://exprimes.github.io/dbd-maps/" + fullSrc.replace(/^\/+/, "");
+            }
+            const existing = MAPS.find(m => cleanStr(m.name) === cleanStr(rm.name));
+            // Les GIF de maps.json (Midwich, 2000 px, 1re image transparente) s'affichent mal sur téléphone : on garde la version « mobile ».
+            if (existing && !/\.gif$/i.test(fullSrc)) {
+              existing.src = fullSrc;
+            }
+          });
+        }
+
+        if (searchInput && searchInput.value) {
+          filterMaps();
+        } else {
+          renderMaps(MAPS);
+        }
+      } catch (e) {
+        if (searchInput && searchInput.value) {
+          filterMaps();
+        } else {
+          renderMaps(MAPS);
+        }
+      } finally {
+        setTimeout(() => btnHeaderSync.classList.remove("spinning"), 600);
+      }
+    }
+
+    btnHeaderSync.addEventListener("click", () => {
+      btnHeaderSync.classList.add("spinning");
+      showToast("🔄 Actualisation de l'application...");
+      
+      try {
+        localStorage.removeItem("dbd_custom_maps");
+      } catch (e) {}
+
+      setTimeout(() => {
+        const cleanUrl = window.location.pathname.split('?')[0];
+        window.location.href = cleanUrl + '?t=' + Date.now();
+      }, 400);
+    });
+
+
+    // ==========================================
+    // 🚀 VÉRIFICATEUR DE MISES À JOUR (MOBILE & IOS)
+    // ==========================================
+    function compareVersions(v1, v2) {
+      if (!v1 || !v2) return 0;
+      const p1 = (v1 + "").replace(/^v/i, "").split(".").map(s => parseInt(s, 10) || 0);
+      const p2 = (v2 + "").replace(/^v/i, "").split(".").map(s => parseInt(s, 10) || 0);
+      const maxLen = Math.max(p1.length, p2.length);
+      for (let i = 0; i < maxLen; i++) {
+        const a = p1[i] || 0;
+        const b = p2[i] || 0;
+        if (a > b) return 1;
+        if (a < b) return -1;
+      }
+      return 0;
+    }
+
+    const BASE_MOBILE_VERSION = "2.2.6.0";
+    function toDisplayVer(v) {
+      if (!v) return "2.1.3";
+      const parts = (v + "").replace(/^v/i, "").split(".");
+      return parts.length >= 3 ? (parts[0] + "." + parts[1] + "." + parts[2]) : (v + "");
+    }
+    let savedAppliedVer = null;
+    try { savedAppliedVer = localStorage.getItem("dbd_applied_mobile_version"); } catch (e) {}
+    let CURRENT_MOBILE_VERSION = (savedAppliedVer && compareVersions(savedAppliedVer, BASE_MOBILE_VERSION) > 0)
+      ? savedAppliedVer
+      : BASE_MOBILE_VERSION;
+
+    // Synchronisation automatique et dynamique de tous les indicateurs de version (affiche 3 chiffres ex: v2.2.0)
+    function refreshVersionDisplays() {
+      const disp = toDisplayVer(CURRENT_MOBILE_VERSION);
+      const badgeEl = document.getElementById("currentVersionBadge");
+      if (badgeEl) badgeEl.textContent = "v" + disp;
+      const footerVerEl = document.getElementById("footerVersionText");
+      if (footerVerEl) footerVerEl.textContent = "DBDMapsOmni • v" + disp;
+      const hubVerEl = document.getElementById("hubVersionBadge");
+      if (hubVerEl) hubVerEl.textContent = "v" + disp;
+      const hubHdrVerEl = document.getElementById("hubHeaderVerBadge");
+      if (hubHdrVerEl) hubHdrVerEl.textContent = "v" + disp;
+      if (typeof syncHubLobbyState === "function") syncHubLobbyState();
+    }
+    refreshVersionDisplays();
+
+    // Si on revient d'une mise à jour iOS / Web, afficher une confirmation claire
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const justUpdatedVer = urlParams.get("updated");
+      if (justUpdatedVer) {
+        setTimeout(() => {
+          showToast("✅ Mise à jour v" + toDisplayVer(justUpdatedVer) + " installée avec succès !");
+        }, 500);
+        const cleanPath = window.location.pathname;
+        window.history.replaceState({}, document.title, cleanPath);
+      }
+    } catch (e) {}
+
+    window.applyMobileWebUpdate = async function(targetVer, btnEl) {
+      const cleanVer = (targetVer || BASE_MOBILE_VERSION) + "";
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerHTML = "⏳ Installation de la v" + toDisplayVer(cleanVer) + " en cours...";
+      }
+      showToast("🔄 Mise à jour vers v" + toDisplayVer(cleanVer) + "...");
+      try {
+        localStorage.setItem("dbd_applied_mobile_version", cleanVer);
+        localStorage.removeItem("dbd_custom_maps");
+      } catch (e) {}
+
+      CURRENT_MOBILE_VERSION = cleanVer;
+      refreshVersionDisplays();
+
+      try {
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+      } catch (e) {}
+
+      try {
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.unregister()));
+        }
+      } catch (e) {}
+
+      const cleanUrl = window.location.pathname.split("?")[0];
+      const bustUrl = cleanUrl + "?v=" + encodeURIComponent(cleanVer) + "&updated=" + encodeURIComponent(cleanVer) + "&t=" + Date.now();
+      try {
+        await fetch(cleanUrl + "?v=" + encodeURIComponent(cleanVer) + "&t=" + Date.now(), { cache: "reload" });
+      } catch (e) {}
+
+      setTimeout(() => {
+        window.location.replace(bustUrl);
+      }, 300);
+    };
+
+    const updateModal = document.getElementById("updateModal");
+    const btnHeaderUpdate = document.getElementById("btnHeaderUpdate");
+    const btnFooterUpdate = document.getElementById("btnFooterUpdate");
+    const btnCloseUpdate = document.getElementById("btnCloseUpdate");
+    const btnCheckUpdateManual = document.getElementById("btnCheckUpdateManual");
+    const updateIcon = document.getElementById("updateIcon");
+    const updateBtnText = document.getElementById("updateBtnText");
+    const updateLastCheckTxt = document.getElementById("updateLastCheckTxt");
+    const updateResultArea = document.getElementById("updateResultArea");
+
+    function openUpdateModal() {
+      updateModal.style.display = "flex";
+      // Si aucune vérification n'a encore été faite, la lancer automatiquement à l'ouverture de la modal
+      if (!updateResultArea.innerHTML) {
+        checkUpdates(false);
+      }
+    }
+
+    function closeUpdateModal() {
+      updateModal.style.display = "none";
+    }
+
+    window.openInfosModal = function() {
+      const v = document.getElementById("infosVersion");
+      if (v) v.textContent = "v" + String(CURRENT_MOBILE_VERSION).replace(/\.0$/, "");
+      document.getElementById("infosModal").style.display = "flex";
+    };
+    window.closeInfosModal = function() {
+      document.getElementById("infosModal").style.display = "none";
+    };
+
+    // Le nouveau design n'a plus de bouton dans l'en-tête : sans « ?. » tout le code qui suit (barre du bas, FR/EN, DBDLeague) ne se chargeait pas.
+    btnHeaderUpdate?.addEventListener("click", openUpdateModal);
+    btnFooterUpdate?.addEventListener("click", openUpdateModal);
+    btnCloseUpdate?.addEventListener("click", closeUpdateModal);
+    if (btnCheckUpdateManual) {
+      btnCheckUpdateManual.addEventListener("click", () => checkUpdates(false));
+    }
+
+    async function checkUpdates(silent) {
+      if (!silent) {
+        btnCheckUpdateManual.disabled = true;
+        updateIcon.textContent = "⏳";
+        updateIcon.classList.add("spinning");
+        updateBtnText.textContent = "Vérification en cours...";
+        updateResultArea.style.display = "none";
+      }
+
+      try {
+        const versionUrls = [
+          "version.json?t=" + Date.now(),
+          "https://exprimes.github.io/dbd-maps/version.json?t=" + Date.now(),
+          "https://raw.githubusercontent.com/Exprimes/dbd-maps/main/version.json?t=" + Date.now()
+        ];
+        let vData = null;
+        for (const u of versionUrls) {
+          try {
+            const resp = await fetch(u, { cache: "no-store" });
+            if (resp.ok) {
+              vData = await resp.json();
+              if (vData && (vData.version || vData.mobile_version)) break;
+            }
+          } catch (err) {}
+        }
+        if (!vData) throw new Error("Impossible de joindre le serveur de mise à jour");
+
+        const targetVersion = vData.version || vData.mobile_version;
+        const displayTargetVersion = vData.display_version || toDisplayVer(targetVersion);
+        const hasNew = targetVersion && compareVersions(targetVersion, CURRENT_MOBILE_VERSION) > 0;
+
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        updateLastCheckTxt.textContent = "Dernière vérification : aujourd'hui à " + timeStr;
+
+        if (hasNew) {
+          btnHeaderUpdate?.classList.add("has-update");
+          updateResultArea.style.display = "block";
+
+          let alertBanner = "";
+          if (vData.admin_alert && vData.admin_alert.enabled && vData.admin_alert.message) {
+            alertBanner = `
+              <div style="background: rgba(231, 76, 60, 0.22); border: 1px solid #e74c3c; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; text-align: left;">
+                <div style="font-weight: 800; color: #ff7b72; font-size: 0.85rem; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
+                  <span>🔔</span> MESSAGE DE L'ADMINISTRATEUR :
+                </div>
+                <div style="font-size: 0.82rem; color: #f0f6fc; line-height: 1.4;">
+                  ${vData.admin_alert.message}
+                </div>
+              </div>
+            `;
+          }
+
+          updateResultArea.innerHTML = `
+            <div style="background: rgba(231, 76, 60, 0.12); border: 1px solid #e74c3c; border-radius: 10px; padding: 14px; text-align: left;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <span style="font-weight:800; color:#ff7b72; font-size:0.95rem;">🚀 Version v${displayTargetVersion} disponible !</span>
+                <span class="badge" style="background:#e74c3c; color:#fff; font-size:0.7rem; font-weight:800;">NOUVEAU</span>
+              </div>
+              ${alertBanner}
+              <p style="font-size:0.8rem; color:#c9d1d9; margin-bottom:12px; line-height:1.4;">
+                ${vData.changelog || "Nouvelles fonctionnalités et améliorations disponibles."}
+              </p>
+              ${detectPlatform() !== 'android' ? `
+                <button onclick="window.applyMobileWebUpdate('${targetVersion}', this);" class="btn btn-primary" style="display:flex; align-items:center; justify-content:center; gap:8px; font-weight:800; padding:12px; border-radius:8px; width:100%; cursor:pointer; background:#238636; border:none; color:#fff;">
+                  🔄 Actualiser pour appliquer la mise à jour
+                </button>
+              ` : `
+                <a href="${vData.apk_download_url || 'https://github.com/Exprimes/dbd-maps/releases/download/2.2.6/DBDMapsOmni.apk'}" target="_blank" class="btn btn-primary" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; font-weight:800; padding:10px; border-radius:8px; width:100%;">
+                  📥 Télécharger la mise à jour (APK)
+                </a>
+              `}
+            </div>
+          `;
+          showToast("🚀 Nouvelle version v" + displayTargetVersion + " disponible !");
+          if (silent && vData.admin_alert && vData.admin_alert.enabled) {
+            openUpdateModal();
+          }
+        } else {
+          btnHeaderUpdate?.classList.remove("has-update");
+          updateResultArea.style.display = "block";
+          updateResultArea.innerHTML = `
+            <div style="background: rgba(35, 134, 54, 0.15); border: 1px solid #238636; border-radius: 10px; padding: 14px; text-align: center;">
+              <div style="font-size: 1.6rem; margin-bottom: 4px;">✅</div>
+              <div style="font-weight: 800; color: #3fb950; font-size: 0.95rem; margin-bottom: 4px;">
+                Votre application est parfaitement à jour !
+              </div>
+              <p style="font-size: 0.78rem; color: #8b949e;">
+                Vous profitez déjà de la version officielle la plus récente (v${toDisplayVer(CURRENT_MOBILE_VERSION)}).
+              </p>
+            </div>
+          `;
+          if (!silent) {
+            showToast("✅ Votre application est à jour (v" + toDisplayVer(CURRENT_MOBILE_VERSION) + ")");
+          }
+        }
+      } catch (err) {
+        if (!silent) {
+          updateResultArea.style.display = "block";
+          updateResultArea.innerHTML = `
+            <div style="background: rgba(240, 180, 41, 0.1); border: 1px solid #d29922; border-radius: 10px; padding: 12px; text-align: center;">
+              <div style="font-weight: 700; color: #f1c40f; font-size: 0.85rem; margin-bottom: 4px;">
+                ⚠️ Impossible de vérifier la mise à jour
+              </div>
+              <p style="font-size: 0.75rem; color: #8b949e;">
+                Vérifiez votre connexion Internet et réessayez.
+              </p>
+            </div>
+          `;
+          showToast("⚠️ Échec de la vérification");
+        }
+      } finally {
+        if (!silent) {
+          btnCheckUpdateManual.disabled = false;
+          updateIcon.textContent = "🔍";
+          updateIcon.classList.remove("spinning");
+          updateBtnText.textContent = "Rechercher une mise à jour";
+        }
+      }
+    }
+
+    // ==========================================
+    // 📡 TÉLÉMÉTRIE JOUEURS ACTIFS (MOBILE & IOS)
+    // ==========================================
+    function detectPlatform() {
+      const ua = navigator.userAgent || "";
+      if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+        return "ios";
+      }
+      if (/Android/i.test(ua)) {
+        return "android";
+      }
+      return "web";
+    }
+
+    async function sendMobileTelemetryHeartbeat() {
+      try {
+        const plat = detectPlatform();
+        const prefix = plat === "ios" ? "IOS-" : (plat === "android" ? "AND-" : "WEB-");
+        
+        let mobileId = localStorage.getItem("dbd_mobile_client_id");
+        // Migration de l'ancien ID si nécessaire
+        if (!mobileId || (plat === "ios" && !mobileId.startsWith("IOS-")) || (plat === "android" && !mobileId.startsWith("AND-"))) {
+          mobileId = prefix + Math.floor(1000 + Math.random() * 9000);
+          localStorage.setItem("dbd_mobile_client_id", mobileId);
+        }
+
+        const now = Math.floor(Date.now() / 1000);
+        await relayFetch("ACTIVE_USERS_MOB", {
+          method: "POST",
+          body: `${mobileId}:${CURRENT_MOBILE_VERSION}:${plat}:${now}`
+        }).catch(() => {});
+      } catch (err) {}
+    }
+
+    // Envoyer immédiatement le battement de cœur télémétrique
+    sendMobileTelemetryHeartbeat();
+
+    // Renvoyer le battement dès que l'utilisateur rouvre ou revient sur l'application iOS / Mobile
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        sendMobileTelemetryHeartbeat();
+      }
+    });
+    window.addEventListener("pageshow", () => sendMobileTelemetryHeartbeat());
+    window.addEventListener("focus", () => sendMobileTelemetryHeartbeat());
+
+    // Vérifier discrètement les cartes et les mises à jour au lancement
+    setTimeout(() => {
+      syncMapsFromGitHub();
+      checkUpdates(true);
+    }, 1500);
+
+    // Battement de cœur en direct toutes les 30 secondes
+    setInterval(sendMobileTelemetryHeartbeat, 30000);
+
+    // Détection iOS Safari (hors mode autonome)
+    if (/iPhone|iPad|iPod/i.test(navigator.userAgent) && !window.navigator.standalone) {
+      const iosBanner = document.getElementById("iosInstallBanner");
+      if (iosBanner) iosBanner.style.display = "flex";
+    }
+  
+    // ==========================================================================
+    // LOGIQUE NOUVEAU DESIGN : SEGMENTED BAR, NAVIGATION BASSE & DBDLEAGUE
+    // ==========================================================================
+
+    window.selectMapLanguage = function(lang) {
+      currentLanguage = lang;
+      // Même clé que celle lue au démarrage, sinon le choix était oublié.
+      try { localStorage.setItem("dbd_map_lang", lang); } catch (e) {}
+      // Recharger la liste de la langue choisie (avant : seul le compteur changeait, les cartes restaient en FR).
+      MAPS = getActiveMaps();
+      updateLanguageUI();
+
+      const segFr = document.getElementById("segBtnFr");
+      const segEn = document.getElementById("segBtnEn");
+      const mapSelect = document.getElementById("mapLangSelect");
+
+      if (lang === "FR") {
+        if (segFr) segFr.classList.add("active");
+        if (segEn) segEn.classList.remove("active");
+        if (mapSelect) mapSelect.value = "FR";
+      } else {
+        if (segEn) segEn.classList.add("active");
+        if (segFr) segFr.classList.remove("active");
+        if (mapSelect) mapSelect.value = "EN";
+      }
+      filterMaps();
+    };
+
+    window.__activeMainTab = "maps";
+
+    window.switchMainTab = function(tab) {
+      if (tab === "hub") tab = "maps";
+      window.__activeMainTab = tab;
+      const viewMaps = document.querySelector("main");
+      const viewLeague = document.getElementById("dbdLeagueView");
+      const mapsControls = document.getElementById("mapsHeaderControls");
+      const ctxMaps = document.getElementById("ctxBarMaps");
+      const ctxLeague = document.getElementById("ctxBarLeague");
+      const ribMaps = document.getElementById("ribMaps");
+      const ribLeague = document.getElementById("ribLeague");
+      const ribMenuMaps = document.getElementById("ribMenuMaps");
+      const ribMenuLeague = document.getElementById("ribMenuLeague");
+
+      if (viewMaps) viewMaps.style.display = tab === "maps" ? "block" : "none";
+      if (viewLeague) viewLeague.style.display = tab === "league" ? "flex" : "none";
+      if (mapsControls) mapsControls.style.display = tab === "maps" ? "block" : "none";
+      if (ctxMaps) ctxMaps.style.display = tab === "maps" ? "flex" : "none";
+      if (ctxLeague) ctxLeague.style.display = tab === "league" ? "grid" : "none";
+
+      if (ribMaps) ribMaps.classList.toggle("active", tab === "maps");
+      if (ribLeague) ribLeague.classList.toggle("active", tab === "league");
+      if (ribMenuMaps) ribMenuMaps.classList.toggle("active", tab === "maps");
+      if (ribMenuLeague) ribMenuLeague.classList.toggle("active", tab === "league");
+
+      if (tab === "league") initLeagueMaps();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.openRibbonMenu = function() {
+      const ov = document.getElementById("ribbonMenuOverlay");
+      if (ov) ov.style.display = "flex";
+    };
+
+    window.closeRibbonMenu = function() {
+      const ov = document.getElementById("ribbonMenuOverlay");
+      if (ov) ov.style.display = "none";
+    };
+
+    window.syncHubLobbyState = function() {
+      const ribLobby = document.getElementById("ribLobby");
+      const ribBadge = document.getElementById("ribLobbyBadge");
+      const hdrSub = document.getElementById("headerLiveSub");
+      const dispVer = toDisplayVer(CURRENT_MOBILE_VERSION);
+      const memberCount = Object.keys(lobbyMembers || {}).length || 1;
+
+      if (currentLobbyCode) {
+        if (ribLobby) ribLobby.classList.add("lobby-on");
+        if (ribBadge) ribBadge.textContent = `${memberCount}/4`;
+        if (hdrSub) hdrSub.innerHTML = `<span class="dot-live"></span><span>Lobby ${escapeHtml(currentLobbyCode)} (${memberCount}/4)</span>`;
+      } else {
+        if (ribLobby) ribLobby.classList.remove("lobby-on");
+        if (ribBadge) ribBadge.textContent = "OFF";
+        if (hdrSub) hdrSub.textContent = `v${dispVer} • TEST v3`;
+      }
+    };
+
+    window.openLangSheet = function() {
+      const sheet = document.getElementById("langSheetOverlay");
+      if (sheet) sheet.style.display = "flex";
+    };
+
+    window.closeLangSheet = function() {
+      const sheet = document.getElementById("langSheetOverlay");
+      if (sheet) sheet.style.display = "none";
+    };
+
+    window.setAppGlobalLanguage = function(lang) {
+      selectMapLanguage(lang);
+      const flagEl = document.getElementById("headerLangFlag");
+      const textEl = document.getElementById("headerLangText");
+      if (flagEl) flagEl.textContent = lang === "FR" ? "🇫🇷" : "🇬🇧";
+      if (textEl) textEl.textContent = lang;
+      closeLangSheet();
+      showToast(lang === "FR" ? "Langue : Français activé" : "Language: English activated");
+    };
+
+    // 57 Maps DBDLeague
+    const DBDLEAGUE_MAPS_DATA = [
+      { name: "Azarov's Resting Place", file: "Azarovs Resting Place.png", realm: "Autohaven Wreckers" },
+      { name: "Badham Preschool I", file: "badham_preschool_1.png", realm: "Springwood" },
+      { name: "Badham Preschool II", file: "Preschool2.png", realm: "Springwood" },
+      { name: "Badham Preschool III", file: "Preschool3.png", realm: "Springwood" },
+      { name: "Badham Preschool IV", file: "Preschool4.png", realm: "Springwood" },
+      { name: "Badham Preschool V", file: "Preschool5.png", realm: "Springwood" },
+      { name: "Blood Lodge", file: "Blood Lodge.png", realm: "Autohaven Wreckers" },
+      { name: "Coal Tower", file: "Coal Tower.png", realm: "MacMillan Estate" },
+      { name: "Coal Tower II", file: "Coal Tower II.png", realm: "MacMillan Estate" },
+      { name: "Dead Dawg Saloon", file: "Dead Dawg Saloon.png", realm: "Grave of Glenvale" },
+      { name: "Dead Sands", file: "Dead Sands.png", realm: "The Decimated Borgo" },
+      { name: "Disturbed Ward", file: "Disturbed Ward.png", realm: "Crotus Prenn Asylum" },
+      { name: "Eyrie of Crows", file: "Eyrie of Crows.png", realm: "Forsaken Boneyard" },
+      { name: "Fallen Refuge", file: "Fallen Refuge.png", realm: "Dvarka Deepwood" },
+      { name: "Family Residence", file: "Family Residence.png", realm: "Yamaoka Estate" },
+      { name: "Family Residence II", file: "Family Residence II.png", realm: "Yamaoka Estate" },
+      { name: "Father Campbell's Chapel", file: "father_campbells_chapel.png", realm: "Crotus Prenn Asylum" },
+      { name: "Forgotten Ruins", file: "Forgotten Ruins.png", realm: "Decimated Borgo" },
+      { name: "Fractured Cowshed", file: "Fractured Cowshed.png", realm: "Coldwind Farm" },
+      { name: "Freddy Fazbear's Pizza", file: "Freddy Fazbears Pizza.png", realm: "Five Nights" },
+      { name: "Garden of Joy", file: "Garden of Joy.png", realm: "Withered Isle" },
+      { name: "Gas Heaven", file: "Gas Heaven.png", realm: "Autohaven Wreckers" },
+      { name: "Greenville Square", file: "Greenville Square.png", realm: "Withered Isle" },
+      { name: "Grim Pantry", file: "Grim Pantry.png", realm: "Backwater Swamp" },
+      { name: "Groaning Storehouse", file: "Groaning Storehouse.png", realm: "MacMillan Estate" },
+      { name: "Groaning Storehouse II", file: "Groaning Storehouse II.png", realm: "MacMillan Estate" },
+      { name: "Ironworks of Misery", file: "ironworks_of_misery.png", realm: "MacMillan Estate" },
+      { name: "Ironworks of Misery II", file: "Ironworks Of Misery II.png", realm: "MacMillan Estate" },
+      { name: "Midwich Elementary School", file: "Midwich elementary school.gif", realm: "Silent Hill" },
+      { name: "Mother's Dwelling", file: "Mothers Dwelling.png", realm: "Red Forest" },
+      { name: "Mount Ormond Resort", file: "mount Ormond resort.png", realm: "Ormond" },
+      { name: "Nostromo Wreckage", file: "Nostromo Wreckage.png", realm: "Dvarka Deepwood" },
+      { name: "Ormond II", file: "Ormond II.png", realm: "Ormond" },
+      { name: "Ormond III", file: "Ormond III.png", realm: "Ormond" },
+      { name: "Ormond Lake Mine", file: "Ormond Lake Mine.png", realm: "Ormond" },
+      { name: "Pale Rose", file: "Pale Rose.png", realm: "Backwater Swamp" },
+      { name: "RPD East Wing", file: "raccoon_city_police_station_east_wing.png", realm: "Raccoon City" },
+      { name: "RPD West Wing", file: "raccoon city police station west wing.png", realm: "Raccoon City" },
+      { name: "Rancid Abattoir", file: "Rancid Abbatoir.png", realm: "Coldwind Farm" },
+      { name: "Rotten Fields", file: "Rotten Fields.png", realm: "Coldwind Farm" },
+      { name: "Sanctum of Wrath", file: "Sanctum of Wrath.png", realm: "Yamaoka Estate" },
+      { name: "Sanctum of Wrath II", file: "Sanctum of Wrath II.png", realm: "Yamaoka Estate" },
+      { name: "Shelter Woods", file: "Shelter Woods.png", realm: "MacMillan Estate" },
+      { name: "Shelter Woods II", file: "Shelter Woods II.png", realm: "MacMillan Estate" },
+      { name: "Suffocation Pit", file: "Suffocation Pit.png", realm: "MacMillan Estate" },
+      { name: "Suffocation Pit II", file: "Suffocation Pit II.png", realm: "MacMillan Estate" },
+      { name: "Temple of Purgation", file: "Temple of Purgation.png", realm: "Red Forest" },
+      { name: "The Game", file: "The Game.png", realm: "Gideon Meat Plant" },
+      { name: "The Shattered Square", file: "the Shattered Square.png", realm: "Decimated Borgo" },
+      { name: "The Thompson House", file: "The Thompson House.png", realm: "Coldwind Farm" },
+      { name: "The Underground Complex", file: "the_underground_complex.png", realm: "Hawkins Lab" },
+      { name: "Toba Landing", file: "Toba Landing.png", realm: "Dvarka Deepwood" },
+      { name: "Torment Creek", file: "Torment Creek.png", realm: "Coldwind Farm" },
+      { name: "Treatment Theatre", file: "treatment_theater.png", realm: "Léry's Memorial Hospital" },
+      { name: "Trickster's Delusion", file: "Tricksters Delusion.png", realm: "All-Kill" },
+      { name: "Wreckers' Yard", file: "Wreckers' yard.png", realm: "Autohaven Wreckers" },
+      { name: "Wretched Shop", file: "Wretched Shop.png", realm: "Autohaven Wreckers" }
+    ];
+
+    let leagueMapsInitialized = false;
+    window.initLeagueMaps = function() {
+      if (leagueMapsInitialized) return;
+      leagueMapsInitialized = true;
+      renderLeagueMaps(DBDLEAGUE_MAPS_DATA);
+    };
+
+    window.renderLeagueMaps = function(mapsList) {
+      const grid = document.getElementById("leagueMapsGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      const frag = document.createDocumentFragment();
+
+      mapsList.forEach(m => {
+        const card = document.createElement("div");
+        card.className = "map-card";
+
+        const thumbWrap = document.createElement("div");
+        thumbWrap.className = "map-thumb-wrap";
+
+        const badge = document.createElement("div");
+        badge.className = "map-card-badge";
+        badge.textContent = "COMPÉTITION";
+
+        const img = document.createElement("img");
+        img.className = "map-card-thumb";
+        img.loading = "lazy";
+        img.alt = m.name;
+        img.src = "maps/dbdleague/" + m.file;
+
+        thumbWrap.appendChild(badge);
+        thumbWrap.appendChild(img);
+
+        const info = document.createElement("div");
+        info.className = "map-card-info";
+
+        const name = document.createElement("div");
+        name.className = "map-card-name";
+        name.textContent = m.name;
+
+        const meta = document.createElement("div");
+        meta.className = "map-card-meta";
+        meta.textContent = m.realm + " • DBDLeague";
+
+        info.appendChild(name);
+        info.appendChild(meta);
+
+        card.appendChild(thumbWrap);
+        card.appendChild(info);
+
+        const mapObj = {
+          name: m.name + " (DBDLeague)",
+          src: "maps/dbdleague/" + m.file,
+          creator: "DBDLeague"
+        };
+        card.addEventListener("click", () => openViewer(mapObj, false));
+        frag.appendChild(card);
+      });
+
+      grid.appendChild(frag);
+    };
+
+    window.filterLeagueMaps = function() {
+      const q = (document.getElementById("leagueSearchInput")?.value || "").toLowerCase().trim();
+      const filtered = DBDLEAGUE_MAPS_DATA.filter(m => m.name.toLowerCase().includes(q) || m.realm.toLowerCase().includes(q));
+      renderLeagueMaps(filtered);
+      const countEl = document.getElementById("leagueMapCountBadge");
+      if (countEl) countEl.textContent = `${filtered.length} Cartes`;
+    };
+
+    // ==================== CHRONOMÈTRE DE MATCH ====================
+    let chronoInterval = null;
+    let chronoStart = 0;
+    let chronoElapsed = 0;
+    let chronoRunning = false;
+
+    function formatChrono(ms) {
+      const mins = Math.floor(ms / 60000);
+      const secs = Math.floor((ms % 60000) / 1000);
+      const centis = Math.floor((ms % 1000) / 10);
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}.${String(centis).padStart(2, "0")}`;
+    }
+
+    window.toggleLeagueChrono = function() {
+      const btn = document.getElementById("btnChronoToggle");
+      const icon = document.getElementById("chronoIcon");
+      const text = document.getElementById("chronoText");
+      const badge = document.getElementById("leagueChronoBadge");
+      const ctxBtn = document.getElementById("ctxChronoToggle");
+
+      if (!chronoRunning) {
+        chronoStart = Date.now() - chronoElapsed;
+        chronoInterval = setInterval(() => {
+          chronoElapsed = Date.now() - chronoStart;
+          document.getElementById("leagueChronoClock").textContent = formatChrono(chronoElapsed);
+        }, 30);
+        chronoRunning = true;
+        btn.className = "btn-chrono-main btn-chrono-pause";
+        icon.textContent = "⏸";
+        text.textContent = "Pause";
+        badge.textContent = "EN COURS";
+        badge.style.background = "rgba(245,158,11,0.2)";
+        badge.style.color = "#f59e0b";
+        if (ctxBtn) { ctxBtn.className = "ctx-btn ctx-red"; ctxBtn.textContent = "Pause"; }
+      } else {
+        clearInterval(chronoInterval);
+        chronoRunning = false;
+        btn.className = "btn-chrono-main btn-chrono-start";
+        icon.textContent = "▶";
+        text.textContent = "Reprendre";
+        badge.textContent = "EN PAUSE";
+        badge.style.background = "#1c2333";
+        badge.style.color = "#e6edf3";
+        if (ctxBtn) { ctxBtn.className = "ctx-btn ctx-amber"; ctxBtn.textContent = "Reprendre"; }
+      }
+    };
+
+    window.resetLeagueChrono = function() {
+      clearInterval(chronoInterval);
+      chronoRunning = false;
+      chronoElapsed = 0;
+      document.getElementById("leagueChronoClock").textContent = "00:00.00";
+      const btn = document.getElementById("btnChronoToggle");
+      const icon = document.getElementById("chronoIcon");
+      const text = document.getElementById("chronoText");
+      const badge = document.getElementById("leagueChronoBadge");
+      const ctxBtn = document.getElementById("ctxChronoToggle");
+      btn.className = "btn-chrono-main btn-chrono-start";
+      icon.textContent = "▶";
+      text.textContent = "Lancer";
+      badge.textContent = "ARRÊTÉ";
+      badge.style.background = "#1c2333";
+      badge.style.color = "#8b949e";
+      if (ctxBtn) { ctxBtn.className = "ctx-btn ctx-amber"; ctxBtn.textContent = "Lancer"; }
+    };
+
+    window.recordLeagueLap = function() {
+      if (m1Ms === 0) captureM1();
+      else if (m2Ms === 0) captureM2();
+      else showToast("Tour enregistré : " + formatChrono(chronoElapsed));
+    };
+
+    let m1Ms = 0;
+    let m2Ms = 0;
+
+    window.captureM1 = function() {
+      m1Ms = chronoElapsed;
+      document.getElementById("duelM1Time").textContent = formatChrono(m1Ms);
+      showToast("Manche 1 validée : " + formatChrono(m1Ms));
+      calcDuelDifference();
+    };
+
+    window.captureM2 = function() {
+      m2Ms = chronoElapsed;
+      document.getElementById("duelM2Time").textContent = formatChrono(m2Ms);
+      showToast("Manche 2 validée : " + formatChrono(m2Ms));
+      calcDuelDifference();
+    };
+
+    function calcDuelDifference() {
+      if (m1Ms > 0 && m2Ms > 0) {
+        const diff = Math.abs(m1Ms - m2Ms);
+        const p1Name = document.getElementById("duelP1Name")?.value || "Joueur 1";
+        const p2Name = document.getElementById("duelP2Name")?.value || "Joueur 2";
+        const leader = m1Ms < m2Ms ? p1Name : p2Name;
+        const diffText = document.getElementById("duelDiffText");
+        diffText.textContent = `🏆 ${leader} gagne de ${formatChrono(diff)}`;
+        diffText.style.color = "#f59e0b";
+      }
+    }
+
+    window.resetDuelMatch = function() {
+      m1Ms = 0;
+      m2Ms = 0;
+      document.getElementById("duelM1Time").textContent = "--:--.--";
+      document.getElementById("duelM2Time").textContent = "--:--.--";
+      const diffText = document.getElementById("duelDiffText");
+      diffText.textContent = "En attente des deux manches";
+      diffText.style.color = "#e6edf3";
+      showToast("Match réinitialisé.");
+    };
+
+    // Initialisation Architecture 3 (Ruban + Contexte) au chargement
+    try {
+      updateLanguageUI();
+      syncHubLobbyState();
+      switchMainTab("maps");
+    } catch (e) {}
+</script>
+<script>
+  // Anciennes applis Android (avant la 2.2.6) : WebView (« wv ») sans la marque « DBDMapsOmniApp » de la nouvelle appli.
+  // v1.3.5 à v2.0.1 ouvrent app.html?v=1.3.5, v1.0.x ouvrent app.html sans rien après. Écran bloquant, impossible à fermer,
+  // avec le lien vers la nouvelle appli. Script séparé : s'affiche même si le reste de la page plante.
+  // Jamais bloqués : Chrome / Safari (pas de « wv ») et les navigateurs intégrés des réseaux sociaux (lien du site ouvert dans Instagram, etc.).
+  (function () {
+    var ua = navigator.userAgent;
+    if (!/; wv\)/.test(ua) || /DBDMapsOmniApp/.test(ua)) return;
+    if (/FBAN|FBAV|FB_IAB|Instagram|Snapchat|TikTok|musical_ly|BytedanceWebview|Twitter|Line\/|Pinterest|Reddit|GSA\/|Discord|WhatsApp|Messenger/i.test(ua)) return;
+    var flagged = false;
+    try { flagged = localStorage.getItem("dbd_old_apk") === "1"; } catch (e) {}
+    if (!flagged && location.search !== "" && !/[?&]v=1\.3\.5(&|$)/.test(location.search)) return;
+    try { localStorage.setItem("dbd_old_apk", "1"); } catch (e) {}
+    var fr = !/^en/i.test(navigator.language || "");
+    var t = fr ? {
+      title: "Cette application n'est plus utilisable",
+      intro: "L'ancienne appli « DBD MAP » est remplacée par la nouvelle appli officielle <b>DBDMapsOmni</b>.",
+      newsTitle: "Nouveautés",
+      news: ["Nouveau nom et nouveau logo : DBDMapsOmni", "Scan de la carte avec l'appareil photo", "Zoom avec les boutons + et −", "Toutes les dernières cartes et corrections"],
+      steps: "1. Désinstallez d'abord l'appli « DBD MAP ».<br>2. Téléchargez et installez la nouvelle appli ci-dessous.",
+      btn: "Télécharger la nouvelle appli"
+    } : {
+      title: "This app can no longer be used",
+      intro: "The old « DBD MAP » app is replaced by the new official app <b>DBDMapsOmni</b>.",
+      newsTitle: "What's new",
+      news: ["New name and logo: DBDMapsOmni", "Scan the map with your camera", "Zoom with the + and − buttons", "All the latest maps and fixes"],
+      steps: "1. First uninstall the « DBD MAP » app.<br>2. Download and install the new app below.",
+      btn: "Download the new app"
+    };
+    var d = document.createElement("div");
+    d.id = "oldApkBlock";
+    d.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#0d1117;color:#f0f6fc;display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,sans-serif;overflow:auto";
+    d.innerHTML = '<div style="max-width:420px;width:100%;text-align:center">'
+      + '<img src="app_icon.png?v=2.2.5" alt="" style="width:72px;height:72px;border-radius:16px;margin-bottom:12px" onerror="this.remove()">'
+      + '<div style="font-size:1.25rem;font-weight:800;color:#ff7b72;margin-bottom:10px">⚠️ ' + t.title + '</div>'
+      + '<div style="font-size:.95rem;line-height:1.45;margin-bottom:14px">' + t.intro + '</div>'
+      + '<div style="text-align:left;background:rgba(124,58,237,.15);border:1px solid #7c3aed;border-radius:10px;padding:10px 14px;margin-bottom:14px">'
+      + '<div style="font-weight:800;margin-bottom:6px">✨ ' + t.newsTitle + '</div>'
+      + t.news.map(function (n) { return '<div style="font-size:.88rem;margin:3px 0">• ' + n + '</div>'; }).join("")
+      + '</div>'
+      + '<div style="text-align:left;font-size:.9rem;line-height:1.5;margin-bottom:16px">' + t.steps + '</div>'
+      + '<a href="https://github.com/Exprimes/dbd-maps/releases/latest/download/DBDMapsOmni.apk" style="display:block;background:#7c3aed;color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:10px">⬇️ ' + t.btn + '</a>'
+      + '</div>';
+    document.body.appendChild(d);
+    document.documentElement.style.overflow = "hidden";
+  })();
+</script>
+</body>
+</html>
