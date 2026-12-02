@@ -1,9 +1,9 @@
 {
-  "version": "2.2.6.5",
-  "display_version": "2.2.7 bêta 5",
-  "changelog": "Bêta 5 : nouvelle carte Hartshorne Mall / Centre Commercial Hartshorne (packs EN, FR et Streamer, reconnue par la détection), nouveau design du logiciel, textes plus grands et plus lisibles, icônes de la barre de gauche visibles, bouton « Voir toutes les cartes » dans DBDLeague, case « Afficher sur l'Overlay en jeu » du chrono remontée en haut, noms FR sur 2 lignes dans le pack Streamer (RPD Est, RPD Ouest, Toba Landing).",
-  "changelog_en": "Beta 5: new map Hartshorne Mall (EN, FR and Streamer packs, recognized by detection), new app design, bigger and easier-to-read texts, visible sidebar icons, \"See all maps\" button in DBDLeague, stopwatch \"Show on In-Game Overlay\" checkbox moved to the top, French names on 2 lines in the Streamer pack (RPD East, RPD West, Toba Landing).",
-  "exe_size": 176175110,
-  "exe_sha256": "E865CCE9E419693F33BBC6B4C29188A13D15C890EE13F95A10260EFE7018AFBD",
-  "pc_download_url": "https://github.com/Exprimes/dbd-maps/releases/download/beta-2.2.7-5/DBDMapsOmni_BETA.exe"
+  "version": "2.2.7.0",
+  "display_version": "2.2.7",
+  "changelog": "Version 2.2.7 : même version que la publique (nouvelle carte Hartshorne, nouveau design, textes plus lisibles, bouton Voir toutes les cartes dans DBDLeague, mise à jour proposée tout de suite au lancement). Merci pour vos tests !",
+  "changelog_en": "Version 2.2.7: same as the public version (new Hartshorne map, new design, easier-to-read texts, See all maps button in DBDLeague, updates offered right at launch). Thanks for testing!",
+  "exe_size": 176177140,
+  "exe_sha256": "5003B47C4DC390B0F8629DC8C508EA27EA5D55F7734240814B99FD291B0EFE73",
+  "pc_download_url": "https://github.com/Exprimes/dbd-maps/releases/download/beta-2.2.7/DBDMapsOmni_BETA.exe"
 }
