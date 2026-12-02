@@ -11,10 +11,10 @@
   "mobile_version": "2.2.7",
   "exe_sha256": "EC6675DAD8551064504A379CF2771E46FAE6DAAD10FB2005B506507EC8056C66",
   "admin_alert": {
-    "enabled": false,
-    "min_version": "2.2.6.0",
-    "message": "",
-    "message_en": "",
-    "date": "29/11/2026 02:06"
+    "enabled": true,
+    "min_version": "2.2.7.0",
+    "message": "Une nouvelle mise à jour importante de DBD MAP est disponible ! Veuillez mettre à jour le logiciel pour continuer à profiter de toutes les cartes et fonctionnalités.",
+    "message_en": "A new important update for DBD MAP is available! Please update the software to continue enjoying all maps and features.",
+    "date": "02/12/2026 22:40"
   }
 }
