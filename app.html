@@ -1847,6 +1847,19 @@
         </div>
       </button>
 
+      <button class="hub-tile" onclick="openBuildsModal()">
+        <div class="hub-tile-top">
+          <div class="hub-icon-box amber">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg>
+          </div>
+          <span class="hub-badge">NEW</span>
+        </div>
+        <div>
+          <div class="hub-tile-title">Builds</div>
+          <div class="hub-tile-sub" id="hubTileBuildsSub">Partage tes builds</div>
+        </div>
+      </button>
+
       <button class="hub-tile" id="hubScanTile" hidden onclick="openScan()">
         <div class="hub-tile-top">
           <div class="hub-icon-box">
@@ -4436,5 +4449,307 @@
     document.documentElement.style.overflow = "hidden";
   })();
 </script>
+
+  <!-- ==================== BUILDS : partagés entre joueurs PC et mobile (base Supabase) ==================== -->
+  <div class="modal-overlay" id="buildsModal" onclick="if (event.target === this) closeBuildsModal()">
+    <div class="modal-card" style="max-height:92vh; display:flex; flex-direction:column;">
+      <div class="modal-header">
+        <span class="modal-title">🧩 Builds</span>
+        <button class="modal-close" onclick="closeBuildsModal()">✕</button>
+      </div>
+      <div id="bldTop" style="padding:10px 12px; display:flex; gap:6px; flex-wrap:wrap; border-bottom:1px solid #30363d;">
+        <button class="bld-chip active" data-side="">Tous</button>
+        <button class="bld-chip" data-side="killer">Tueurs</button>
+        <button class="bld-chip" data-side="survivor">Survivants</button>
+        <select id="bldSort" class="bld-input" style="width:auto; flex:1; min-width:110px; margin-top:0;">
+          <option value="0">Récents</option>
+          <option value="1">Les plus aimés</option>
+        </select>
+        <button id="bldShareBtn" class="bld-btn primary" style="width:100%;">+ Partager mon build</button>
+      </div>
+      <div style="overflow-y:auto; padding:10px 12px;">
+        <div id="bldForm" style="display:none;">
+          <div style="display:flex; gap:6px;">
+            <button class="bld-btn bld-side primary" data-k="1" style="flex:1;">🔪 Tueur</button>
+            <button class="bld-btn bld-side" data-k="0" style="flex:1;">🏃 Survivant</button>
+          </div>
+          <div id="bldSlots" class="bld-slots"></div>
+          <div id="bldHint" class="bld-hint"></div>
+          <div style="display:flex; gap:6px;">
+            <input id="bldSearch" class="bld-input" placeholder="🔍 Rechercher" style="flex:1;">
+            <button id="bldClear" class="bld-btn" style="margin-top:6px;">Vider</button>
+          </div>
+          <div id="bldPick" class="bld-pick"></div>
+          <input id="bldName" class="bld-input" maxlength="40" placeholder="Nom du build" style="margin-top:10px;">
+          <input id="bldAuthor" class="bld-input" maxlength="24" placeholder="Ton pseudo">
+          <div id="bldErr" style="color:#f87171; font-size:0.78rem; margin-top:6px;"></div>
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            <button id="bldBack" class="bld-btn" style="flex:1;">Annuler</button>
+            <button id="bldSend" class="bld-btn primary" style="flex:2;">Publier</button>
+          </div>
+        </div>
+        <div id="bldListBox">
+          <div id="bldStatus" style="color:#8b949e; font-size:0.8rem; margin-bottom:8px;"></div>
+          <div id="bldList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <style>
+    .bld-chip { background:#21262d; color:#c9d1d9; border:1px solid #30363d; border-radius:8px; padding:6px 10px; font-weight:700; font-size:0.8rem; }
+    .bld-chip.active { background:#8b5cf6; color:#fff; border-color:#8b5cf6; }
+    .bld-input { width:100%; box-sizing:border-box; background:#0d1117; color:#fff; border:1px solid #30363d; border-radius:8px; padding:8px 10px; font-size:0.85rem; margin-top:6px; }
+    .bld-btn { background:#21262d; color:#fff; border:1px solid #30363d; border-radius:8px; padding:7px 10px; font-weight:700; font-size:0.8rem; }
+    .bld-btn.primary { background:#8b5cf6; border-color:#8b5cf6; }
+    .bld-btn:disabled { opacity:0.6; }
+    .bld-hint { color:#8b949e; font-size:0.75rem; margin-top:8px; }
+    .bld-slots { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-top:10px; }
+    .bld-slot { background:#0d1117; border:2px solid #30363d; border-radius:8px; min-height:78px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:3px; color:#8b949e; font-size:0.62rem; text-align:center; line-height:1.1; overflow:hidden; }
+    .bld-slot.on { border-color:#8b5cf6; }
+    .bld-slot img { width:46px; height:46px; object-fit:contain; }
+    .bld-slot b { font-size:1.3rem; color:#8b949e; }
+    .bld-slot span { color:#fff; max-height:2.2em; overflow:hidden; }
+    .bld-pick { display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; max-height:250px; overflow-y:auto; background:#0d1117; border-radius:8px; padding:6px; margin-top:6px; }
+    .bld-pick div { display:flex; flex-direction:column; align-items:center; font-size:0.6rem; color:#d1d5db; text-align:center; line-height:1.1; }
+    .bld-pick div.used { opacity:0.35; }
+    .bld-pick img { width:52px; height:52px; object-fit:contain; }
+    .bld-pick span { max-height:2.2em; overflow:hidden; }
+    .bld-card { background:#0d1117; border:1px solid #30363d; border-radius:10px; padding:10px 12px; margin-bottom:8px; }
+    .bld-card-top { display:flex; gap:8px; align-items:center; }
+    .bld-card-top img { width:46px; height:46px; object-fit:contain; }
+    .bld-card-name { color:#fff; font-weight:800; font-size:0.95rem; }
+    .bld-card-side { font-size:0.78rem; }
+    .bld-card-perks { display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; margin-top:8px; }
+    .bld-card-perks div { display:flex; flex-direction:column; align-items:center; font-size:0.62rem; color:#e5e7eb; text-align:center; line-height:1.1; }
+    .bld-card-perks img { width:50px; height:50px; object-fit:contain; }
+    .bld-card-extra { display:flex; gap:4px; align-items:center; margin-top:6px; color:#8b949e; font-size:0.72rem; }
+    .bld-card-extra img { width:30px; height:30px; object-fit:contain; }
+    .bld-card-by { color:#8b949e; font-size:0.75rem; margin:6px 0; }
+    .bld-card-actions { display:flex; gap:6px; }
+  </style>
+  <script>
+    (function () {
+      const API = "https://rvgvonrnykrbbxhvlihd.supabase.co/rest/v1/";
+      const KEY = "sb_publishable_YDNilNBgn3n2VECcUv0snQ_bKypcl7x"; // clé publique : lire, ajouter, aimer, signaler seulement
+      const IMG = "builds/"; // images à côté de app.html sur le site
+      const CHAR = 0, ITEM = 1, ADD1 = 2, ADD2 = 3, PERK1 = 4;
+      let side = "", sortLikes = false, data = null, icons = {}, lastShare = 0;
+      let killer = true, chosen = new Array(8).fill(null), active = CHAR;
+      const voted = new Set();
+      const $ = id => document.getElementById(id);
+      const en = () => (typeof currentLanguage !== "undefined" && currentLanguage === "EN");
+      const T = (fr, e) => en() ? e : fr;
+      let device = localStorage.getItem("dbd_builds_device");
+      if (!device) {
+        device = Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join("");
+        localStorage.setItem("dbd_builds_device", device);
+      }
+      const headers = body => Object.assign({ apikey: KEY }, body ? { "Content-Type": "application/json", Prefer: "return=minimal" } : {});
+
+      // shortcut: liste de mots courte (FR/EN), la même que sur PC ; les joueurs signalent le reste.
+      const BAD = new Set(["CONNARD","CONNASSE","PUTE","PUTAIN","SALOPE","ENCULE","FDP","NTM","NIQUE","BATARD","PD","NEGRE","NEGRO","TAPETTE","GOUINE","FUCK","FUCKING","SHIT","BITCH","CUNT","NIGGER","NIGGA","FAGGOT","FAG","RETARD","WHORE","SLUT"]);
+      function rude(t) {
+        const c = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+        return c.split(/[^A-Z0-9]+/).some(w => BAD.has(w)) || /FUCK|NIGG|ENCUL/.test(c);
+      }
+
+      function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+      function img(rel, name) { const i = document.createElement("img"); i.alt = name || ""; i.loading = "lazy"; if (rel) i.src = IMG + rel; else i.style.visibility = "hidden"; return i; }
+      const iconOf = n => icons[n] || "";
+
+      async function load() {
+        document.querySelectorAll(".bld-chip").forEach(b => b.classList.toggle("active", b.dataset.side === side));
+        $("bldStatus").textContent = T("Chargement…", "Loading…");
+        await ensureData(); // pour les images ; sans elles, les noms suffisent
+        const url = API + "builds?select=id,name,side,character,perks,item,addons,author,platform,likes&order=" + (sortLikes ? "likes.desc," : "") + "created_at.desc&limit=200" + (side ? "&side=eq." + side : "");
+        try {
+          const r = await fetch(url, { headers: headers() });
+          if (!r.ok) throw 0;
+          const list = await r.json();
+          const box = $("bldList");
+          box.innerHTML = "";
+          list.forEach(b => box.appendChild(card(b)));
+          $("bldStatus").textContent = list.length ? list.length + " build(s)" : T("Aucun build pour l'instant. Partage le tien !", "No builds yet. Share yours!");
+        } catch (e) {
+          $("bldStatus").textContent = T("Impossible de charger les builds (connexion ?).", "Could not load builds (connection?).");
+        }
+      }
+
+      function card(b) {
+        const isK = b.side === "killer";
+        const c = el("div", "bld-card");
+        const top = el("div", "bld-card-top");
+        top.appendChild(img(iconOf(b.character), b.character));
+        const t = el("div");
+        t.appendChild(el("div", "bld-card-name", b.name));
+        const s = el("div", "bld-card-side", (isK ? T("🔪 Tueur", "🔪 Killer") : T("🏃 Survivant", "🏃 Survivor")) + " · " + b.character);
+        s.style.color = isK ? "#f87171" : "#60a5fa";
+        t.appendChild(s);
+        top.appendChild(t);
+        c.appendChild(top);
+        const perks = el("div", "bld-card-perks");
+        (b.perks || []).forEach(p => { const d = el("div"); d.appendChild(img(iconOf(p), p)); d.appendChild(el("span", null, p)); perks.appendChild(d); });
+        c.appendChild(perks);
+        const extras = (b.item ? [b.item] : []).concat(b.addons || []);
+        if (extras.length) {
+          const x = el("div", "bld-card-extra");
+          extras.forEach(n => x.appendChild(img(iconOf(n), n)));
+          x.appendChild(el("span", null, extras.join(" + ")));
+          c.appendChild(x);
+        }
+        c.appendChild(el("div", "bld-card-by", T("par ", "by ") + b.author + " · " + (b.platform === "mobile" ? "Mobile" : "PC")));
+        const a = el("div", "bld-card-actions");
+        const like = el("button", "bld-btn", "❤ " + b.likes);
+        like.onclick = async () => { if (await vote(b.id, "like")) like.textContent = "❤ " + (b.likes + 1); like.disabled = true; };
+        const copy = el("button", "bld-btn", T("Copier", "Copy"));
+        copy.onclick = async () => {
+          try { await navigator.clipboard.writeText(b.name + " (" + (isK ? "Killer" : "Survivor") + " - " + b.character + ") : " + (b.perks || []).join(", ") + (extras.length ? " | " + extras.join(" + ") : "")); copy.textContent = T("Copié ✓", "Copied ✓"); } catch (e) {}
+        };
+        const rep = el("button", "bld-btn", T("Signaler", "Report"));
+        rep.onclick = async () => { if (confirm(T("Signaler ce build ?", "Report this build?"))) { await vote(b.id, "report"); rep.textContent = T("Signalé", "Reported"); rep.disabled = true; } };
+        a.append(like, copy, rep);
+        c.appendChild(a);
+        return c;
+      }
+
+      async function vote(id, kind) {
+        const k = kind + id;
+        if (voted.has(k)) return false;
+        voted.add(k);
+        try {
+          const r = await fetch(API + "rpc/vote_build", { method: "POST", headers: headers(true), body: JSON.stringify({ b: id, dev: device, k: kind }) });
+          return r.ok;
+        } catch (e) { return false; }
+      }
+
+      async function ensureData() {
+        if (data) return true;
+        for (const u of ["builds_data.json?t=" + Date.now(), "https://raw.githubusercontent.com/Exprimes/dbd-maps/main/builds_data.json"]) {
+          try {
+            const r = await fetch(u);
+            if (!r.ok) continue;
+            const d = await r.json();
+            if (!d.addons) continue; // ancien format (noms seuls)
+            data = d;
+            [d.survivors, d.killers, d.survivor_perks, d.killer_perks, d.items || [], ...Object.values(d.addons)].forEach(l => l.forEach(e => { if (!(e.n in icons)) icons[e.n] = e.i; }));
+            return true;
+          } catch (e) {}
+        }
+        return false;
+      }
+
+      // Choix possibles pour la case active : dépend du camp, du tueur (add-ons de son pouvoir) et de l'objet choisi.
+      function options(slot) {
+        if (slot === CHAR) return killer ? data.killers : data.survivors;
+        if (slot === ITEM) return killer ? [] : data.items;
+        if (slot === ADD1 || slot === ADD2) {
+          const keys = killer ? (chosen[CHAR] ? chosen[CHAR].p : []) : (chosen[ITEM] ? [chosen[ITEM].t] : []);
+          return keys.filter(k => data.addons[k]).flatMap(k => data.addons[k]);
+        }
+        return killer ? data.killer_perks : data.survivor_perks;
+      }
+
+      function refresh() {
+        document.querySelectorAll(".bld-side").forEach(b => b.classList.toggle("primary", (b.dataset.k === "1") === killer));
+        const names = [T("Personnage", "Character"), T("Objet", "Item"), "Add-on", "Add-on", "Perk", "Perk", "Perk", "Perk"];
+        const slots = $("bldSlots");
+        slots.innerHTML = "";
+        for (let i = 0; i < 8; i++) {
+          if (killer && i === ITEM) continue;
+          const d = el("div", "bld-slot" + (i === active ? " on" : ""));
+          if (chosen[i]) { d.appendChild(img(chosen[i].i, chosen[i].n)); d.appendChild(el("span", null, chosen[i].n)); }
+          else { d.appendChild(el("b", null, "+")); d.appendChild(el("div", null, names[i])); }
+          d.onclick = () => { active = i; $("bldSearch").value = ""; refresh(); };
+          slots.appendChild(d);
+        }
+        const opts = options(active);
+        $("bldHint").textContent = active === CHAR ? T("Choisis ton personnage :", "Pick your character:")
+          : active === ITEM ? T("Choisis ton objet (facultatif) :", "Pick your item (optional):")
+          : active < PERK1 ? (!opts.length ? (killer ? T("Choisis d'abord ton tueur pour voir les add-ons de son pouvoir.", "Pick your killer first to see their power add-ons.") : T("Choisis d'abord un objet pour voir ses add-ons.", "Pick an item first to see its add-ons.")) : T("Choisis un add-on (facultatif) :", "Pick an add-on (optional):"))
+          : T("Choisis une perk :", "Pick a perk:");
+        const q = $("bldSearch").value.trim().toLowerCase();
+        const pick = $("bldPick");
+        pick.innerHTML = "";
+        opts.filter(e => !q || e.n.toLowerCase().includes(q)).forEach(e => {
+          const used = chosen.includes(e);
+          const d = el("div", used ? "used" : null);
+          d.appendChild(img(e.i, e.n));
+          d.appendChild(el("span", null, e.n));
+          d.onclick = () => {
+            if (used) return;
+            const owner = (active === CHAR && killer) || active === ITEM;
+            chosen[active] = e;
+            if (owner) chosen[ADD1] = chosen[ADD2] = null; // les add-ons dépendent du tueur / de l'objet
+            const next = [0, 1, 2, 3, 4, 5, 6, 7].find(i => i > active && !chosen[i] && !(killer && i === ITEM));
+            if (next !== undefined) active = next;
+            $("bldSearch").value = "";
+            refresh();
+          };
+          pick.appendChild(d);
+        });
+      }
+
+      function setSide(k) {
+        if (k === killer) return;
+        killer = k; chosen = new Array(8).fill(null); active = CHAR; $("bldSearch").value = "";
+        refresh();
+      }
+
+      function showForm(on) {
+        $("bldForm").style.display = on ? "block" : "none";
+        $("bldListBox").style.display = on ? "none" : "block";
+        $("bldTop").style.display = on ? "none" : "flex";
+      }
+
+      async function openForm() {
+        if (!(await ensureData())) { $("bldStatus").textContent = T("Liste des perks indisponible (connexion ?).", "Perk list unavailable (connection?)."); return; }
+        $("bldAuthor").value = localStorage.getItem("dbd_builds_author") || "";
+        $("bldErr").textContent = "";
+        refresh();
+        showForm(true);
+      }
+
+      async function send() {
+        const name = $("bldName").value.trim(), author = $("bldAuthor").value.trim();
+        const perks = chosen.slice(PERK1).filter(x => x).map(x => x.n);
+        const addons = [chosen[ADD1], chosen[ADD2]].filter(x => x).map(x => x.n);
+        const err = !chosen[CHAR] ? T("Choisis un personnage.", "Pick a character.")
+          : !perks.length ? T("Choisis au moins une perk.", "Pick at least one perk.")
+          : name.length < 3 ? T("Le nom doit faire au moins 3 lettres.", "The name needs at least 3 letters.")
+          : author.length < 2 ? T("Indique ton pseudo (2 lettres minimum).", "Enter your nickname (2 letters minimum).")
+          : rude(name) || rude(author) ? T("Le nom ou le pseudo contient un mot interdit.", "The name or nickname contains a forbidden word.")
+          : Date.now() - lastShare < 60000 ? T("Attends une minute avant de partager un autre build.", "Wait a minute before sharing another build.")
+          : "";
+        $("bldErr").textContent = err;
+        if (err) return;
+        $("bldSend").disabled = true;
+        try {
+          const body = { name, side: killer ? "killer" : "survivor", character: chosen[CHAR].n, perks, item: killer || !chosen[ITEM] ? null : chosen[ITEM].n, addons: addons.length ? addons : null, author, platform: "mobile" };
+          const r = await fetch(API + "builds", { method: "POST", headers: headers(true), body: JSON.stringify(body) });
+          if (!r.ok) throw 0;
+          lastShare = Date.now();
+          localStorage.setItem("dbd_builds_author", author);
+          $("bldName").value = "";
+          chosen = new Array(8).fill(null); active = CHAR;
+          showForm(false);
+          sortLikes = false; $("bldSort").value = "0";
+          await load();
+        } catch (e) {
+          $("bldErr").textContent = T("L'envoi a échoué (connexion ?). Réessaie.", "Sending failed (connection?). Try again.");
+        } finally { $("bldSend").disabled = false; }
+      }
+
+      document.querySelectorAll(".bld-chip").forEach(b => b.onclick = () => { side = b.dataset.side; load(); });
+      document.querySelectorAll(".bld-side").forEach(b => b.onclick = () => setSide(b.dataset.k === "1"));
+      $("bldSort").onchange = () => { sortLikes = $("bldSort").value === "1"; load(); };
+      $("bldShareBtn").onclick = openForm;
+      $("bldBack").onclick = () => showForm(false);
+      $("bldSearch").oninput = refresh;
+      $("bldClear").onclick = () => { chosen[active] = null; if (active === ITEM || (active === CHAR && killer)) chosen[ADD1] = chosen[ADD2] = null; refresh(); };
+      $("bldSend").onclick = send;
+      window.openBuildsModal = function () { $("buildsModal").style.display = "flex"; showForm(false); load(); };
+      window.closeBuildsModal = function () { $("buildsModal").style.display = "none"; };
+    })();
+  </script>
 </body>
 </html>
