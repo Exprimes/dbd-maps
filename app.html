@@ -2528,6 +2528,8 @@
       if (tUpdates) tUpdates.textContent = en ? "Updates" : "Mises à jour";
       const tUpdatesSub = document.getElementById("hubTileUpdatesSub");
       if (tUpdatesSub) tUpdatesSub.textContent = en ? "Check version" : "Vérifier la version";
+      const tBuilds = document.getElementById("hubTileBuildsSub");
+      if (tBuilds) tBuilds.textContent = en ? "Share your builds" : "Partage tes builds";
       const tInfos = document.getElementById("hubTileInfosTitle");
       if (tInfos) tInfos.textContent = en ? "Info & support" : "Infos & soutien";
       const tScan = document.getElementById("hubTileScanTitle");
@@ -4454,7 +4456,7 @@
   <div class="modal-overlay" id="buildsModal" onclick="if (event.target === this) closeBuildsModal()">
     <div class="modal-card" style="max-height:92vh; display:flex; flex-direction:column;">
       <div class="modal-header">
-        <span class="modal-title">🧩 Builds</span>
+        <span class="modal-title" id="bldTitle">🧩 Builds</span>
         <button class="modal-close" onclick="closeBuildsModal()">✕</button>
       </div>
       <div id="bldTop" style="padding:10px 12px; display:flex; gap:6px; flex-wrap:wrap; border-bottom:1px solid #30363d;">
@@ -4533,9 +4535,10 @@
       const KEY = "sb_publishable_YDNilNBgn3n2VECcUv0snQ_bKypcl7x"; // clé publique : lire, ajouter, aimer, signaler seulement
       const IMG = "builds/"; // images à côté de app.html sur le site
       const CHAR = 0, ITEM = 1, ADD1 = 2, ADD2 = 3, PERK1 = 4;
-      let side = "", sortLikes = false, data = null, icons = {}, lastShare = 0;
+      let side = "", sortLikes = false, data = null, entries = {}, lastShare = 0;
       let killer = true, chosen = new Array(8).fill(null), active = CHAR;
       const voted = new Set();
+      let adminPass = localStorage.getItem("dbd_builds_admin"); // shortcut: gardé sur ce téléphone seulement ; la base ne garde qu'une empreinte
       const $ = id => document.getElementById(id);
       const en = () => (typeof currentLanguage !== "undefined" && currentLanguage === "EN");
       const T = (fr, e) => en() ? e : fr;
@@ -4555,7 +4558,10 @@
 
       function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
       function img(rel, name) { const i = document.createElement("img"); i.alt = name || ""; i.loading = "lazy"; if (rel) i.src = IMG + rel; else i.style.visibility = "hidden"; return i; }
-      const iconOf = n => icons[n] || "";
+      const iconOf = n => (entries[n] || {}).i || "";
+      // La base garde les noms anglais (un build se lit dans les deux langues) ; on affiche ceux de la langue choisie.
+      const shown = e => en() ? e.n : (e.f || e.n);
+      const nameOf = n => entries[n] ? shown(entries[n]) : n;
 
       async function load() {
         document.querySelectorAll(".bld-chip").forEach(b => b.classList.toggle("active", b.dataset.side === side));
@@ -4579,22 +4585,22 @@
         const isK = b.side === "killer";
         const c = el("div", "bld-card");
         const top = el("div", "bld-card-top");
-        top.appendChild(img(iconOf(b.character), b.character));
+        top.appendChild(img(iconOf(b.character), nameOf(b.character)));
         const t = el("div");
         t.appendChild(el("div", "bld-card-name", b.name));
-        const s = el("div", "bld-card-side", (isK ? T("🔪 Tueur", "🔪 Killer") : T("🏃 Survivant", "🏃 Survivor")) + " · " + b.character);
+        const s = el("div", "bld-card-side", (isK ? T("🔪 Tueur", "🔪 Killer") : T("🏃 Survivant", "🏃 Survivor")) + " · " + nameOf(b.character));
         s.style.color = isK ? "#f87171" : "#60a5fa";
         t.appendChild(s);
         top.appendChild(t);
         c.appendChild(top);
         const perks = el("div", "bld-card-perks");
-        (b.perks || []).forEach(p => { const d = el("div"); d.appendChild(img(iconOf(p), p)); d.appendChild(el("span", null, p)); perks.appendChild(d); });
+        (b.perks || []).forEach(p => { const d = el("div"); d.appendChild(img(iconOf(p), nameOf(p))); d.appendChild(el("span", null, nameOf(p))); perks.appendChild(d); });
         c.appendChild(perks);
         const extras = (b.item ? [b.item] : []).concat(b.addons || []);
         if (extras.length) {
           const x = el("div", "bld-card-extra");
-          extras.forEach(n => x.appendChild(img(iconOf(n), n)));
-          x.appendChild(el("span", null, extras.join(" + ")));
+          extras.forEach(n => x.appendChild(img(iconOf(n), nameOf(n))));
+          x.appendChild(el("span", null, extras.map(nameOf).join(" + ")));
           c.appendChild(x);
         }
         c.appendChild(el("div", "bld-card-by", T("par ", "by ") + b.author + " · " + (b.platform === "mobile" ? "Mobile" : "PC")));
@@ -4603,13 +4609,41 @@
         like.onclick = async () => { if (await vote(b.id, "like")) like.textContent = "❤ " + (b.likes + 1); like.disabled = true; };
         const copy = el("button", "bld-btn", T("Copier", "Copy"));
         copy.onclick = async () => {
-          try { await navigator.clipboard.writeText(b.name + " (" + (isK ? "Killer" : "Survivor") + " - " + b.character + ") : " + (b.perks || []).join(", ") + (extras.length ? " | " + extras.join(" + ") : "")); copy.textContent = T("Copié ✓", "Copied ✓"); } catch (e) {}
+          try { await navigator.clipboard.writeText(b.name + " (" + (isK ? T("Tueur", "Killer") : T("Survivant", "Survivor")) + " - " + nameOf(b.character) + ") : " + (b.perks || []).map(nameOf).join(", ") + (extras.length ? " | " + extras.map(nameOf).join(" + ") : "")); copy.textContent = T("Copié ✓", "Copied ✓"); } catch (e) {}
         };
         const rep = el("button", "bld-btn", T("Signaler", "Report"));
         rep.onclick = async () => { if (confirm(T("Signaler ce build ?", "Report this build?"))) { await vote(b.id, "report"); rep.textContent = T("Signalé", "Reported"); rep.disabled = true; } };
         a.append(like, copy, rep);
+        if (adminPass) {
+          const del = el("button", "bld-btn", "🗑");
+          del.style.background = "#991b1b";
+          del.onclick = async () => {
+            if (!confirm(T("Supprimer définitivement « ", "Permanently delete \"") + b.name + T(" » ?", "\"?"))) return;
+            if (await adminDelete(b.id, adminPass)) load(); else alert(T("La suppression a échoué.", "Delete failed."));
+          };
+          a.append(del);
+        }
         c.appendChild(a);
         return c;
+      }
+
+      async function adminDelete(id, pass) {
+        try {
+          const r = await fetch(API + "rpc/admin_delete_build", { method: "POST", headers: Object.assign({ apikey: KEY, "Content-Type": "application/json" }), body: JSON.stringify({ b: id, pass }) });
+          return r.ok && (await r.text()).trim() === "true";
+        } catch (e) { return false; }
+      }
+
+      // 3 appuis sur le titre : mode admin (bouton Supprimer sur chaque build).
+      async function toggleAdmin() {
+        if (adminPass) {
+          if (!confirm(T("Quitter le mode admin sur ce téléphone ?", "Leave admin mode on this phone?"))) return;
+          adminPass = null; localStorage.removeItem("dbd_builds_admin"); load(); return;
+        }
+        const p = prompt(T("Mot de passe admin :", "Admin password:"));
+        if (!p) return;
+        if (!(await adminDelete(null, p))) { alert(T("Mot de passe refusé.", "Wrong password.")); return; }
+        adminPass = p; localStorage.setItem("dbd_builds_admin", p); load();
       }
 
       async function vote(id, kind) {
@@ -4631,7 +4665,7 @@
             const d = await r.json();
             if (!d.addons) continue; // ancien format (noms seuls)
             data = d;
-            [d.survivors, d.killers, d.survivor_perks, d.killer_perks, d.items || [], ...Object.values(d.addons)].forEach(l => l.forEach(e => { if (!(e.n in icons)) icons[e.n] = e.i; }));
+            [d.survivors, d.killers, d.survivor_perks, d.killer_perks, d.items || [], ...Object.values(d.addons)].forEach(l => l.forEach(e => { if (!(e.n in entries)) entries[e.n] = e; }));
             return true;
           } catch (e) {}
         }
@@ -4657,7 +4691,7 @@
         for (let i = 0; i < 8; i++) {
           if (killer && i === ITEM) continue;
           const d = el("div", "bld-slot" + (i === active ? " on" : ""));
-          if (chosen[i]) { d.appendChild(img(chosen[i].i, chosen[i].n)); d.appendChild(el("span", null, chosen[i].n)); }
+          if (chosen[i]) { d.appendChild(img(chosen[i].i, shown(chosen[i]))); d.appendChild(el("span", null, shown(chosen[i]))); }
           else { d.appendChild(el("b", null, "+")); d.appendChild(el("div", null, names[i])); }
           d.onclick = () => { active = i; $("bldSearch").value = ""; refresh(); };
           slots.appendChild(d);
@@ -4670,11 +4704,12 @@
         const q = $("bldSearch").value.trim().toLowerCase();
         const pick = $("bldPick");
         pick.innerHTML = "";
-        opts.filter(e => !q || e.n.toLowerCase().includes(q)).forEach(e => {
+        // Recherche dans les deux langues ; liste triée selon le nom affiché.
+        opts.filter(e => !q || e.n.toLowerCase().includes(q) || (e.f || "").toLowerCase().includes(q)).sort((a, b) => shown(a).localeCompare(shown(b))).forEach(e => {
           const used = chosen.includes(e);
           const d = el("div", used ? "used" : null);
-          d.appendChild(img(e.i, e.n));
-          d.appendChild(el("span", null, e.n));
+          d.appendChild(img(e.i, shown(e)));
+          d.appendChild(el("span", null, shown(e)));
           d.onclick = () => {
             if (used) return;
             const owner = (active === CHAR && killer) || active === ITEM;
@@ -4747,7 +4782,21 @@
       $("bldSearch").oninput = refresh;
       $("bldClear").onclick = () => { chosen[active] = null; if (active === ITEM || (active === CHAR && killer)) chosen[ADD1] = chosen[ADD2] = null; refresh(); };
       $("bldSend").onclick = send;
-      window.openBuildsModal = function () { $("buildsModal").style.display = "flex"; showForm(false); load(); };
+      let taps = 0, tapT = 0; // 3 appuis rapides (le double-clic n'existe pas partout sur mobile)
+      $("bldTitle").onclick = () => { const n = Date.now(); taps = n - tapT < 600 ? taps + 1 : 1; tapT = n; if (taps === 3) { taps = 0; toggleAdmin(); } };
+      // Textes fixes de la fenêtre dans la langue choisie.
+      function applyLang() {
+        const chips = document.querySelectorAll(".bld-chip");
+        [T("Tous", "All"), T("Tueurs", "Killers"), T("Survivants", "Survivors")].forEach((t, i) => chips[i].textContent = t);
+        $("bldSort").options[0].text = T("Récents", "Recent"); $("bldSort").options[1].text = T("Les plus aimés", "Most liked");
+        $("bldShareBtn").textContent = T("+ Partager mon build", "+ Share my build");
+        const sides = document.querySelectorAll(".bld-side");
+        sides[0].textContent = T("🔪 Tueur", "🔪 Killer"); sides[1].textContent = T("🏃 Survivant", "🏃 Survivor");
+        $("bldSearch").placeholder = T("🔍 Rechercher", "🔍 Search"); $("bldClear").textContent = T("Vider", "Clear");
+        $("bldName").placeholder = T("Nom du build", "Build name"); $("bldAuthor").placeholder = T("Ton pseudo", "Your nickname");
+        $("bldBack").textContent = T("Annuler", "Cancel"); $("bldSend").textContent = T("Publier", "Publish");
+      }
+      window.openBuildsModal = function () { $("buildsModal").style.display = "flex"; applyLang(); showForm(false); load(); };
       window.closeBuildsModal = function () { $("buildsModal").style.display = "none"; };
     })();
   </script>
