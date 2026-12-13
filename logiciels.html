@@ -375,31 +375,7 @@
 
           <div class="lg:col-span-7 bg-[#0b0714] p-6 sm:p-8 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-purple-900/30">
 
-            <div class="w-full rounded-2xl bg-[#140e24] border border-purple-500/30 shadow-[0_0_40px_rgba(147,51,234,0.2)] p-6">
-
-              <div class="flex items-center justify-between border-b border-purple-900/40 pb-3 mb-5">
-                <div class="flex items-center gap-2">
-                  <div class="w-3 h-3 rounded-full bg-fuchsia-500"></div>
-                  <div class="w-3 h-3 rounded-full bg-purple-500"></div>
-                  <div class="w-3 h-3 rounded-full bg-indigo-500"></div>
-                  <span class="text-xs font-bold text-purple-200 ml-2">ReShade • Presets</span>
-                </div>
-                <span class="text-xs font-mono text-purple-400">26 .ini</span>
-              </div>
-
-              <div class="grid grid-cols-2 gap-2 text-[11px] font-semibold text-purple-200">
-                <div class="bg-purple-950/20 border border-purple-800/30 px-3 py-2 rounded-lg">00 • Lobby</div>
-                <div class="bg-purple-950/20 border border-purple-800/30 px-3 py-2 rounded-lg">00 • Stream</div>
-                <div class="bg-purple-950/20 border border-purple-800/30 px-3 py-2 rounded-lg">01 • Autohaven</div>
-                <div class="bg-purple-950/20 border border-purple-800/30 px-3 py-2 rounded-lg">04 • Coldwind Farm</div>
-                <div class="bg-purple-950/20 border border-purple-800/30 px-3 py-2 rounded-lg">08 • Garden of Joy</div>
-                <div class="bg-purple-950/20 border border-purple-800/30 px-3 py-2 rounded-lg">13 • Midwich</div>
-                <div class="bg-purple-950/20 border border-purple-800/30 px-3 py-2 rounded-lg">17 • RCPD</div>
-                <div class="bg-purple-950/20 border border-purple-800/30 px-3 py-2 rounded-lg">23 • Toba Landing</div>
-              </div>
-              <p data-i18n="fpack.mockup_more" class="text-[11px] text-purple-400/80 text-center mt-4">+ 18 autres maps : un filtre pour chaque royaume</p>
-
-            </div>
+            <img src="assets_omni/omnifilter_app.png" alt="Fenêtre d'OmniFilter" loading="lazy" class="block w-full max-w-[576px] mx-auto rounded-2xl border border-purple-500/30 shadow-[0_0_40px_rgba(147,51,234,0.2)]">
 
           </div>
 
@@ -461,15 +437,21 @@
                 </ol>
               </div>
 
-              <!-- Annonce OmniFilter : débloqué au palier des 100 membres Discord -->
+              <!-- OmniFilter : met le filtre de la map tout seul (l'exe vient de la dernière release GitHub) -->
               <div class="mb-6 p-4 rounded-2xl bg-fuchsia-950/30 border border-fuchsia-500/40 shadow-[0_0_20px_rgba(217,70,239,0.25)]">
                 <div class="flex items-center gap-2 mb-1.5">
-                  <span class="text-lg">🔒</span>
-                  <span data-i18n="fpack.soon_title" class="text-sm font-black text-white">Bientôt : OmniFilter</span>
+                  <span class="text-lg">✨</span>
+                  <span data-i18n="fpack.omni_title" class="text-sm font-black text-white">OmniFilter : le filtre change tout seul</span>
+                  <span class="text-[10px] font-mono text-fuchsia-300 bg-fuchsia-950/60 px-2 py-0.5 rounded-full border border-fuchsia-500/40">v1.1.0</span>
                 </div>
-                <p data-i18n="fpack.soon_desc" class="text-[11px] text-purple-200/80 leading-relaxed">
-                  Le logiciel qui détecte ta map et change le filtre tout seul. Il sortira quand le serveur Discord atteindra 100 membres : rejoins-nous pour le débloquer !
+                <p data-i18n="fpack.omni_desc" class="text-[11px] text-purple-200/80 leading-relaxed">
+                  En partie, appuie sur TAB (ou Afficher à la manette) : OmniFilter lit le nom de la map et met son filtre. À la fin de la partie, il remet le filtre Lobby. Il se met à jour tout seul.
                 </p>
+                <p data-i18n="fpack.omni_req" class="text-[11px] text-purple-300/70 leading-relaxed mt-1.5">À lancer après avoir installé ReShade et le pack. Windows 10 ou 11.</p>
+                <a href="https://github.com/Exprimes/OmniFilter/releases/latest/download/OmniFilter.exe" class="btn-violet text-white text-xs font-black tracking-wide py-3 px-5 rounded-xl mt-3 inline-flex items-center justify-center gap-2">
+                  <span>⬇</span>
+                  <span data-i18n="fpack.omni_dl">Télécharger OmniFilter (.exe)</span>
+                </a>
               </div>
             </div>
 
