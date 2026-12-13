@@ -419,7 +419,7 @@
                 <div data-i18n="fpack.install_title" class="text-xs font-black text-white mb-2">Installation</div>
                 <ol class="list-decimal pl-4 space-y-1.5">
                   <li data-i18n="fpack.step1">Installe <a href="https://reshade.me/downloads/ReShade_Setup_6.1.1.exe" class="text-fuchsia-300 underline">ReShade 6.1.1</a> sur Dead by Daylight. Utilise bien cette version : c'est la plus optimisée et celle qui ne fait pas crasher le jeu avec ce pack.</li>
-                  <li data-i18n="fpack.step2">Pendant l'installation, coche ces packs d'effets :</li>
+                  <li data-i18n="fpack.step2">Pendant l'installation de ReShade, coche ces packs d'effets (ce sont ceux dont le pack a besoin) :</li>
                 </ol>
                 <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1 my-2 pl-4 font-semibold text-gray-200">
                   <li>✓ Color effects by prod80</li>
@@ -431,10 +431,14 @@
                   <li>✓ fubax-shaders by Fubaxiusz</li>
                   <li>✓ reshade-shaders by Daodan</li>
                 </ul>
-                <p data-i18n="fpack.step2_tip" class="text-purple-300/70 mb-2">Si tu as un bon PC, tu peux tout cocher.</p>
+                <p data-i18n="fpack.step2_tip" class="text-purple-300/70 mb-2">Si tu as un bon PC, tu peux tout cocher. Sinon, coche seulement ceux de la liste ci-dessus.</p>
                 <ol start="3" class="list-decimal pl-4 space-y-1.5">
                   <li data-i18n="fpack.step3">Décompresse le pack dans DeadByDaylight\Binaries\Win64, puis choisis le filtre de la map dans le menu ReShade (touche Début).</li>
+                  <li data-i18n="fpack.step4">Dans Steam : clic droit sur Dead by Daylight → Propriétés → Général → Options de lancement, puis colle une de ces lignes :</li>
                 </ol>
+                <code class="block my-1.5 px-3 py-2 rounded-lg bg-black/40 border border-purple-800/40 font-mono text-gray-100 select-all">-dx12 -fullscreen -high -useallavailablecores</code>
+                <p data-i18n="fpack.step4_or" class="text-center text-purple-300/70">ou, si tu ne veux pas forcer le plein écran :</p>
+                <code class="block my-1.5 px-3 py-2 rounded-lg bg-black/40 border border-purple-800/40 font-mono text-gray-100 select-all">-dx12 -high -useallavailablecores</code>
               </div>
 
               <!-- OmniFilter : met le filtre de la map tout seul (l'exe vient de la dernière release GitHub) -->
