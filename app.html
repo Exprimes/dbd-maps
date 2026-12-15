@@ -4676,7 +4676,13 @@
         like.onclick = async () => { if (await vote(b.id, "like")) like.textContent = "❤ " + (b.likes + 1); like.disabled = true; };
         const copy = el("button", "bld-btn", T("Copier", "Copy"));
         copy.onclick = async () => {
-          try { await navigator.clipboard.writeText(b.name + " (" + (isK ? T("Tueur", "Killer") : T("Survivant", "Survivor")) + " - " + nameOf(b.character) + ") : " + (b.perks || []).map(nameOf).join(", ") + (extras.length ? " | " + extras.map(nameOf).join(" + ") : "")); copy.textContent = T("Copié ✓", "Copied ✓"); } catch (e) {}
+          try {
+            // L'image est donnée « en promesse » : sinon l'iPhone refuse la copie.
+            await navigator.clipboard.write([new ClipboardItem({ "image/png": buildImage(b) })]);
+            copy.textContent = T("Image copiée ✓", "Image copied ✓");
+          } catch (e) { // téléphone qui ne sait pas copier une image : le texte, comme avant
+            try { await navigator.clipboard.writeText(b.name + " (" + (isK ? T("Tueur", "Killer") : T("Survivant", "Survivor")) + " - " + nameOf(b.character) + ") : " + (b.perks || []).map(nameOf).join(", ") + (extras.length ? " | " + extras.map(nameOf).join(" + ") : "")); copy.textContent = T("Texte copié ✓", "Text copied ✓"); } catch (e2) {}
+          }
         };
         a.append(like, copy);
         const mine = ownerHash && b.owner_hash === ownerHash;
@@ -4691,6 +4697,60 @@
         }
         c.appendChild(a);
         return c;
+      }
+
+      // Image du build à coller dans Discord : la carte redessinée, sans les boutons.
+      async function buildImage(b) {
+        const W = 400, P = 16, isK = b.side === "killer", extras = (b.item ? [b.item] : []).concat(b.addons || []);
+        const pic = n => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); if (iconOf(n)) i.src = IMG + iconOf(n); else ok(null); });
+        const [face, perks, adds] = await Promise.all([pic(b.character), Promise.all((b.perks || []).map(pic)), Promise.all(extras.map(pic))]);
+        const cv = document.createElement("canvas"), g = cv.getContext("2d");
+        const put = (i, x, y, size) => { if (i) { const r = size / Math.max(i.width, i.height); g.drawImage(i, x + (size - i.width * r) / 2, y + (size - i.height * r) / 2, i.width * r, i.height * r); } };
+        // Écrit un texte sur plusieurs lignes et renvoie la hauteur prise.
+        const write = (text, x, y, width, size, color, weight, center) => {
+          g.font = (weight || 400) + " " + size + "px system-ui, sans-serif"; g.fillStyle = color; g.textBaseline = "top"; g.textAlign = center ? "center" : "left";
+          const lines = [];
+          String(text).split("\n").forEach(par => {
+            let line = "";
+            par.split(" ").forEach(word => {
+              while (g.measureText(word).width > width) { // mot plus large que la place : coupé
+                if (line) { lines.push(line); line = ""; }
+                let n = word.length; while (n > 1 && g.measureText(word.slice(0, n)).width > width) n--;
+                lines.push(word.slice(0, n)); word = word.slice(n);
+              }
+              const next = line ? line + " " + word : word;
+              if (g.measureText(next).width > width) { lines.push(line); line = word; } else line = next;
+            });
+            lines.push(line);
+          });
+          lines.forEach((l, n) => g.fillText(l, center ? x + width / 2 : x, y + n * size * 1.3));
+          return lines.length * size * 1.3;
+        };
+        const draw = () => {
+          put(face, P, P, 52);
+          const h = write(b.name, P + 62, P + 6, W - 2 * P - 62, 16, "#fff", 800);
+          write((isK ? T("🔪 Tueur", "🔪 Killer") : T("🏃 Survivant", "🏃 Survivor")) + " · " + nameOf(b.character), P + 62, P + 8 + h, W - 2 * P - 62, 12, isK ? "#f87171" : "#60a5fa");
+          let y = P + Math.max(52, h + 26) + 12, tall = 0;
+          const cw = (W - 2 * P) / 4;
+          (b.perks || []).forEach((n, k) => { put(perks[k], P + k * cw + (cw - 58) / 2, y, 58); tall = Math.max(tall, write(nameOf(n), P + k * cw + 3, y + 62, cw - 6, 11, "#e5e7eb", 400, true)); });
+          y += 62 + tall + 10;
+          if (extras.length) {
+            extras.forEach((n, k) => put(adds[k], P + k * 40, y, 36));
+            const x = P + extras.length * 40 + 6;
+            y += Math.max(36, write(extras.map(nameOf).join(" + "), x, y + 4, W - P - x, 11, "#9ca3af") + 4) + 10;
+          }
+          const cat = CATS.find(x => x[0] === b.category), tags = [cat ? T(cat[1], cat[2]) : null, b.patch ? "Patch " + b.patch : null].filter(x => x).join(" · ");
+          if (tags) y += write(tags, P, y, W - 2 * P, 12, "#fbbf24", 700) + 6;
+          if (b.description) y += write(b.description, P, y, W - 2 * P, 12.5, "#d1d5db") + 6;
+          write("DBDMapsOmni", W - P - 80, y, 90, 11, "#8b5cf6", 800);
+          return y + write(T("par ", "by ") + b.author, P, y, W - 2 * P - 90, 12, "#9ca3af") + P;
+        };
+        cv.width = W * 2; cv.height = 10;
+        const height = draw(); // 1er passage : seulement pour connaître la hauteur
+        cv.height = Math.ceil(height * 2);
+        g.scale(2, 2); g.fillStyle = "#181e2a"; g.fillRect(0, 0, W, height);
+        draw();
+        return new Promise((ok, ko) => cv.toBlob(x => x ? ok(x) : ko(new Error("image")), "image/png"));
       }
 
       const adminDelete = (id, pass) => rpcDelete("admin_delete_build", { b: id, pass });
