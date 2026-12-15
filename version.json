@@ -1,20 +1,20 @@
 {
-  "version": "2.2.7.0",
-  "display_version": "2.2.7",
-  "exe_size": 176177588,
-  "pc_download_url": "https://github.com/Exprimes/dbd-maps/releases/download/v2.2.7/DBDMapsOmni.exe",
-  "apk_download_url": "https://github.com/Exprimes/dbd-maps/releases/download/v2.2.7/DBDMapsOmni.apk",
+  "version": "2.2.8.0",
+  "display_version": "2.2.8",
+  "exe_size": 176115157,
+  "pc_download_url": "https://github.com/Exprimes/dbd-maps/releases/download/v2.2.8/DBDMapsOmni.exe",
+  "apk_download_url": "https://github.com/Exprimes/dbd-maps/releases/download/v2.2.8/DBDMapsOmni.apk",
   "relay_base_url": "https://ntfy.tedomum.fr/",
-  "changelog": "Version 2.2.7 : nouvelle carte Centre Commercial Hartshorne / Hartshorne Mall (packs FR, EN et Streamer, reconnue par la détection). Nouveau design du logiciel, textes plus grands et plus lisibles, icônes de la barre de gauche visibles. DBDLeague : bouton Voir toutes les cartes. Chrono : la case Afficher sur l'Overlay en jeu est maintenant en haut. Pack Streamer : noms FR sur 2 lignes. OBS, OCR/TAB, fenêtre redimensionnable, manette. La mise à jour est proposée tout de suite au lancement.",
-  "changelog_en": "Version 2.2.7: new map Hartshorne Mall (EN, FR and Streamer packs, recognized by detection). New app design, bigger and easier-to-read texts, visible sidebar icons. DBDLeague: See all maps button. Stopwatch: the Show on In-Game Overlay checkbox is now at the top. Streamer pack: French names on 2 lines. OBS, OCR/TAB, resizable window, controller. Updates are offered right at launch.",
+  "changelog": "Version 2.2.8 : nouvel onglet Builds (crée, cherche, aime et supprime tes builds tueur ou survivant, choix du tueur en images, copie en image pour Discord). TAB corrige maintenant la carte en pleine partie. Changer de pack garde la même carte. DBDLeague : la carte détectée affiche sa version DBDLeague, aussi partagée dans le lobby. Salle des Aliénés : plan FR corrigé. Midwich ne réapparaît plus quand l'overlay est masqué. Chrono : touches et manette plus fiables.",
+  "changelog_en": "Version 2.2.8: new Builds tab (create, search, like and delete your killer or survivor builds, pick a killer from pictures, copy as an image for Discord). TAB now corrects the map mid-match. Switching packs keeps the same map. DBDLeague: the detected map shows its DBDLeague version, also shared in the lobby. Disturbed Ward: French map layout fixed. Midwich no longer reappears when the overlay is hidden. Stopwatch: more reliable keys and controller.",
   "discord_url": "https://discord.gg/sHVttN4ZdZ",
-  "mobile_version": "2.2.7",
-  "exe_sha256": "EC6675DAD8551064504A379CF2771E46FAE6DAAD10FB2005B506507EC8056C66",
+  "mobile_version": "2.2.8",
+  "exe_sha256": "C76AFEAAC2D52BEEC69C52181095FF199074A90767051FE33417BDDF115520F2",
   "admin_alert": {
     "enabled": true,
-    "min_version": "2.2.7.0",
+    "min_version": "2.2.8.0",
     "message": "Une nouvelle mise à jour importante de DBD MAP est disponible ! Veuillez mettre à jour le logiciel pour continuer à profiter de toutes les cartes et fonctionnalités.",
     "message_en": "A new important update for DBD MAP is available! Please update the software to continue enjoying all maps and features.",
-    "date": "02/12/2026 22:40"
+    "date": "16/12/2026 10:41"
   }
 }
