@@ -4483,6 +4483,11 @@
           </div>
           <div id="bldPick" class="bld-pick"></div>
           <input id="bldName" class="bld-input" maxlength="40" placeholder="Nom du build" style="margin-top:10px;">
+          <div style="display:flex; gap:6px;">
+            <select id="bldCat" class="bld-input" style="flex:1;"></select>
+            <select id="bldPatch" class="bld-input" style="flex:1;"></select>
+          </div>
+          <textarea id="bldDesc" class="bld-input" maxlength="500" rows="3" placeholder="Description (facultatif)" style="resize:vertical; font-family:inherit;"></textarea>
           <input id="bldAuthor" class="bld-input" maxlength="24" placeholder="Ton pseudo">
           <div id="bldErr" style="color:#f87171; font-size:0.78rem; margin-top:6px;"></div>
           <div style="display:flex; gap:6px; margin-top:8px;">
@@ -4510,12 +4515,12 @@
     .bld-slot.on { border-color:#8b5cf6; }
     .bld-slot img { width:46px; height:46px; object-fit:contain; }
     .bld-slot b { font-size:1.3rem; color:#8b949e; }
-    .bld-slot span { color:#fff; max-height:2.2em; overflow:hidden; }
+    .bld-slot span { color:#fff; max-height:3.3em; overflow:hidden; overflow-wrap:anywhere; }
     .bld-pick { display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; max-height:250px; overflow-y:auto; background:#0d1117; border-radius:8px; padding:6px; margin-top:6px; }
     .bld-pick div { display:flex; flex-direction:column; align-items:center; font-size:0.6rem; color:#d1d5db; text-align:center; line-height:1.1; }
     .bld-pick div.used { opacity:0.35; }
     .bld-pick img { width:52px; height:52px; object-fit:contain; }
-    .bld-pick span { max-height:2.2em; overflow:hidden; }
+    .bld-pick span { max-height:3.3em; overflow:hidden; overflow-wrap:anywhere; }
     .bld-card { background:#0d1117; border:1px solid #30363d; border-radius:10px; padding:10px 12px; margin-bottom:8px; }
     .bld-card-top { display:flex; gap:8px; align-items:center; }
     .bld-card-top img { width:46px; height:46px; object-fit:contain; }
@@ -4526,6 +4531,8 @@
     .bld-card-perks img { width:50px; height:50px; object-fit:contain; }
     .bld-card-extra { display:flex; gap:4px; align-items:center; margin-top:6px; color:#8b949e; font-size:0.72rem; }
     .bld-card-extra img { width:30px; height:30px; object-fit:contain; }
+    .bld-card-tags { color:#fbbf24; font-size:0.72rem; font-weight:700; margin-top:6px; }
+    .bld-card-desc { color:#d1d5db; font-size:0.78rem; margin-top:4px; white-space:pre-wrap; overflow-wrap:anywhere; }
     .bld-card-by { color:#8b949e; font-size:0.75rem; margin:6px 0; }
     .bld-card-actions { display:flex; gap:6px; }
   </style>
@@ -4535,6 +4542,7 @@
       const KEY = "sb_publishable_YDNilNBgn3n2VECcUv0snQ_bKypcl7x"; // clé publique : lire, ajouter, aimer, signaler seulement
       const IMG = "builds/"; // images à côté de app.html sur le site
       const CHAR = 0, ITEM = 1, ADD1 = 2, ADD2 = 3, PERK1 = 4;
+      const CATS = [["beginner", "Débutant", "Beginner"], ["advanced", "Avancé", "Advanced"], ["fun", "Fun", "Fun"], ["competitive", "Compétitif", "Competitive"]];
       let side = "", sortLikes = false, data = null, entries = {}, lastShare = 0;
       let killer = true, chosen = new Array(8).fill(null), active = CHAR;
       const voted = new Set();
@@ -4567,7 +4575,7 @@
         document.querySelectorAll(".bld-chip").forEach(b => b.classList.toggle("active", b.dataset.side === side));
         $("bldStatus").textContent = T("Chargement…", "Loading…");
         await ensureData(); // pour les images ; sans elles, les noms suffisent
-        const url = API + "builds?select=id,name,side,character,perks,item,addons,author,platform,likes&order=" + (sortLikes ? "likes.desc," : "") + "created_at.desc&limit=200" + (side ? "&side=eq." + side : "");
+        const url = API + "builds?select=id,name,side,character,perks,item,addons,author,platform,likes,description,category,patch&order=" + (sortLikes ? "likes.desc," : "") + "created_at.desc&limit=200" + (side ? "&side=eq." + side : "");
         try {
           const r = await fetch(url, { headers: headers() });
           if (!r.ok) throw 0;
@@ -4603,6 +4611,10 @@
           x.appendChild(el("span", null, extras.map(nameOf).join(" + ")));
           c.appendChild(x);
         }
+        const cat = CATS.find(x => x[0] === b.category);
+        const tags = [cat ? T(cat[1], cat[2]) : null, b.patch ? "Patch " + b.patch : null].filter(x => x).join(" · ");
+        if (tags) c.appendChild(el("div", "bld-card-tags", tags));
+        if (b.description) c.appendChild(el("div", "bld-card-desc", b.description));
         c.appendChild(el("div", "bld-card-by", T("par ", "by ") + b.author + " · " + (b.platform === "mobile" ? "Mobile" : "PC")));
         const a = el("div", "bld-card-actions");
         const like = el("button", "bld-btn", "❤ " + b.likes);
@@ -4739,32 +4751,34 @@
       async function openForm() {
         if (!(await ensureData())) { $("bldStatus").textContent = T("Liste des perks indisponible (connexion ?).", "Perk list unavailable (connection?)."); return; }
         $("bldAuthor").value = localStorage.getItem("dbd_builds_author") || "";
+        $("bldPatch").innerHTML = "";
+        (data.patches && data.patches.length ? data.patches : ["10.3.2"]).forEach(v => $("bldPatch").add(new Option(T("Patch ", "Patch ") + v, v)));
         $("bldErr").textContent = "";
         refresh();
         showForm(true);
       }
 
       async function send() {
-        const name = $("bldName").value.trim(), author = $("bldAuthor").value.trim();
+        const name = $("bldName").value.trim(), author = $("bldAuthor").value.trim(), desc = $("bldDesc").value.trim();
         const perks = chosen.slice(PERK1).filter(x => x).map(x => x.n);
         const addons = [chosen[ADD1], chosen[ADD2]].filter(x => x).map(x => x.n);
         const err = !chosen[CHAR] ? T("Choisis un personnage.", "Pick a character.")
           : !perks.length ? T("Choisis au moins une perk.", "Pick at least one perk.")
           : name.length < 3 ? T("Le nom doit faire au moins 3 lettres.", "The name needs at least 3 letters.")
           : author.length < 2 ? T("Indique ton pseudo (2 lettres minimum).", "Enter your nickname (2 letters minimum).")
-          : rude(name) || rude(author) ? T("Le nom ou le pseudo contient un mot interdit.", "The name or nickname contains a forbidden word.")
+          : rude(name) || rude(author) || rude(desc) ? T("Le nom, le pseudo ou la description contient un mot interdit.", "The name, nickname or description contains a forbidden word.")
           : Date.now() - lastShare < 60000 ? T("Attends une minute avant de partager un autre build.", "Wait a minute before sharing another build.")
           : "";
         $("bldErr").textContent = err;
         if (err) return;
         $("bldSend").disabled = true;
         try {
-          const body = { name, side: killer ? "killer" : "survivor", character: chosen[CHAR].n, perks, item: killer || !chosen[ITEM] ? null : chosen[ITEM].n, addons: addons.length ? addons : null, author, platform: "mobile" };
+          const body = { name, side: killer ? "killer" : "survivor", character: chosen[CHAR].n, perks, item: killer || !chosen[ITEM] ? null : chosen[ITEM].n, addons: addons.length ? addons : null, author, platform: "mobile", description: desc || null, category: $("bldCat").value || null, patch: $("bldPatch").value || null };
           const r = await fetch(API + "builds", { method: "POST", headers: headers(true), body: JSON.stringify(body) });
           if (!r.ok) throw 0;
           lastShare = Date.now();
           localStorage.setItem("dbd_builds_author", author);
-          $("bldName").value = "";
+          $("bldName").value = ""; $("bldDesc").value = ""; $("bldCat").value = "";
           chosen = new Array(8).fill(null); active = CHAR;
           showForm(false);
           sortLikes = false; $("bldSort").value = "0";
@@ -4794,6 +4808,12 @@
         sides[0].textContent = T("🔪 Tueur", "🔪 Killer"); sides[1].textContent = T("🏃 Survivant", "🏃 Survivor");
         $("bldSearch").placeholder = T("🔍 Rechercher", "🔍 Search"); $("bldClear").textContent = T("Vider", "Clear");
         $("bldName").placeholder = T("Nom du build", "Build name"); $("bldAuthor").placeholder = T("Ton pseudo", "Your nickname");
+        const cat = $("bldCat"), keep = cat.value;
+        cat.innerHTML = "";
+        cat.add(new Option(T("Catégorie", "Category"), ""));
+        CATS.forEach(c => cat.add(new Option(T(c[1], c[2]), c[0])));
+        cat.value = keep;
+        $("bldDesc").placeholder = T("Description (facultatif) : comment le jouer, les synergies…", "Description (optional): how to play it, synergies…");
         $("bldBack").textContent = T("Annuler", "Cancel"); $("bldSend").textContent = T("Publier", "Publish");
       }
       window.openBuildsModal = function () { $("buildsModal").style.display = "flex"; applyLang(); showForm(false); load(); };
