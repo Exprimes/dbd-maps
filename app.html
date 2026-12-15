@@ -4555,6 +4555,17 @@
         device = Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join("");
         localStorage.setItem("dbd_builds_device", device);
       }
+      // Code secret au hasard, propre à ce téléphone : lui seul permet de supprimer les builds partagés d'ici (la base n'en garde que l'empreinte).
+      let ownerSecret = null, ownerHash = null;
+      const hex = buf => Array.from(new Uint8Array(buf), x => x.toString(16).padStart(2, "0")).join("");
+      const ownerReady = (async () => {
+        try {
+          let s = localStorage.getItem("dbd_builds_owner");
+          if (!s) { s = hex(crypto.getRandomValues(new Uint8Array(32))); localStorage.setItem("dbd_builds_owner", s); }
+          ownerHash = hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+          ownerSecret = s;
+        } catch (e) {} // partage possible, mais sans bouton Supprimer
+      })();
       const headers = body => Object.assign({ apikey: KEY }, body ? { "Content-Type": "application/json", Prefer: "return=minimal" } : {});
 
       // shortcut: liste de mots courte (FR/EN), la même que sur PC ; les joueurs signalent le reste.
@@ -4574,8 +4585,9 @@
       async function load() {
         document.querySelectorAll(".bld-chip").forEach(b => b.classList.toggle("active", b.dataset.side === side));
         $("bldStatus").textContent = T("Chargement…", "Loading…");
+        await ownerReady;
         await ensureData(); // pour les images ; sans elles, les noms suffisent
-        const url = API + "builds?select=id,name,side,character,perks,item,addons,author,platform,likes,description,category,patch&order=" + (sortLikes ? "likes.desc," : "") + "created_at.desc&limit=200" + (side ? "&side=eq." + side : "");
+        const url = API + "builds?select=id,name,side,character,perks,item,addons,author,platform,likes,description,category,patch,owner_hash&order=" + (sortLikes ? "likes.desc," : "") + "created_at.desc&limit=200" + (side ? "&side=eq." + side : "");
         try {
           const r = await fetch(url, { headers: headers() });
           if (!r.ok) throw 0;
@@ -4626,12 +4638,13 @@
         const rep = el("button", "bld-btn", T("Signaler", "Report"));
         rep.onclick = async () => { if (confirm(T("Signaler ce build ?", "Report this build?"))) { await vote(b.id, "report"); rep.textContent = T("Signalé", "Reported"); rep.disabled = true; } };
         a.append(like, copy, rep);
-        if (adminPass) {
+        const mine = ownerHash && b.owner_hash === ownerHash;
+        if (mine || adminPass) {
           const del = el("button", "bld-btn", "🗑");
           del.style.background = "#991b1b";
           del.onclick = async () => {
             if (!confirm(T("Supprimer définitivement « ", "Permanently delete \"") + b.name + T(" » ?", "\"?"))) return;
-            if (await adminDelete(b.id, adminPass)) load(); else alert(T("La suppression a échoué.", "Delete failed."));
+            if (await (mine ? rpcDelete("delete_my_build", { b: b.id, secret: ownerSecret }) : adminDelete(b.id, adminPass))) load(); else alert(T("La suppression a échoué.", "Delete failed."));
           };
           a.append(del);
         }
@@ -4639,9 +4652,10 @@
         return c;
       }
 
-      async function adminDelete(id, pass) {
+      const adminDelete = (id, pass) => rpcDelete("admin_delete_build", { b: id, pass });
+      async function rpcDelete(fn, body) {
         try {
-          const r = await fetch(API + "rpc/admin_delete_build", { method: "POST", headers: Object.assign({ apikey: KEY, "Content-Type": "application/json" }), body: JSON.stringify({ b: id, pass }) });
+          const r = await fetch(API + "rpc/" + fn, { method: "POST", headers: Object.assign({ apikey: KEY, "Content-Type": "application/json" }), body: JSON.stringify(body) });
           return r.ok && (await r.text()).trim() === "true";
         } catch (e) { return false; }
       }
@@ -4773,7 +4787,7 @@
         if (err) return;
         $("bldSend").disabled = true;
         try {
-          const body = { name, side: killer ? "killer" : "survivor", character: chosen[CHAR].n, perks, item: killer || !chosen[ITEM] ? null : chosen[ITEM].n, addons: addons.length ? addons : null, author, platform: "mobile", description: desc || null, category: $("bldCat").value || null, patch: $("bldPatch").value || null };
+          const body = { name, side: killer ? "killer" : "survivor", character: chosen[CHAR].n, perks, item: killer || !chosen[ITEM] ? null : chosen[ITEM].n, addons: addons.length ? addons : null, author, platform: "mobile", description: desc || null, category: $("bldCat").value || null, patch: $("bldPatch").value || null, owner_hash: ownerHash };
           const r = await fetch(API + "builds", { method: "POST", headers: headers(true), body: JSON.stringify(body) });
           if (!r.ok) throw 0;
           lastShare = Date.now();
