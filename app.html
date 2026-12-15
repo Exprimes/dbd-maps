@@ -4467,7 +4467,10 @@
           <option value="0">Récents</option>
           <option value="1">Les plus aimés</option>
         </select>
-        <button id="bldShareBtn" class="bld-btn primary" style="width:100%;">+ Partager mon build</button>
+        <button id="bldShareBtn" class="bld-btn primary" style="width:100%;">+ Crée ton build</button>
+        <input id="bldFind" class="bld-input" maxlength="40" style="margin-top:0;">
+        <button id="bldKiller" class="bld-btn" style="display:none; width:100%;"></button>
+        <div id="bldKillers" class="bld-pick" style="display:none; width:100%; margin-top:0;"></div>
       </div>
       <div style="overflow-y:auto; padding:10px 12px;">
         <div id="bldForm" style="display:none;">
@@ -4543,6 +4546,7 @@
       const IMG = "builds/"; // images à côté de app.html sur le site
       const CHAR = 0, ITEM = 1, ADD1 = 2, ADD2 = 3, PERK1 = 4;
       const CATS = [["beginner", "Débutant", "Beginner"], ["advanced", "Avancé", "Advanced"], ["fun", "Fun", "Fun"], ["competitive", "Compétitif", "Competitive"]];
+      let rows = [], loadId = 0, onlyKiller = null; // onlyKiller : nom anglais, comme dans la base
       let side = "", sortLikes = false, data = null, entries = {}, lastShare = 0;
       let killer = true, chosen = new Array(8).fill(null), active = CHAR;
       const voted = new Set();
@@ -4568,7 +4572,7 @@
       })();
       const headers = body => Object.assign({ apikey: KEY }, body ? { "Content-Type": "application/json", Prefer: "return=minimal" } : {});
 
-      // shortcut: liste de mots courte (FR/EN), la même que sur PC ; les joueurs signalent le reste.
+      // shortcut: liste de mots courte (FR/EN), la même que sur PC ; le reste se supprime dans Supabase.
       const BAD = new Set(["CONNARD","CONNASSE","PUTE","PUTAIN","SALOPE","ENCULE","FDP","NTM","NIQUE","BATARD","PD","NEGRE","NEGRO","TAPETTE","GOUINE","FUCK","FUCKING","SHIT","BITCH","CUNT","NIGGER","NIGGA","FAGGOT","FAG","RETARD","WHORE","SLUT"]);
       function rude(t) {
         const c = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
@@ -4582,21 +4586,60 @@
       const shown = e => en() ? e.n : (e.f || e.n);
       const nameOf = n => entries[n] ? shown(entries[n]) : n;
 
+      const plain = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+      // Affiche les builds reçus qui correspondent à la recherche (nom du build ou pseudo, sans tenir compte des accents ni des majuscules).
+      function showRows() {
+        const q = plain($("bldFind").value.trim());
+        const found = rows.filter(b => plain(b.name).includes(q) || plain(b.author).includes(q));
+        const box = $("bldList");
+        box.innerHTML = "";
+        found.slice(0, 200).forEach(b => box.appendChild(card(b)));
+        $("bldStatus").textContent = found.length ? found.length + " build(s)" : q ? T("Aucun build trouvé.", "No build found.") : T("Aucun build pour l'instant. Crée le tien !", "No builds yet. Create yours!");
+      }
+
+      function tile(e) {
+        const d = el("div");
+        d.appendChild(img(e.i, shown(e)));
+        d.appendChild(el("span", null, shown(e)));
+        return d;
+      }
+
+      function toggleKillers() {
+        const box = $("bldKillers");
+        if (box.style.display !== "none" || !data) { box.style.display = "none"; return; }
+        box.innerHTML = "";
+        const add = (d, n) => { d.onclick = () => { onlyKiller = n; load(); }; box.appendChild(d); };
+        const all = el("div");
+        all.append(el("b", null, "🔪"), el("span", null, T("Tous les tueurs", "All killers")));
+        all.style.justifyContent = "center";
+        add(all, null);
+        data.killers.slice().sort((a, b) => shown(a).localeCompare(shown(b))).forEach(k => add(tile(k), k.n));
+        box.style.display = "grid";
+      }
+
       async function load() {
+        const me = ++loadId; // plusieurs appuis rapides : seule la dernière demande est affichée
+        const killers = side === "killer";
+        $("bldKiller").style.display = killers ? "block" : "none";
+        $("bldKillers").style.display = "none";
         document.querySelectorAll(".bld-chip").forEach(b => b.classList.toggle("active", b.dataset.side === side));
         $("bldStatus").textContent = T("Chargement…", "Loading…");
         await ownerReady;
         await ensureData(); // pour les images ; sans elles, les noms suffisent
-        const url = API + "builds?select=id,name,side,character,perks,item,addons,author,platform,likes,description,category,patch,owner_hash&order=" + (sortLikes ? "likes.desc," : "") + "created_at.desc&limit=200" + (side ? "&side=eq." + side : "");
+        if (me !== loadId) return;
+        $("bldKiller").textContent = "🔪 " + (onlyKiller ? nameOf(onlyKiller) : T("Tous les tueurs", "All killers")) + " ▾";
+        // shortcut: la recherche porte sur les 1000 premiers builds (maximum de la base par demande) ; chercher côté base au-delà.
+        const url = API + "builds?select=id,name,side,character,perks,item,addons,author,platform,likes,description,category,patch,owner_hash&order=" + (sortLikes ? "likes.desc," : "") + "created_at.desc&limit=1000" + (side ? "&side=eq." + side : "") + (killers && onlyKiller ? "&character=eq." + encodeURIComponent(onlyKiller) : "");
         try {
           const r = await fetch(url, { headers: headers() });
           if (!r.ok) throw 0;
           const list = await r.json();
-          const box = $("bldList");
-          box.innerHTML = "";
-          list.forEach(b => box.appendChild(card(b)));
-          $("bldStatus").textContent = list.length ? list.length + " build(s)" : T("Aucun build pour l'instant. Partage le tien !", "No builds yet. Share yours!");
+          if (me !== loadId) return;
+          rows = list;
+          showRows();
         } catch (e) {
+          if (me !== loadId) return;
           $("bldStatus").textContent = T("Impossible de charger les builds (connexion ?).", "Could not load builds (connection?).");
         }
       }
@@ -4635,9 +4678,7 @@
         copy.onclick = async () => {
           try { await navigator.clipboard.writeText(b.name + " (" + (isK ? T("Tueur", "Killer") : T("Survivant", "Survivor")) + " - " + nameOf(b.character) + ") : " + (b.perks || []).map(nameOf).join(", ") + (extras.length ? " | " + extras.map(nameOf).join(" + ") : "")); copy.textContent = T("Copié ✓", "Copied ✓"); } catch (e) {}
         };
-        const rep = el("button", "bld-btn", T("Signaler", "Report"));
-        rep.onclick = async () => { if (confirm(T("Signaler ce build ?", "Report this build?"))) { await vote(b.id, "report"); rep.textContent = T("Signalé", "Reported"); rep.disabled = true; } };
-        a.append(like, copy, rep);
+        a.append(like, copy);
         const mine = ownerHash && b.owner_hash === ownerHash;
         if (mine || adminPass) {
           const del = el("button", "bld-btn", "🗑");
@@ -4733,9 +4774,8 @@
         // Recherche dans les deux langues ; liste triée selon le nom affiché.
         opts.filter(e => !q || e.n.toLowerCase().includes(q) || (e.f || "").toLowerCase().includes(q)).sort((a, b) => shown(a).localeCompare(shown(b))).forEach(e => {
           const used = chosen.includes(e);
-          const d = el("div", used ? "used" : null);
-          d.appendChild(img(e.i, shown(e)));
-          d.appendChild(el("span", null, shown(e)));
+          const d = tile(e);
+          if (used) d.className = "used";
           d.onclick = () => {
             if (used) return;
             const owner = (active === CHAR && killer) || active === ITEM;
@@ -4805,6 +4845,8 @@
       document.querySelectorAll(".bld-chip").forEach(b => b.onclick = () => { side = b.dataset.side; load(); });
       document.querySelectorAll(".bld-side").forEach(b => b.onclick = () => setSide(b.dataset.k === "1"));
       $("bldSort").onchange = () => { sortLikes = $("bldSort").value === "1"; load(); };
+      $("bldFind").oninput = showRows;
+      $("bldKiller").onclick = toggleKillers;
       $("bldShareBtn").onclick = openForm;
       $("bldBack").onclick = () => showForm(false);
       $("bldSearch").oninput = refresh;
@@ -4817,9 +4859,10 @@
         const chips = document.querySelectorAll(".bld-chip");
         [T("Tous", "All"), T("Tueurs", "Killers"), T("Survivants", "Survivors")].forEach((t, i) => chips[i].textContent = t);
         $("bldSort").options[0].text = T("Récents", "Recent"); $("bldSort").options[1].text = T("Les plus aimés", "Most liked");
-        $("bldShareBtn").textContent = T("+ Partager mon build", "+ Share my build");
+        $("bldShareBtn").textContent = T("+ Crée ton build", "+ Create your build");
         const sides = document.querySelectorAll(".bld-side");
         sides[0].textContent = T("🔪 Tueur", "🔪 Killer"); sides[1].textContent = T("🏃 Survivant", "🏃 Survivor");
+        $("bldFind").placeholder = T("🔍 Nom du build ou pseudo du joueur", "🔍 Build name or player nickname");
         $("bldSearch").placeholder = T("🔍 Rechercher", "🔍 Search"); $("bldClear").textContent = T("Vider", "Clear");
         $("bldName").placeholder = T("Nom du build", "Build name"); $("bldAuthor").placeholder = T("Ton pseudo", "Your nickname");
         const cat = $("bldCat"), keep = cat.value;
