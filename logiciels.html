@@ -452,6 +452,7 @@
                   En partie, appuie sur TAB (ou Afficher à la manette) : OmniFilter lit le nom de la map et met son filtre. À la fin de la partie, il remet le filtre Lobby. Il se met à jour tout seul.
                 </p>
                 <p data-i18n="fpack.omni_req" class="text-[11px] text-purple-300/70 leading-relaxed mt-1.5">À lancer après avoir installé ReShade et le pack. Windows 10 ou 11.</p>
+                <p data-i18n="fpack.omni_first" class="text-[11px] text-amber-200 leading-relaxed mt-2">⚠️ <strong>La première fois, active OmniFilter avec le jeu fermé</strong>, puis lance Dead by Daylight. Sinon, les filtres ne changeront pas. Ensuite, tu peux le lancer même quand le jeu est ouvert.</p>
                 <a href="https://github.com/Exprimes/OmniFilter/releases/latest/download/OmniFilter.exe" class="btn-violet text-white text-xs font-black tracking-wide py-3 px-5 rounded-xl mt-3 inline-flex items-center justify-center gap-2">
                   <span>⬇</span>
                   <span data-i18n="fpack.omni_dl">Télécharger OmniFilter (.exe)</span>
@@ -1179,7 +1180,7 @@
   </div>
 
   <script src="assets_omni/cat-menu.js"></script>
-  <script src="assets_omni/i18n.js"></script>
+  <script src="assets_omni/i18n.js?v=1.1.2"></script>
   <script>
     // Filtre par catégorie depuis le menu "Nos Logiciels" (logiciels.html?cat=dbd ou ?cat=pc)
     const omniCat = new URLSearchParams(location.search).get('cat');
