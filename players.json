@@ -1,0 +1,1091 @@
+[
+ {
+  "ClientId": "AND-4464",
+  "Version": "2.2.8.0",
+  "Os": "android",
+  "Timestamp": 1797708661,
+  "FirstSeen": 1797179828,
+  "DaysActive": 7,
+  "LastDay": "2026-12-19"
+ },
+ {
+  "ClientId": "PC-B6975CFD",
+  "Version": "2.2.8.0",
+  "Os": "win",
+  "Timestamp": 1797708310,
+  "FirstSeen": 1797180282,
+  "DaysActive": 7,
+  "LastDay": "2026-12-19"
+ },
+ {
+  "ClientId": "PC-F8202195",
+  "Version": "2.2.8.0",
+  "Os": "win",
+  "Timestamp": 1797708196,
+  "FirstSeen": 0,
+  "DaysActive": 14,
+  "LastDay": "2026-12-19"
+ },
+ {
+  "ClientId": "IOS-2517",
+  "Version": "2.2.8.0",
+  "Os": "ios",
+  "Timestamp": 1797708038,
+  "FirstSeen": 1797345706,
+  "DaysActive": 4,
+  "LastDay": "2026-12-19"
+ },
+ {
+  "ClientId": "PC-ADMIN",
+  "Version": "2.2.8.0",
+  "Os": "win",
+  "Timestamp": 1797704580,
+  "FirstSeen": 0,
+  "DaysActive": 15,
+  "LastDay": "2026-12-19"
+ },
+ {
+  "ClientId": "PC-687FFADD",
+  "Version": "2.2.8.0",
+  "Os": "win",
+  "Timestamp": 1797698307,
+  "FirstSeen": 0,
+  "DaysActive": 13,
+  "LastDay": "2026-12-19"
+ },
+ {
+  "ClientId": "IOS-4216",
+  "Version": "2.2.8.0",
+  "Os": "ios",
+  "Timestamp": 1797694750,
+  "FirstSeen": 1797181328,
+  "DaysActive": 3,
+  "LastDay": "2026-12-19"
+ },
+ {
+  "ClientId": "IOS-6334",
+  "Version": "2.2.8.0",
+  "Os": "ios",
+  "Timestamp": 1797685066,
+  "FirstSeen": 0,
+  "DaysActive": 8,
+  "LastDay": "2026-12-19"
+ },
+ {
+  "ClientId": "PC-ED7F76B9",
+  "Version": "2.2.8.0",
+  "Os": "win",
+  "Timestamp": 1797679198,
+  "FirstSeen": 1797195220,
+  "DaysActive": 4,
+  "LastDay": "2026-12-19"
+ },
+ {
+  "ClientId": "AND-4283",
+  "Version": "2.2.8.0",
+  "Os": "android",
+  "Timestamp": 1797645900,
+  "FirstSeen": 0,
+  "DaysActive": 8,
+  "LastDay": "2026-12-19"
+ },
+ {
+  "ClientId": "IOS-2004",
+  "Version": "2.2.8.0",
+  "Os": "ios",
+  "Timestamp": 1797638713,
+  "FirstSeen": 0,
+  "DaysActive": 6,
+  "LastDay": "2026-12-19"
+ },
+ {
+  "ClientId": "PC-43DBF978",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1797636857,
+  "FirstSeen": 1796856964,
+  "DaysActive": 8,
+  "LastDay": "2026-12-19"
+ },
+ {
+  "ClientId": "PC-4625C940",
+  "Version": "2.2.8.0",
+  "Os": "win",
+  "Timestamp": 1797627742,
+  "FirstSeen": 0,
+  "DaysActive": 14,
+  "LastDay": "2026-12-18"
+ },
+ {
+  "ClientId": "IOS-4877",
+  "Version": "2.2.8.0",
+  "Os": "ios",
+  "Timestamp": 1797581613,
+  "FirstSeen": 1796646769,
+  "DaysActive": 6,
+  "LastDay": "2026-12-18"
+ },
+ {
+  "ClientId": "PC-63C3CB4A",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1797570610,
+  "FirstSeen": 0,
+  "DaysActive": 2,
+  "LastDay": "2026-12-18"
+ },
+ {
+  "ClientId": "PC-9CF7C55C",
+  "Version": "2.2.8.0",
+  "Os": "win",
+  "Timestamp": 1797565814,
+  "FirstSeen": 0,
+  "DaysActive": 1,
+  "LastDay": "2026-12-18"
+ },
+ {
+  "ClientId": "IOS-4014",
+  "Version": "2.2.8.0",
+  "Os": "ios",
+  "Timestamp": 1797563302,
+  "FirstSeen": 0,
+  "DaysActive": 4,
+  "LastDay": "2026-12-18"
+ },
+ {
+  "ClientId": "PC-EA1252E3",
+  "Version": "2.2.8.0",
+  "Os": "win",
+  "Timestamp": 1797556169,
+  "FirstSeen": 0,
+  "DaysActive": 9,
+  "LastDay": "2026-12-18"
+ },
+ {
+  "ClientId": "PC-4736B1E9",
+  "Version": "2.2.8.0",
+  "Os": "win",
+  "Timestamp": 1797542546,
+  "FirstSeen": 1797534738,
+  "DaysActive": 1,
+  "LastDay": "2026-12-17"
+ },
+ {
+  "ClientId": "PC-48716F1E",
+  "Version": "2.2.8.0",
+  "Os": "win",
+  "Timestamp": 1797539205,
+  "FirstSeen": 0,
+  "DaysActive": 2,
+  "LastDay": "2026-12-17"
+ },
+ {
+  "ClientId": "PC-394065C9",
+  "Version": "2.2.8.0",
+  "Os": "win",
+  "Timestamp": 1797530994,
+  "FirstSeen": 0,
+  "DaysActive": 11,
+  "LastDay": "2026-12-17"
+ },
+ {
+  "ClientId": "PC-DA3C9A81",
+  "Version": "2.2.6.0",
+  "Os": "win",
+  "Timestamp": 1797525893,
+  "FirstSeen": 0,
+  "DaysActive": 1,
+  "LastDay": "2026-12-17"
+ },
+ {
+  "ClientId": "PC-64E5B96B",
+  "Version": "2.2.8.0",
+  "Os": "win",
+  "Timestamp": 1797517713,
+  "FirstSeen": 0,
+  "DaysActive": 7,
+  "LastDay": "2026-12-17"
+ },
+ {
+  "ClientId": "IOS-3312",
+  "Version": "2.2.8.0",
+  "Os": "ios",
+  "Timestamp": 1797512538,
+  "FirstSeen": 1797512538,
+  "DaysActive": 1,
+  "LastDay": "2026-12-17"
+ },
+ {
+  "ClientId": "AND-6243",
+  "Version": "2.2.8.0",
+  "Os": "android",
+  "Timestamp": 1797461756,
+  "FirstSeen": 0,
+  "DaysActive": 6,
+  "LastDay": "2026-12-16"
+ },
+ {
+  "ClientId": "PC-20D2FD34",
+  "Version": "2.2.7.1",
+  "Os": "win",
+  "Timestamp": 1797460872,
+  "FirstSeen": 0,
+  "DaysActive": 10,
+  "LastDay": "2026-12-16"
+ },
+ {
+  "ClientId": "IOS-4327",
+  "Version": "2.2.8.0",
+  "Os": "ios",
+  "Timestamp": 1797457720,
+  "FirstSeen": 0,
+  "DaysActive": 1,
+  "LastDay": "2026-12-16"
+ },
+ {
+  "ClientId": "AND-7982",
+  "Version": "2.2.8.0",
+  "Os": "android",
+  "Timestamp": 1797457458,
+  "FirstSeen": 1797453598,
+  "DaysActive": 1,
+  "LastDay": "2026-12-16"
+ },
+ {
+  "ClientId": "IOS-5429",
+  "Version": "2.2.8.0",
+  "Os": "ios",
+  "Timestamp": 1797456685,
+  "FirstSeen": 1797450494,
+  "DaysActive": 1,
+  "LastDay": "2026-12-16"
+ },
+ {
+  "ClientId": "AND-1752",
+  "Version": "2.2.8.0",
+  "Os": "android",
+  "Timestamp": 1797453425,
+  "FirstSeen": 0,
+  "DaysActive": 1,
+  "LastDay": "2026-12-16"
+ },
+ {
+  "ClientId": "PC-AAB7F2C7",
+  "Version": "2.1.2.2",
+  "Os": "win",
+  "Timestamp": 1797450276,
+  "FirstSeen": 0,
+  "DaysActive": 1,
+  "LastDay": "2026-12-16"
+ },
+ {
+  "ClientId": "AND-5011",
+  "Version": "2.2.8.0",
+  "Os": "web",
+  "Timestamp": 1797449949,
+  "FirstSeen": 1797363241,
+  "DaysActive": 2,
+  "LastDay": "2026-12-16"
+ },
+ {
+  "ClientId": "PC-36064408",
+  "Version": "2.2.8.0",
+  "Os": "win",
+  "Timestamp": 1797416028,
+  "FirstSeen": 1796410050,
+  "DaysActive": 7,
+  "LastDay": "2026-12-16"
+ },
+ {
+  "ClientId": "PC-2F5376C4",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1797375844,
+  "FirstSeen": 1797335643,
+  "DaysActive": 2,
+  "LastDay": "2026-12-16"
+ },
+ {
+  "ClientId": "AND-6370",
+  "Version": "2.2.7.0",
+  "Os": "android",
+  "Timestamp": 1797373686,
+  "FirstSeen": 0,
+  "DaysActive": 3,
+  "LastDay": "2026-12-15"
+ },
+ {
+  "ClientId": "WEB-5124",
+  "Version": "2.2.7.0",
+  "Os": "web",
+  "Timestamp": 1797363211,
+  "FirstSeen": 1797346427,
+  "DaysActive": 1,
+  "LastDay": "2026-12-15"
+ },
+ {
+  "ClientId": "IOS-2131",
+  "Version": "2.2.7.0",
+  "Os": "ios",
+  "Timestamp": 1797347485,
+  "FirstSeen": 1797345644,
+  "DaysActive": 1,
+  "LastDay": "2026-12-15"
+ },
+ {
+  "ClientId": "IOS-3842",
+  "Version": "2.2.7.0",
+  "Os": "ios",
+  "Timestamp": 1797345671,
+  "FirstSeen": 1797345671,
+  "DaysActive": 1,
+  "LastDay": "2026-12-15"
+ },
+ {
+  "ClientId": "PC-E0A9933E",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1797330910,
+  "FirstSeen": 1797327909,
+  "DaysActive": 1,
+  "LastDay": "2026-12-15"
+ },
+ {
+  "ClientId": "PC-DC9D445C",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1797216875,
+  "FirstSeen": 1796489009,
+  "DaysActive": 10,
+  "LastDay": "2026-12-14"
+ },
+ {
+  "ClientId": "AND-5118",
+  "Version": "2.2.7.0",
+  "Os": "web",
+  "Timestamp": 1797193745,
+  "FirstSeen": 1797189639,
+  "DaysActive": 1,
+  "LastDay": "2026-12-13"
+ },
+ {
+  "ClientId": "AND-4741",
+  "Version": "2.2.7.0",
+  "Os": "android",
+  "Timestamp": 1797121457,
+  "FirstSeen": 0,
+  "DaysActive": 6,
+  "LastDay": "2026-12-13"
+ },
+ {
+  "ClientId": "PC-F0F0DDB9",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1797121028,
+  "FirstSeen": 0,
+  "DaysActive": 4,
+  "LastDay": "2026-12-13"
+ },
+ {
+  "ClientId": "PC-E00023BC",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1797121005,
+  "FirstSeen": 0,
+  "DaysActive": 3,
+  "LastDay": "2026-12-13"
+ },
+ {
+  "ClientId": "PC-34826452",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1797114033,
+  "FirstSeen": 1796575794,
+  "DaysActive": 5,
+  "LastDay": "2026-12-12"
+ },
+ {
+  "ClientId": "PC-B557239F",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1797109947,
+  "FirstSeen": 0,
+  "DaysActive": 3,
+  "LastDay": "2026-12-12"
+ },
+ {
+  "ClientId": "PC-24266764",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1797103948,
+  "FirstSeen": 1797103948,
+  "DaysActive": 1,
+  "LastDay": "2026-12-12"
+ },
+ {
+  "ClientId": "WEB-7483",
+  "Version": "2.2.7.0",
+  "Os": "web",
+  "Timestamp": 1797095732,
+  "FirstSeen": 1797093367,
+  "DaysActive": 1,
+  "LastDay": "2026-12-12"
+ },
+ {
+  "ClientId": "AND-4608",
+  "Version": "2.2.7.0",
+  "Os": "android",
+  "Timestamp": 1796947327,
+  "FirstSeen": 0,
+  "DaysActive": 1,
+  "LastDay": "2026-12-11"
+ },
+ {
+  "ClientId": "AND-6022",
+  "Version": "2.2.7.0",
+  "Os": "web",
+  "Timestamp": 1796935681,
+  "FirstSeen": 1796932145,
+  "DaysActive": 1,
+  "LastDay": "2026-12-10"
+ },
+ {
+  "ClientId": "AND-7384",
+  "Version": "2.2.7.0",
+  "Os": "android",
+  "Timestamp": 1796935669,
+  "FirstSeen": 0,
+  "DaysActive": 2,
+  "LastDay": "2026-12-10"
+ },
+ {
+  "ClientId": "PC-5F2C9F96",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1796934960,
+  "FirstSeen": 0,
+  "DaysActive": 1,
+  "LastDay": "2026-12-10"
+ },
+ {
+  "ClientId": "PC-D08E8E7A",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1796918163,
+  "FirstSeen": 1796433018,
+  "DaysActive": 3,
+  "LastDay": "2026-12-10"
+ },
+ {
+  "ClientId": "PC-06B258CA",
+  "Version": "2.2.6.0",
+  "Os": "win",
+  "Timestamp": 1796816505,
+  "FirstSeen": 0,
+  "DaysActive": 1,
+  "LastDay": "2026-12-09"
+ },
+ {
+  "ClientId": "PC-8A8DF91A",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1796762067,
+  "FirstSeen": 1796759068,
+  "DaysActive": 1,
+  "LastDay": "2026-12-08"
+ },
+ {
+  "ClientId": "PC-98B64D75",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1796751609,
+  "FirstSeen": 0,
+  "DaysActive": 1,
+  "LastDay": "2026-12-08"
+ },
+ {
+  "ClientId": "PC-67A5B8B5",
+  "Version": "2.2.6.0",
+  "Os": "win",
+  "Timestamp": 1796680124,
+  "FirstSeen": 0,
+  "DaysActive": 3,
+  "LastDay": "2026-12-07"
+ },
+ {
+  "ClientId": "PC-29F4D9B2",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1796620126,
+  "FirstSeen": 0,
+  "DaysActive": 1,
+  "LastDay": "2026-12-07"
+ },
+ {
+  "ClientId": "IOS-4411",
+  "Version": "2.2.7.0",
+  "Os": "ios",
+  "Timestamp": 1796594258,
+  "FirstSeen": 1796577358,
+  "DaysActive": 1,
+  "LastDay": "2026-12-06"
+ },
+ {
+  "ClientId": "PC-01189770",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1796572289,
+  "FirstSeen": 1796488970,
+  "DaysActive": 2,
+  "LastDay": "2026-12-06"
+ },
+ {
+  "ClientId": "PC-DA537F61",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1796568221,
+  "FirstSeen": 1796567021,
+  "DaysActive": 1,
+  "LastDay": "2026-12-06"
+ },
+ {
+  "ClientId": "PC-3DDAFA35",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1796567724,
+  "FirstSeen": 1796566524,
+  "DaysActive": 1,
+  "LastDay": "2026-12-06"
+ },
+ {
+  "ClientId": "PC-2937E339",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1796512200,
+  "FirstSeen": 0,
+  "DaysActive": 2,
+  "LastDay": "2026-12-06"
+ },
+ {
+  "ClientId": "PC-ADD44A0C",
+  "Version": "2.2.7.0",
+  "Os": "win",
+  "Timestamp": 1796404099,
+  "FirstSeen": 1796403479,
+  "DaysActive": 1,
+  "LastDay": "2026-12-04"
+ },
+ {
+  "ClientId": "AND-6739",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1796168168,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-9753",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1796167849,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-5202",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1796162446,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "PC-9ACC99D3",
+  "Version": "2.2.4.0",
+  "Os": "win",
+  "Timestamp": 1796058530,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "IOS-6342",
+  "Version": "2.2.6.0",
+  "Os": "ios",
+  "Timestamp": 1796049008,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-2030",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1795904554,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-5237",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1795901882,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "WEB-7210",
+  "Version": "2.2.6.0",
+  "Os": "web",
+  "Timestamp": 1795893671,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "PC-2CC854CC",
+  "Version": "2.2.6.0",
+  "Os": "win",
+  "Timestamp": 1795808550,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-1505",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1795397779,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "PC-608D44E1",
+  "Version": "2.2.6.0",
+  "Os": "win",
+  "Timestamp": 1795298103,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "IOS-4821",
+  "Version": "2.2.6.0",
+  "Os": "ios",
+  "Timestamp": 1795270989,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "PC-2D8683A3",
+  "Version": "2.2.5.0",
+  "Os": "win",
+  "Timestamp": 1794938340,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "PC-8D2BCC05",
+  "Version": "2.2.6.0",
+  "Os": "win",
+  "Timestamp": 1794937739,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "PC-563B3EF1",
+  "Version": "2.2.6.0",
+  "Os": "win",
+  "Timestamp": 1794937725,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-8689",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794874050,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "IOS-7805",
+  "Version": "2.2.6.0",
+  "Os": "ios",
+  "Timestamp": 1794867962,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-6657",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794867960,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-3674",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794867958,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-4437",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794867956,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-6118",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794867954,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-3930",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794867952,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-1512",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794867950,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-8723",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794867949,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-2943",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794867946,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-6426",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794867945,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-6614",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794867943,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-7180",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794867942,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-7885",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794867940,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-4645",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794867159,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-7332",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794867011,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-7726",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794757571,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-2242",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794702079,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-7777",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794690427,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-7827",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794689139,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-5825",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794681471,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-7238",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794677753,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-5164",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794677734,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-3487",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794677733,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-4170",
+  "Version": "2.2.6.0",
+  "Os": "android",
+  "Timestamp": 1794677731,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "WEB-7286",
+  "Version": "2.2.5.0",
+  "Os": "web",
+  "Timestamp": 1794675531,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "WEB-7417",
+  "Version": "2.2.5.0",
+  "Os": "web",
+  "Timestamp": 1794271276,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-2071",
+  "Version": "2.2.5.0",
+  "Os": "web",
+  "Timestamp": 1794261165,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "IOS-7537",
+  "Version": "2.2.4.0",
+  "Os": "ios",
+  "Timestamp": 1794247860,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "PC-89A77AA0",
+  "Version": "2.2.4.0",
+  "Os": "win",
+  "Timestamp": 1794057124,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "WEB-2005",
+  "Version": "2.2.4.0",
+  "Os": "web",
+  "Timestamp": 1794052888,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "PC-CE3747A8",
+  "Version": "2.2.4.0",
+  "Os": "win",
+  "Timestamp": 1793999484,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "PC-51CB151E",
+  "Version": "2.2.4.0",
+  "Os": "win",
+  "Timestamp": 1793753612,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-5912",
+  "Version": "2.2.4.0",
+  "Os": "android",
+  "Timestamp": 1793743836,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-6593",
+  "Version": "2.2.4.0",
+  "Os": "android",
+  "Timestamp": 1793738597,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-7314",
+  "Version": "2.2.3.0",
+  "Os": "web",
+  "Timestamp": 1793658484,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "PC-6B801E98",
+  "Version": "2.2.4.0",
+  "Os": "win",
+  "Timestamp": 1793658095,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-6185",
+  "Version": "2.2.3.0",
+  "Os": "android",
+  "Timestamp": 1793632987,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "PC-356C8B7D",
+  "Version": "2.2.2.0",
+  "Os": "win",
+  "Timestamp": 1793406704,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-8846",
+  "Version": "2.2.1.0",
+  "Os": "android",
+  "Timestamp": 1793371894,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "IOS-3927",
+  "Version": "2.2.1.0",
+  "Os": "ios",
+  "Timestamp": 1793338137,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ },
+ {
+  "ClientId": "AND-1373",
+  "Version": "2.2.1.0",
+  "Os": "web",
+  "Timestamp": 1793334990,
+  "FirstSeen": 0,
+  "DaysActive": 0,
+  "LastDay": ""
+ }
+]
